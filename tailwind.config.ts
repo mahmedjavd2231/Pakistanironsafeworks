@@ -1,0 +1,75 @@
+import type { Config } from 'tailwindcss';
+
+const config: Config = {
+  content: [
+    './pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+  theme: {
+    screens: {
+      xs: '360px',
+      sm: '640px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
+      '2xl': '1440px',
+    },
+    extend: {
+      colors: {
+        steel: {
+          100: 'var(--steel-100)',
+          300: 'var(--steel-300)',
+          600: 'var(--steel-600)',
+          800: 'var(--steel-800)',
+          900: 'var(--steel-900)',
+          950: 'var(--steel-950)',
+        },
+        paper: 'var(--paper)',
+        brass: {
+          300: 'var(--brass-300)',
+          500: 'var(--brass-500)',
+          600: 'var(--brass-600)',
+        },
+        signal: {
+          600: 'var(--signal-600)',
+          700: 'var(--signal-700)',
+        },
+        whatsapp: 'var(--whatsapp)',
+      },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-barlow)', 'sans-serif'],
+        urdu: ['var(--font-urdu)', 'var(--font-arabic)', 'serif'],
+      },
+      borderRadius: {
+        DEFAULT: 'var(--radius)',
+        sm: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+      },
+      boxShadow: {
+        card: 'var(--shadow-card)',
+        subtle: '0 1px 2px rgba(0, 0, 0, 0.05)',
+        elevated: '0 4px 20px -2px rgba(20, 23, 26, 0.15)',
+      },
+      maxWidth: {
+        container: 'var(--container)',
+      },
+      animation: {
+        'fade-up': 'fadeUp 0.3s ease-out forwards',
+        'dial-spin': 'spin 60s linear infinite',
+      },
+      keyframes: {
+        fadeUp: {
+          '0%': { opacity: '0', transform: 'translateY(12px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;

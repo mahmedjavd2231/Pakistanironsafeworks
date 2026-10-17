@@ -1,0 +1,50 @@
+[
+  {
+    "id": "gal-1",
+    "title": "Heavy-Duty Iron Safe Showroom Display",
+    "title_ur": "بھاری لوہے کی تجوری شو روم ڈسپلے",
+    "category": "safes",
+    "src": "/placeholders/safe-placeholder.svg",
+    "caption": "Showroom sample showing reinforced body construction."
+  },
+  {
+    "id": "gal-2",
+    "title": "Fire-Resistant Double-Door Almirah",
+    "title_ur": "فائر پروف ڈبل ڈور الماری",
+    "category": "safes",
+    "src": "/placeholders/almirah-placeholder.svg",
+    "caption": "Double-wall insulated document storage cabinet."
+  },
+  {
+    "id": "gal-3",
+    "title": "Multi-Compartment Commercial Staff Lockers",
+    "title_ur": "کثیر المقاصد اسٹاف لاکرز",
+    "category": "lockers",
+    "src": "/placeholders/locker-placeholder.svg",
+    "caption": "Fabricated for factory and corporate employee changing rooms."
+  },
+  {
+    "id": "gal-4",
+    "title": "Bank-Grade Burglary-Resistant Vault Door",
+    "title_ur": "اعلیٰ سیکیورٹی والٹ ڈور",
+    "category": "workshop",
+    "src": "/placeholders/vault-placeholder.svg",
+    "caption": "Custom fabricated vault door with multiple multi-directional bolts."
+  },
+  {
+    "id": "gal-5",
+    "title": "Vertical 4-Drawer Office File Cabinet",
+    "title_ur": "چار درازوں والی اسٹیل فائل کیبنٹ",
+    "category": "installations",
+    "src": "/placeholders/cabinet-placeholder.svg",
+    "caption": "Central gang-locking steel filing system."
+  },
+  {
+    "id": "gal-6",
+    "title": "Steel Administrative Executive Desk",
+    "title_ur": "اسٹیل آفس ایگزیکٹو ڈیسک",
+    "category": "showroom",
+    "src": "/placeholders/table-placeholder.svg",
+    "caption": "Heavy tubular steel construction with lockable drawers."
+  }
+]

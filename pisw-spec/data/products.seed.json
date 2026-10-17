@@ -1,0 +1,412 @@
+{
+  "_note": "Seed catalogue. Product names are generic descriptions of the categories the business lists; specs/images/prices are intentionally empty for the owner to fill. Rename to real model names.",
+  "categories": [
+    {
+      "slug": "safes",
+      "name": "Heavy-Duty Safes",
+      "name_ur": "بھاری تجوریاں",
+      "intro": "Heavy-duty iron and steel safes for homes, shops and offices. Choose a size and lock type that suits what you need to protect, or have one made to your exact dimensions.",
+      "order": 1
+    },
+    {
+      "slug": "fireproof-almirahs",
+      "name": "Fireproof Almirahs",
+      "name_ur": "فائر پروف الماریاں",
+      "intro": "Fire-resistant almirahs for documents, jewellery and valuables. Protection level depends on the model — ask us for the specification of the one you choose.",
+      "order": 2
+    },
+    {
+      "slug": "vaults",
+      "name": "Vaults & Burglary-Resistant Safes",
+      "name_ur": "والٹس اور چور سے محفوظ تجوریاں",
+      "intro": "Built to custom specification for higher-security needs such as shops, traders and institutions.",
+      "order": 3
+    },
+    {
+      "slug": "lockers",
+      "name": "Staff Lockers",
+      "name_ur": "اسٹاف لاکرز",
+      "intro": "Customised steel staff lockers with the compartment count and size you need, for offices, factories, schools and institutions.",
+      "order": 4
+    },
+    {
+      "slug": "file-cabinets",
+      "name": "File Cabinets",
+      "name_ur": "فائل کیبنٹ",
+      "intro": "Steel file cabinets for office record keeping, in drawer and cupboard layouts.",
+      "order": 5
+    },
+    {
+      "slug": "office-tables",
+      "name": "Office Tables",
+      "name_ur": "آفس ٹیبلز",
+      "intro": "Durable iron and steel office tables and related furniture, including bulk orders.",
+      "order": 6
+    }
+  ],
+  "products": [
+    {
+      "slug": "heavy-duty-iron-safe",
+      "category": "safes",
+      "name": "Heavy-Duty Iron Safe",
+      "name_ur": "بھاری لوہے کی تجوری",
+      "short": "Heavy-duty iron safe for home or shop, made to your size.",
+      "description": "",
+      "features": [
+        "Built to your required size",
+        "Made from high-grade metals"
+      ],
+      "tags": [
+        "heavy-duty",
+        "custom-size"
+      ],
+      "specs": {
+        "Outer size (H×W×D)": null,
+        "Inner size (H×W×D)": null,
+        "Steel thickness": null,
+        "Lock type": null,
+        "Weight": null,
+        "Colour": null,
+        "Fire resistance": null
+      },
+      "images": [],
+      "featured": true,
+      "customSize": true,
+      "priceNote": "Price on request",
+      "status": "published"
+    },
+    {
+      "slug": "home-iron-safe",
+      "category": "safes",
+      "name": "Home Iron Safe",
+      "name_ur": "گھریلو تجوری",
+      "short": "Compact iron safe for jewellery, cash and documents.",
+      "description": "",
+      "features": [
+        "Built to your required size",
+        "Made from high-grade metals"
+      ],
+      "tags": [
+        "custom-size",
+        "key-lock",
+        "digital-lock"
+      ],
+      "specs": {
+        "Outer size (H×W×D)": null,
+        "Inner size (H×W×D)": null,
+        "Steel thickness": null,
+        "Lock type": null,
+        "Weight": null,
+        "Colour": null,
+        "Fire resistance": null
+      },
+      "images": [],
+      "featured": true,
+      "customSize": true,
+      "priceNote": "Price on request",
+      "status": "published"
+    },
+    {
+      "slug": "shop-cash-safe",
+      "category": "safes",
+      "name": "Shop Cash Safe",
+      "name_ur": "دکان کے لیے کیش سیف",
+      "short": "Strong cash safe for shops and traders.",
+      "description": "",
+      "features": [
+        "Built to your required size",
+        "Made from high-grade metals"
+      ],
+      "tags": [
+        "heavy-duty",
+        "burglary-resistant",
+        "custom-size"
+      ],
+      "specs": {
+        "Outer size (H×W×D)": null,
+        "Inner size (H×W×D)": null,
+        "Steel thickness": null,
+        "Lock type": null,
+        "Weight": null,
+        "Colour": null,
+        "Fire resistance": null
+      },
+      "images": [],
+      "featured": false,
+      "customSize": true,
+      "priceNote": "Price on request",
+      "status": "published"
+    },
+    {
+      "slug": "fireproof-almirah",
+      "category": "fireproof-almirahs",
+      "name": "Fireproof Almirah",
+      "name_ur": "فائر پروف الماری",
+      "short": "Fire-resistant almirah for documents and valuables.",
+      "description": "",
+      "features": [
+        "Built to your required size",
+        "Made from high-grade metals"
+      ],
+      "tags": [
+        "fire-resistant",
+        "custom-size"
+      ],
+      "specs": {
+        "Outer size (H×W×D)": null,
+        "Inner size (H×W×D)": null,
+        "Steel thickness": null,
+        "Lock type": null,
+        "Weight": null,
+        "Colour": null,
+        "Fire resistance": null
+      },
+      "images": [],
+      "featured": true,
+      "customSize": true,
+      "priceNote": "Price on request",
+      "status": "published"
+    },
+    {
+      "slug": "fire-resistant-document-cabinet",
+      "category": "fireproof-almirahs",
+      "name": "Fire-Resistant Document Cabinet",
+      "name_ur": "فائر ریزسٹنٹ ڈاکومنٹ کیبنٹ",
+      "short": "Fire-resistant storage for important records.",
+      "description": "",
+      "features": [
+        "Built to your required size",
+        "Made from high-grade metals"
+      ],
+      "tags": [
+        "fire-resistant",
+        "custom-size"
+      ],
+      "specs": {
+        "Outer size (H×W×D)": null,
+        "Inner size (H×W×D)": null,
+        "Steel thickness": null,
+        "Lock type": null,
+        "Weight": null,
+        "Colour": null,
+        "Fire resistance": null
+      },
+      "images": [],
+      "featured": false,
+      "customSize": true,
+      "priceNote": "Price on request",
+      "status": "published"
+    },
+    {
+      "slug": "burglary-resistant-vault",
+      "category": "vaults",
+      "name": "Burglary-Resistant Vault",
+      "name_ur": "چور سے محفوظ والٹ",
+      "short": "Custom-built vault for higher-security requirements.",
+      "description": "",
+      "features": [
+        "Built to your required size",
+        "Made from high-grade metals"
+      ],
+      "tags": [
+        "burglary-resistant",
+        "heavy-duty",
+        "custom-size"
+      ],
+      "specs": {
+        "Outer size (H×W×D)": null,
+        "Inner size (H×W×D)": null,
+        "Steel thickness": null,
+        "Lock type": null,
+        "Weight": null,
+        "Colour": null,
+        "Fire resistance": null
+      },
+      "images": [],
+      "featured": true,
+      "customSize": true,
+      "priceNote": "Price on request",
+      "status": "published"
+    },
+    {
+      "slug": "custom-size-safe",
+      "category": "vaults",
+      "name": "Custom-Size Safe",
+      "name_ur": "اپنی ناپ کی تجوری",
+      "short": "Tell us the size and lock type — we build it to measure.",
+      "description": "",
+      "features": [
+        "Built to your required size",
+        "Made from high-grade metals"
+      ],
+      "tags": [
+        "custom-size"
+      ],
+      "specs": {
+        "Outer size (H×W×D)": null,
+        "Inner size (H×W×D)": null,
+        "Steel thickness": null,
+        "Lock type": null,
+        "Weight": null,
+        "Colour": null,
+        "Fire resistance": null
+      },
+      "images": [],
+      "featured": false,
+      "customSize": true,
+      "priceNote": "Price on request",
+      "status": "published"
+    },
+    {
+      "slug": "staff-locker-4-door",
+      "category": "lockers",
+      "name": "Staff Locker — Multi-Compartment",
+      "name_ur": "اسٹاف لاکر — کئی خانے",
+      "short": "Customised staff lockers with the compartments you need.",
+      "description": "",
+      "features": [
+        "Compartment count to your requirement",
+        "Suitable for offices, factories, schools"
+      ],
+      "tags": [
+        "custom-size",
+        "bulk-orders",
+        "key-lock"
+      ],
+      "specs": {
+        "Outer size (H×W×D)": null,
+        "Inner size (H×W×D)": null,
+        "Steel thickness": null,
+        "Lock type": null,
+        "Weight": null,
+        "Colour": null,
+        "Fire resistance": null
+      },
+      "images": [],
+      "featured": true,
+      "customSize": true,
+      "priceNote": "Price on request",
+      "status": "published"
+    },
+    {
+      "slug": "school-institution-locker",
+      "category": "lockers",
+      "name": "Institution Locker Unit",
+      "name_ur": "ادارہ جاتی لاکر یونٹ",
+      "short": "High-capacity compartment storage for institutions.",
+      "description": "",
+      "features": [
+        "Built to your required size",
+        "Made from high-grade metals"
+      ],
+      "tags": [
+        "bulk-orders",
+        "custom-size"
+      ],
+      "specs": {
+        "Outer size (H×W×D)": null,
+        "Inner size (H×W×D)": null,
+        "Steel thickness": null,
+        "Lock type": null,
+        "Weight": null,
+        "Colour": null,
+        "Fire resistance": null
+      },
+      "images": [],
+      "featured": false,
+      "customSize": true,
+      "priceNote": "Price on request",
+      "status": "published"
+    },
+    {
+      "slug": "steel-file-cabinet",
+      "category": "file-cabinets",
+      "name": "Steel File Cabinet",
+      "name_ur": "اسٹیل فائل کیبنٹ",
+      "short": "Steel file cabinet for office records.",
+      "description": "",
+      "features": [
+        "Built to your required size",
+        "Made from high-grade metals"
+      ],
+      "tags": [
+        "custom-size",
+        "key-lock"
+      ],
+      "specs": {
+        "Outer size (H×W×D)": null,
+        "Inner size (H×W×D)": null,
+        "Steel thickness": null,
+        "Lock type": null,
+        "Weight": null,
+        "Colour": null,
+        "Fire resistance": null
+      },
+      "images": [],
+      "featured": false,
+      "customSize": true,
+      "priceNote": "Price on request",
+      "status": "published"
+    },
+    {
+      "slug": "steel-cupboard-file-almirah",
+      "category": "file-cabinets",
+      "name": "Steel Office Cupboard",
+      "name_ur": "اسٹیل آفس الماری",
+      "short": "Steel office cupboard with shelves.",
+      "description": "",
+      "features": [
+        "Built to your required size",
+        "Made from high-grade metals"
+      ],
+      "tags": [
+        "custom-size",
+        "key-lock"
+      ],
+      "specs": {
+        "Outer size (H×W×D)": null,
+        "Inner size (H×W×D)": null,
+        "Steel thickness": null,
+        "Lock type": null,
+        "Weight": null,
+        "Colour": null,
+        "Fire resistance": null
+      },
+      "images": [],
+      "featured": false,
+      "customSize": true,
+      "priceNote": "Price on request",
+      "status": "published"
+    },
+    {
+      "slug": "steel-office-table",
+      "category": "office-tables",
+      "name": "Steel Office Table",
+      "name_ur": "اسٹیل آفس ٹیبل",
+      "short": "Durable iron and steel office table.",
+      "description": "",
+      "features": [
+        "Built to your required size",
+        "Made from high-grade metals"
+      ],
+      "tags": [
+        "bulk-orders",
+        "custom-size"
+      ],
+      "specs": {
+        "Outer size (H×W×D)": null,
+        "Inner size (H×W×D)": null,
+        "Steel thickness": null,
+        "Lock type": null,
+        "Weight": null,
+        "Colour": null,
+        "Fire resistance": null
+      },
+      "images": [],
+      "featured": false,
+      "customSize": true,
+      "priceNote": "Price on request",
+      "status": "published"
+    }
+  ]
+}

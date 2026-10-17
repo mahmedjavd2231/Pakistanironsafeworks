@@ -1,0 +1,46 @@
+{
+  "name": "Pakistan Iron Safe Works",
+  "name_ur": "پاکستان آئرن سیف ورکس",
+  "short": "PISW",
+  "tagline": "Securing What Matters Most",
+  "tagline_ur": "آپ کے قیمتی اثاثوں کی پائیدار حفاظت",
+  "url": "https://pakistanironsafeworks.com",
+  "phoneDisplay": "0333 3814911",
+  "phoneTel": "+923333814911",
+  "whatsappNumber": "923333814911",
+  "email": "",
+  "address": {
+    "line1": "Furniture Market, Panjrapur Road",
+    "line2": "Arambagh Road, Aram Bagh",
+    "city": "Karachi",
+    "country": "PK",
+    "line1_ur": "فرنیچر مارکیٹ، پنجرہ پور روڈ",
+    "line2_ur": "آرام باغ روڈ، آرام باغ",
+    "city_ur": "کراچی"
+  },
+  "geo": {
+    "lat": null,
+    "lng": null
+  },
+  "hours": {
+    "timezone": "Asia/Karachi",
+    "open": "11:00",
+    "close": null,
+    "closedDays": ["Sunday"]
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/pisw747",
+    "googleListing": "https://www.google.com/search?q=pakistan+iron+safe+works+karachi",
+    "instagram": "",
+    "youtube": "",
+    "tiktok": ""
+  },
+  "rating": {
+    "value": 4.1,
+    "count": 15,
+    "source": "Google"
+  },
+  "yearEstablished": null,
+  "ownerName": null,
+  "deliveryPolicy": null
+}
