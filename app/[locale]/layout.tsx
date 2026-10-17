@@ -76,7 +76,9 @@ export default async function LocaleLayout({
       <body className="min-h-screen flex flex-col bg-paper text-steel-900 antialiased selection:bg-brass-500 selection:text-white">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Header />
-          <main className="flex-1 pt-[60px] sm:pt-[72px]">{children}</main>
+          <main className="flex-1 pt-14 sm:pt-[72px] pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
+            {children}
+          </main>
           <Footer />
           <StickyActionBar />
         </NextIntlClientProvider>

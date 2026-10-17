@@ -12,7 +12,7 @@ import { Link } from '@/i18n/routing';
 export const metadata: Metadata = {
   title: 'Contact Us & Showroom Location | Pakistan Iron Safe Works Karachi',
   description:
-    'Visit Pakistan Iron Safe Works in Furniture Market, Aram Bagh, Karachi. Contact us via phone 0333 3814911 or WhatsApp for immediate pricing and custom safe orders.',
+    'Visit Pakistan Iron Safe Works in Furniture Market, Aram Bagh, Karachi. Call 0333 3814911 or WhatsApp 0300 2224060 for pricing and custom safe orders.',
 };
 
 export default async function ContactPage({
@@ -79,7 +79,7 @@ export default async function ContactPage({
               WhatsApp Chat
             </h3>
             <p className="text-lg font-bold text-whatsapp">
-              0333 3814911
+              {siteConfig.whatsappDisplay}
             </p>
           </div>
           <span className="mt-4 text-xs font-semibold text-whatsapp group-hover:underline">

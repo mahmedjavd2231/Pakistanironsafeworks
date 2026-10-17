@@ -57,7 +57,7 @@ export default async function PrivacyPage({
 
         <h3 className="text-lg font-bold text-steel-900 font-display">3. Data Retention & Deletion</h3>
         <p>
-          Inquiry details are kept strictly for reference during active quotation discussions and past order records. If you wish to have your contact details removed from our records at any time, please contact us at 0333 3814911 or via WhatsApp, and your details will be promptly removed.
+          Inquiry details are kept strictly for reference during active quotation discussions and past order records. If you wish to have your contact details removed from our records at any time, please contact us at 0333 3814911 or WhatsApp 0300 2224060, and your details will be promptly removed.
         </p>
 
         <h3 className="text-lg font-bold text-steel-900 font-display">4. Contact Information</h3>
@@ -68,7 +68,9 @@ export default async function PrivacyPage({
           <br />
           Furniture Market, Panjrapur Road, Aram Bagh, Karachi, Pakistan
           <br />
-          Phone / WhatsApp: +92 333 3814911
+          Phone: +92 333 3814911
+          <br />
+          WhatsApp: +92 300 2224060
         </p>
       </div>
     </div>

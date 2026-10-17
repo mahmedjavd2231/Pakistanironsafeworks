@@ -12,6 +12,7 @@ import { ReviewBadge } from '@/components/site/ReviewBadge';
 import { MapEmbed } from '@/components/site/MapEmbed';
 import faqData from '@/content/faq.json';
 import galleryData from '@/content/gallery.json';
+import siteConfig from '@/content/site.json';
 import {
   MessageSquare,
   ArrowRight,
@@ -46,7 +47,7 @@ export default async function HomePage({
   return (
     <div className="flex flex-col">
       {/* 1. HERO SECTION (Dark Brushed Steel) */}
-      <section className="relative bg-brushed-steel text-white pt-12 pb-24 sm:pt-16 sm:pb-32 overflow-hidden border-b border-steel-800">
+      <section className="relative bg-brushed-steel text-white -mt-14 sm:-mt-[72px] pt-[76px] sm:pt-[104px] pb-24 sm:pb-32 overflow-hidden border-b border-steel-800">
         {/* Subtle Dial Watermark Background */}
         <div className="absolute -right-24 -top-24 w-96 h-96 opacity-5 pointer-events-none animate-dial-spin">
           <svg viewBox="0 0 100 100" className="w-full h-full">
@@ -437,7 +438,7 @@ export default async function HomePage({
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <a
-              href="tel:+923333814911"
+              href={`tel:${siteConfig.phoneTel}`}
               className="w-full sm:w-auto px-8 py-4 rounded bg-steel-950 text-white font-bold text-sm uppercase tracking-wider hover:bg-steel-900 shadow transition-colors"
             >
               {t('callWorkshop')}

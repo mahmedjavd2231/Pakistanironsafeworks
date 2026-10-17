@@ -148,7 +148,7 @@ export function Footer() {
                 href={`tel:${siteConfig.phoneTel}`}
                 className="hover:text-white transition-colors"
               >
-                {siteConfig.phoneDisplay}
+                Call {siteConfig.phoneDisplay}
               </a>
             </div>
 
@@ -160,7 +160,7 @@ export function Footer() {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded bg-whatsapp text-white text-xs font-semibold hover:opacity-95 transition-opacity"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
-                <span>Chat on WhatsApp</span>
+                <span>WhatsApp {siteConfig.whatsappDisplay}</span>
               </a>
             </div>
           </div>

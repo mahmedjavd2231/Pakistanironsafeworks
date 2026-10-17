@@ -1,7 +1,7 @@
 import siteConfig from '@/content/site.json';
 
 export function getWhatsAppUrl(customMessage?: string): string {
-  const number = siteConfig.whatsappNumber || '923333814911';
+  const number = siteConfig.whatsappNumber || '923002224060';
   const defaultMessage = "Assalam o Alaikum, I'd like a quote from Pakistan Iron Safe Works.";
   const text = encodeURIComponent(customMessage || defaultMessage);
   return `https://wa.me/${number}?text=${text}`;

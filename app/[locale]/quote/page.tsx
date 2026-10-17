@@ -79,7 +79,7 @@ export default async function QuotePage({
                 <MessageSquare className="w-5 h-5 flex-shrink-0" />
                 <div>
                   <span className="block text-[11px] uppercase opacity-90">Instant Chat</span>
-                  <span>WhatsApp: 0333 3814911</span>
+                  <span>WhatsApp: {siteConfig.whatsappDisplay}</span>
                 </div>
               </a>
 

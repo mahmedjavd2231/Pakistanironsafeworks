@@ -88,7 +88,7 @@ export default async function FaqPage({
             className="inline-flex items-center gap-2 px-5 py-3 rounded bg-steel-900 text-white text-xs font-semibold hover:bg-steel-800"
           >
             <Phone className="w-4 h-4 text-brass-300" />
-            <span>Call 0333 3814911</span>
+            <span>Call {siteConfig.phoneDisplay}</span>
           </a>
         </div>
       </div>
