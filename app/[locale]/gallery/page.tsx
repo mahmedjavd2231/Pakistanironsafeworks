@@ -4,7 +4,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { SectionHeading } from '@/components/site/SectionHeading';
 import { GalleryView } from '@/components/site/GalleryView';
-import galleryData from '@/content/gallery.json';
+import { getGallery } from '@/lib/products';
 
 export const metadata: Metadata = {
   title: 'Workshop & Product Gallery | Pakistan Iron Safe Works Karachi',
@@ -21,6 +21,7 @@ export default async function GalleryPage({
   setRequestLocale(locale);
 
   const isUrdu = locale === 'ur';
+  const galleryData = await getGallery();
 
   return (
     <div className="py-8 sm:py-16 max-w-container mx-auto px-4 sm:px-6 w-full space-y-10">

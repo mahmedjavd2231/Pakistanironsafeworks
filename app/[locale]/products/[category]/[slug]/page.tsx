@@ -21,8 +21,8 @@ import {
   ArrowRight,
 } from 'lucide-react';
 
-export function generateStaticParams() {
-  const products = getProducts();
+export async function generateStaticParams() {
+  const products = await getProducts();
   const params: Array<{ locale: string; category: string; slug: string }> = [];
 
   for (const locale of routing.locales) {
@@ -44,7 +44,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; category: string; slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getProduct(slug);
 
   if (!product) return {};
 
@@ -62,8 +62,8 @@ export default async function ProductDetailPage({
   const { locale, category: categorySlug, slug } = await params;
   setRequestLocale(locale);
 
-  const product = getProduct(slug);
-  const category = getCategory(categorySlug);
+  const product = await getProduct(slug);
+  const category = await getCategory(categorySlug);
 
   if (!product || !category) {
     notFound();
@@ -79,7 +79,7 @@ export default async function ProductDetailPage({
   const imageSrc = product.images[0]?.src || '/placeholders/safe-placeholder.svg';
   const imageAlt = product.images[0]?.alt || product.name;
 
-  const relatedProducts = getRelatedProducts(product.slug, product.category, 3);
+  const relatedProducts = await getRelatedProducts(product.slug, product.category, 3);
   const productJsonLd = getProductJsonLd(product, locale);
 
   const currentUrl = `https://pakistanironsafeworks.com/products/${product.category}/${product.slug}`;

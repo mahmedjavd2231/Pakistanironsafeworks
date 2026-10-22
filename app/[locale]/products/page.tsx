@@ -21,8 +21,8 @@ export default async function ProductsPage({
   setRequestLocale(locale);
 
   const t = await getTranslations('products');
-  const products = getProducts();
-  const categories = getCategories();
+  const products = await getProducts();
+  const categories = await getCategories();
 
   return (
     <div className="py-8 sm:py-12 max-w-container mx-auto px-4 sm:px-6 w-full">
