@@ -162,3 +162,7 @@ Open [`content/products.json`](content/products.json) and add an entry following
 2. In [Vercel](https://vercel.com), import the repository `mahmedjavd2231/Pakistanironsafeworks`.
 3. Add environment variables from `.env.example` (e.g. `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`).
 4. Click **Deploy**. Vercel will automatically build and publish the website.
+
+
+## Admin panel (Sanity)
+Products, categories and gallery photos are managed at `/studio` (Sanity Studio). The website reads them from Sanity and falls back to `content/*.json` if Sanity is unreachable or empty. See [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md) for setup and daily use.

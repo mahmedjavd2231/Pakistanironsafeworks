@@ -11,8 +11,8 @@ import { Link } from '@/i18n/routing';
 import { ArrowLeft, MessageSquare } from 'lucide-react';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 
-export function generateStaticParams() {
-  const categories = getCategories();
+export async function generateStaticParams() {
+  const categories = await getCategories();
   const params: Array<{ locale: string; category: string }> = [];
 
   for (const locale of routing.locales) {
@@ -30,7 +30,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; category: string }>;
 }): Promise<Metadata> {
   const { category: categorySlug } = await params;
-  const category = getCategory(categorySlug);
+  const category = await getCategory(categorySlug);
 
   if (!category) return {};
 
@@ -48,7 +48,7 @@ export default async function CategoryPage({
   const { locale, category: categorySlug } = await params;
   setRequestLocale(locale);
 
-  const category = getCategory(categorySlug);
+  const category = await getCategory(categorySlug);
   if (!category) {
     notFound();
   }
@@ -57,7 +57,7 @@ export default async function CategoryPage({
   const name = isUrdu && category.name_ur ? category.name_ur : category.name;
   const intro = isUrdu && category.intro_ur ? category.intro_ur : category.intro;
 
-  const products = getProductsByCategory(categorySlug);
+  const products = await getProductsByCategory(categorySlug);
 
   return (
     <div className="py-8 sm:py-12 max-w-container mx-auto px-4 sm:px-6 w-full">

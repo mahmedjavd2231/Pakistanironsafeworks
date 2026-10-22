@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
-import { getCategories, getFeaturedProducts } from '@/lib/products';
+import { getCategories, getFeaturedProducts, getGallery } from '@/lib/products';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 import { TrustStrip } from '@/components/site/TrustStrip';
 import { SectionHeading } from '@/components/site/SectionHeading';
@@ -11,7 +11,6 @@ import { ProductCard } from '@/components/site/ProductCard';
 import { ReviewBadge } from '@/components/site/ReviewBadge';
 import { MapEmbed } from '@/components/site/MapEmbed';
 import faqData from '@/content/faq.json';
-import galleryData from '@/content/gallery.json';
 import siteConfig from '@/content/site.json';
 import {
   MessageSquare,
@@ -39,8 +38,9 @@ export default async function HomePage({
   const tHero = await getTranslations('hero');
   const isUrdu = locale === 'ur';
 
-  const categories = getCategories();
-  const featuredProducts = getFeaturedProducts(4);
+  const categories = await getCategories();
+  const featuredProducts = await getFeaturedProducts(4);
+  const galleryData = await getGallery();
   const previewFaqs = faqData.slice(0, 5);
   const galleryStrip = galleryData.slice(0, 6);
 

@@ -2,10 +2,10 @@ import { MetadataRoute } from 'next';
 import { getProducts, getCategories } from '@/lib/products';
 import { getBlogPosts } from '@/lib/blog';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://pakistanironsafeworks.com';
-  const products = getProducts();
-  const categories = getCategories();
+  const products = await getProducts();
+  const categories = await getCategories();
   const blogPosts = getBlogPosts();
 
   const staticRoutes = [
