@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { getCategories, getFeaturedProducts, getGallery } from '@/lib/products';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
+import { getSiteSettings } from '@/lib/settings';
 import { TrustStrip } from '@/components/site/TrustStrip';
 import { SectionHeading } from '@/components/site/SectionHeading';
 import { ProductCard } from '@/components/site/ProductCard';
@@ -41,6 +42,7 @@ export default async function HomePage({
   const categories = await getCategories();
   const featuredProducts = await getFeaturedProducts(4);
   const galleryData = await getGallery();
+  const siteSettings = await getSiteSettings();
   const previewFaqs = faqData.slice(0, 5);
   const galleryStrip = galleryData.slice(0, 6);
 
@@ -103,7 +105,7 @@ export default async function HomePage({
             <div className="lg:col-span-5 relative">
               <div className="relative aspect-[4/3] rounded-lg overflow-hidden border-2 border-steel-700/80 shadow-2xl bg-steel-900 group">
                 <Image
-                  src="/placeholders/hero-placeholder.svg"
+                  src={siteSettings.heroImage}
                   alt="Pakistan Iron Safe Works Showroom Display Karachi"
                   fill
                   priority

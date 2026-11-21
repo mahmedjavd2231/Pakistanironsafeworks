@@ -38,3 +38,9 @@ export const GALLERY_QUERY = `*[_type == "galleryItem" && defined(image.asset)] 
   "src": image.asset->url,
   "caption": coalesce(caption, "")
 }`;
+
+/** Single "Site settings" document: logo and main (hero) picture. */
+export const SETTINGS_QUERY = `*[_id == "siteSettings"][0]{
+  "logo": logo.asset->url,
+  "heroImage": heroImage.asset->url
+}`;

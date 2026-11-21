@@ -9,7 +9,7 @@ import { Menu, X, Phone, MessageSquare } from 'lucide-react';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 import siteConfig from '@/content/site.json';
 
-export function Header() {
+export function Header({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
   const t = useTranslations('nav');
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -71,7 +71,7 @@ export function Header() {
         <Link href="/" className="flex min-w-0 items-center gap-1.5 sm:gap-2 group focus:outline-none">
           <div className="relative h-7 w-7 sm:h-9 sm:w-9 shrink-0">
             <Image
-              src="/brand/icon.svg"
+              src={logoSrc}
               alt="Pakistan Iron Safe Works Dial Icon"
               fill
               className="object-contain motion-safe:group-hover:rotate-12 motion-safe:transition-transform motion-safe:duration-300"

@@ -11,6 +11,22 @@ export default defineConfig({
   projectId: SANITY_PROJECT_ID,
   dataset: SANITY_DATASET,
   basePath: '/studio',
-  plugins: [structureTool(), visionTool()],
+  plugins: [
+    structureTool({
+      structure: (S) =>
+        S.list()
+          .title('Content')
+          .items([
+            // "Site settings" is a single document (logo + main picture), not a list.
+            S.listItem()
+              .title('Site settings (logo & main picture)')
+              .id('siteSettings')
+              .child(S.document().schemaType('siteSettings').documentId('siteSettings')),
+            S.divider(),
+            ...S.documentTypeListItems().filter((item) => item.getId() !== 'siteSettings'),
+          ]),
+    }),
+    visionTool(),
+  ],
   schema: { types: schemaTypes },
 });

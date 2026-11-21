@@ -8,6 +8,7 @@ import { Link } from '@/i18n/routing';
 import { ShieldCheck, Ruler, Award, MapPin, Phone, MessageSquare } from 'lucide-react';
 import siteConfig from '@/content/site.json';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
+import { getSiteSettings } from '@/lib/settings';
 
 export const metadata: Metadata = {
   title: 'About Us | Pakistan Iron Safe Works Karachi',
@@ -24,6 +25,7 @@ export default async function AboutPage({
   setRequestLocale(locale);
 
   const isUrdu = locale === 'ur';
+  const siteSettings = await getSiteSettings();
 
   return (
     <div className="py-8 sm:py-16 max-w-container mx-auto px-4 sm:px-6 w-full space-y-16">
@@ -46,7 +48,7 @@ export default async function AboutPage({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-6 relative aspect-[4/3] rounded-lg overflow-hidden border-2 border-steel-200 shadow-card bg-steel-950">
           <Image
-            src="/placeholders/hero-placeholder.svg"
+            src={siteSettings.heroImage}
             alt="Pakistan Iron Safe Works Workshop Display"
             fill
             className="object-cover"

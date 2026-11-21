@@ -29,7 +29,7 @@ Open the product → **Photos** tab → click the old photo → **Remove**, then
 **Category** lets you change names, the short introduction and the category photo. Do not change the "web address part" after the site is live.
 
 ## 6. Things that are NOT in the admin panel (yet)
-Phone number, WhatsApp number, address, opening hours and the home-page main picture are still stored in the website files (`content/site.json` and `public/`). Ask your developer or Claude to change them.
+The logo and main picture are in **Site settings**. Phone number, WhatsApp number, address and opening hours are still stored in the website file `content/site.json`, and the category links in the footer are fixed. Ask your developer or Claude to change those.
 
 ---
 
@@ -57,13 +57,18 @@ Sanity → **API → Webhooks → Create webhook**
 - Method: POST
 Without this, changes still appear, after at most about one minute.
 
-### D. Import the starter products (once)
-1. Sanity → **API → Tokens → Add API token** → name `import`, role **Editor** → copy the token.
-2. On a computer with this project, create a file named `.env.local` containing: `SANITY_WRITE_TOKEN=paste-token-here`
-3. Run: `npm install` then `npm run import:sanity`
-4. In Sanity, delete the `import` token afterwards. **Never commit `.env.local` to GitHub.**
+### D. Import everything that is on the website into the admin panel (once, no computer needed)
+This copies all categories, products, gallery photos, pictures, the logo and the main picture into /studio so you can edit them.
+1. Sanity -> **API -> Tokens -> Add API token** -> name `import`, role **Editor** -> copy the token.
+2. Vercel -> **Settings -> Environment Variables** -> add `SANITY_WRITE_TOKEN` = the token. Then **Redeploy**.
+3. When the new deployment is Ready, open this address in your browser (use your own secret text from step B):
+   `https://pakistanironsafeworks.com/api/import-sanity?secret=YOUR_SECRET`
+4. You should see `"ok": true` and numbers for pictures and documents created.
+5. Open `/studio`: **Product**, **Category**, **Gallery photo** and **Site settings** are now filled.
+6. **Important:** delete `SANITY_WRITE_TOKEN` in Vercel (this switches the import page off) and delete the `import` token in Sanity.
 
-Until you import, the website keeps showing the built-in starter products, so nothing breaks.
+Running it twice is safe: nothing is duplicated and nothing you edited is overwritten.
+Note: the website only has placeholder drawings, not real photos. After the import, replace them with your real photos in /studio.
 
 ---
 
