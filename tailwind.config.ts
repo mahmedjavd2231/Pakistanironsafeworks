@@ -18,24 +18,29 @@ const config: Config = {
     extend: {
       colors: {
         steel: {
-          100: 'var(--steel-100)',
-          300: 'var(--steel-300)',
-          600: 'var(--steel-600)',
-          800: 'var(--steel-800)',
-          900: 'var(--steel-900)',
-          950: 'var(--steel-950)',
+          50: 'rgb(var(--steel-50) / <alpha-value>)',
+          100: 'rgb(var(--steel-100) / <alpha-value>)',
+          200: 'rgb(var(--steel-200) / <alpha-value>)',
+          300: 'rgb(var(--steel-300) / <alpha-value>)',
+          400: 'rgb(var(--steel-400) / <alpha-value>)',
+          500: 'rgb(var(--steel-500) / <alpha-value>)',
+          600: 'rgb(var(--steel-600) / <alpha-value>)',
+          700: 'rgb(var(--steel-700) / <alpha-value>)',
+          800: 'rgb(var(--steel-800) / <alpha-value>)',
+          900: 'rgb(var(--steel-900) / <alpha-value>)',
+          950: 'rgb(var(--steel-950) / <alpha-value>)',
         },
-        paper: 'var(--paper)',
+        paper: 'rgb(var(--paper) / <alpha-value>)',
         brass: {
-          300: 'var(--brass-300)',
-          500: 'var(--brass-500)',
-          600: 'var(--brass-600)',
+          300: 'rgb(var(--brass-300) / <alpha-value>)',
+          500: 'rgb(var(--brass-500) / <alpha-value>)',
+          600: 'rgb(var(--brass-600) / <alpha-value>)',
         },
         signal: {
-          600: 'var(--signal-600)',
-          700: 'var(--signal-700)',
+          600: 'rgb(var(--signal-600) / <alpha-value>)',
+          700: 'rgb(var(--signal-700) / <alpha-value>)',
         },
-        whatsapp: 'var(--whatsapp)',
+        whatsapp: 'rgb(var(--whatsapp) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
@@ -52,7 +57,7 @@ const config: Config = {
       boxShadow: {
         card: 'var(--shadow-card)',
         subtle: '0 1px 2px rgba(0, 0, 0, 0.05)',
-        elevated: '0 4px 20px -2px rgba(20, 23, 26, 0.15)',
+        elevated: '0 4px 20px -2px rgba(1, 35, 15, 0.18)',
       },
       maxWidth: {
         container: 'var(--container)',

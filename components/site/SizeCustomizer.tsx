@@ -288,7 +288,7 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
                 height={Math.max(svgH - 16, 20)}
                 rx={3}
                 fill="none"
-                stroke="#4A545E"
+                stroke="#3F6652"
                 strokeWidth={1.5}
               />
 
@@ -303,7 +303,7 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
                       y1={shelfY}
                       x2={svgX + svgW - 10}
                       y2={shelfY}
-                      stroke="#B7BFC7"
+                      stroke="#B5C9BC"
                       strokeWidth={1.5}
                       strokeDasharray="4 2"
                       opacity={0.6}
@@ -316,7 +316,7 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
                 cx={svgX + svgW / 2}
                 cy={svgY + svgH / 2}
                 r={Math.min(svgW, svgH) * 0.14}
-                fill="#14171A"
+                fill="#01230F"
                 stroke="#C8963E"
                 strokeWidth={2}
               />
@@ -334,7 +334,7 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
                 width={4}
                 height={28}
                 rx={2}
-                fill="#B7BFC7"
+                fill="#B5C9BC"
               />
             </g>
 
