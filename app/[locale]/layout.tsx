@@ -10,6 +10,7 @@ import { Header } from '@/components/site/Header';
 import { Footer } from '@/components/site/Footer';
 import { StickyActionBar } from '@/components/site/StickyActionBar';
 import { getLocalBusinessJsonLd } from '@/lib/seo';
+import { getSiteSettings } from '@/lib/settings';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -60,6 +61,7 @@ export default async function LocaleLayout({
   const dir = locale === 'ur' ? 'rtl' : 'ltr';
 
   const localBusinessJsonLd = getLocalBusinessJsonLd();
+  const siteSettings = await getSiteSettings();
 
   return (
     <html
@@ -75,11 +77,11 @@ export default async function LocaleLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-paper text-steel-900 antialiased selection:bg-brass-500 selection:text-white">
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <Header />
+          <Header logoSrc={siteSettings.logo} />
           <main className="flex-1 pt-14 sm:pt-[72px] pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
             {children}
           </main>
-          <Footer />
+          <Footer logoSrc={siteSettings.logo} />
           <StickyActionBar />
         </NextIntlClientProvider>
       </body>

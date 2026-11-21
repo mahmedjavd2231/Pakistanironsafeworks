@@ -6,7 +6,7 @@ import siteConfig from '@/content/site.json';
 import { Phone, MapPin, Clock, MessageSquare, ExternalLink } from 'lucide-react';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 
-export function Footer() {
+export function Footer({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
   const t = useTranslations('footer');
   const tNav = useTranslations('nav');
   const currentYear = new Date().getFullYear();
@@ -40,7 +40,7 @@ export function Footer() {
             <Link href="/" className="flex items-center gap-2 group">
               <div className="relative w-8 h-8">
                 <Image
-                  src="/brand/icon.svg"
+                  src={logoSrc}
                   alt="Pakistan Iron Safe Works Logo"
                   fill
                   className="object-contain"
