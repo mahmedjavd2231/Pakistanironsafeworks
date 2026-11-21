@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Heavy-Duty Safes, Fireproof Almirahs & Steel Lockers in Karachi',
     start_url: '/',
     display: 'standalone',
-    background_color: '#FAFAF8',
-    theme_color: '#1B1F23',
+    background_color: '#F8FAF7',
+    theme_color: '#01411C',
     icons: [
       {
         src: '/brand/icon.svg',
