@@ -8,7 +8,8 @@
     "faq": "FAQ",
     "contact": "Contact",
     "getQuote": "Get Quote",
-    "phone": "0333 3814911"
+    "phone": "0333 3814911",
+    "callShop": "Call Shop"
   },
   "hero": {
     "eyebrow": "KARACHI · MANUFACTURER & SHOP",
@@ -69,7 +70,15 @@
     "callWorkshop": "Call the Workshop",
     "whatsappWorkshop": "WhatsApp Us",
     "clientsEyebrow": "OUR CLIENTS",
-    "clientsTitle": "Trusted by"
+    "clientsTitle": "Trusted by",
+    "heroImageAlt": "Safes and almirahs at Pakistan Iron Safe Works, Karachi",
+    "heroCaption": "Karachi workshop & showroom",
+    "exploreProducts": "Explore products",
+    "customEyebrow": "Made-to-measure workshop",
+    "viewAllCatalogue": "View full catalogue",
+    "serveEyebrow": "Applications & clients",
+    "viewAllFaqs": "View all frequently asked questions",
+    "visitDesc": "Visit our showroom in Aram Bagh to check steel thickness, finish quality and lock mechanisms before you order."
   },
   "products": {
     "title": "Our Products",
@@ -159,6 +168,20 @@
   "sticky": {
     "call": "Call Now",
     "whatsapp": "WhatsApp",
-    "quote": "Get Quote"
+    "quote": "Get Quote",
+    "label": "Quick contact"
+  },
+  "reviewBadge": {
+    "title": "See our reviews on Google",
+    "onGoogle": "on Google",
+    "reviews": "{count} reviews"
+  },
+  "map": {
+    "load": "Load interactive map",
+    "directions": "Get directions",
+    "iframeTitle": "Map: Pakistan Iron Safe Works, Aram Bagh, Karachi"
+  },
+  "common": {
+    "skipToContent": "Skip to main content"
   }
 }

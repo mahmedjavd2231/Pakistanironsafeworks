@@ -31,6 +31,7 @@ export default async function ContactPage({
 
       <div>
         <SectionHeading
+          as="h1"
           eyebrow="GET IN TOUCH"
           title={isUrdu ? 'رابطہ اور شو روم کی تفصیلات' : 'Visit or Contact Us'}
           lede={
@@ -49,17 +50,17 @@ export default async function ContactPage({
           className="bg-white p-6 rounded-lg border border-steel-200 shadow-sm hover:shadow-card hover:border-steel-400 transition-all flex flex-col justify-between"
         >
           <div>
-            <div className="w-10 h-10 rounded bg-steel-900 text-brass-300 flex items-center justify-center mb-4">
+            <div className="w-10 h-10 rounded bg-steel-50 border border-steel-100 text-steel-800 flex items-center justify-center mb-4">
               <Phone className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-display font-bold text-steel-900 mb-1">
+            <h2 className="text-base font-display font-bold text-steel-900 mb-1">
               Direct Workshop Phone
-            </h3>
+            </h2>
             <p className="text-lg font-bold text-signal-700">
               {siteConfig.phoneDisplay}
             </p>
           </div>
-          <span className="mt-4 text-xs font-semibold text-steel-500">
+          <span className="mt-4 text-xs font-semibold text-steel-600">
             Tap to call directly →
           </span>
         </a>
@@ -75,9 +76,9 @@ export default async function ContactPage({
             <div className="w-10 h-10 rounded bg-whatsapp text-white flex items-center justify-center mb-4">
               <MessageSquare className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-display font-bold text-steel-900 mb-1">
+            <h2 className="text-base font-display font-bold text-steel-900 mb-1">
               WhatsApp Chat
-            </h3>
+            </h2>
             <p className="text-lg font-bold text-whatsapp">
               {siteConfig.whatsappDisplay}
             </p>
@@ -90,12 +91,12 @@ export default async function ContactPage({
         {/* Address */}
         <div className="bg-white p-6 rounded-lg border border-steel-200 shadow-sm flex flex-col justify-between">
           <div>
-            <div className="w-10 h-10 rounded bg-steel-900 text-brass-300 flex items-center justify-center mb-4">
+            <div className="w-10 h-10 rounded bg-steel-50 border border-steel-100 text-steel-800 flex items-center justify-center mb-4">
               <MapPin className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-display font-bold text-steel-900 mb-1">
+            <h2 className="text-base font-display font-bold text-steel-900 mb-1">
               Aram Bagh Showroom
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm text-steel-600 leading-relaxed">
               {siteConfig.address.line1}, {siteConfig.address.line2}, {siteConfig.address.city}
             </p>
@@ -108,18 +109,18 @@ export default async function ContactPage({
         {/* Hours */}
         <div className="bg-white p-6 rounded-lg border border-steel-200 shadow-sm flex flex-col justify-between">
           <div>
-            <div className="w-10 h-10 rounded bg-steel-900 text-brass-300 flex items-center justify-center mb-4">
+            <div className="w-10 h-10 rounded bg-steel-50 border border-steel-100 text-steel-800 flex items-center justify-center mb-4">
               <Clock className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-display font-bold text-steel-900 mb-1">
+            <h2 className="text-base font-display font-bold text-steel-900 mb-1">
               Working Hours
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm text-steel-600 leading-relaxed">
               Mon–Sat: Opens 11:00 AM<br />
               Sunday: Closed
             </p>
           </div>
-          <span className="mt-4 text-xs font-semibold text-emerald-600">
+          <span className="mt-4 text-xs font-semibold text-emerald-700">
             Open 6 Days a Week
           </span>
         </div>
@@ -135,9 +136,9 @@ export default async function ContactPage({
         </div>
 
         <div className="lg:col-span-4 bg-steel-100 p-6 sm:p-8 rounded-lg border border-steel-200 space-y-6">
-          <h3 className="text-lg font-display font-bold text-steel-900">
+          <h2 className="text-lg font-display font-bold text-steel-900">
             Visiting Instructions
-          </h3>
+          </h2>
           <p className="text-xs sm:text-sm text-steel-600 leading-relaxed">
             We are located in the heart of Aram Bagh Furniture Market on Panjrapur Road. You can easily find parking along the market access lanes.
           </p>

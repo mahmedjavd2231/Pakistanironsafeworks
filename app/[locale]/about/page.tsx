@@ -34,6 +34,7 @@ export default async function AboutPage({
       {/* Header */}
       <div>
         <SectionHeading
+          as="h1"
           eyebrow="ESTABLISHED KARACHI MANUFACTURER"
           title={isUrdu ? 'پاکستان آئرن سیف ورکس کے بارے میں' : 'About Pakistan Iron Safe Works'}
           lede={
@@ -46,7 +47,7 @@ export default async function AboutPage({
 
       {/* Visual & Story Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div className="lg:col-span-6 relative aspect-[4/3] rounded-lg overflow-hidden border-2 border-steel-200 shadow-card bg-steel-950">
+        <div className="lg:col-span-6 relative aspect-[4/3] rounded-lg overflow-hidden border-2 border-steel-200 shadow-card bg-steel-50">
           <Image
             src={siteSettings.heroImage}
             alt="Pakistan Iron Safe Works Workshop Display"
@@ -80,7 +81,7 @@ export default async function AboutPage({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="bg-white p-6 rounded-md shadow-sm border border-steel-200">
-            <div className="w-12 h-12 rounded bg-steel-900 text-brass-300 flex items-center justify-center mb-4">
+            <div aria-hidden="true" className="w-12 h-12 rounded bg-steel-50 border border-steel-100 text-steel-800 flex items-center justify-center mb-4">
               <Ruler className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-display font-bold text-steel-900 mb-2">
@@ -92,7 +93,7 @@ export default async function AboutPage({
           </div>
 
           <div className="bg-white p-6 rounded-md shadow-sm border border-steel-200">
-            <div className="w-12 h-12 rounded bg-steel-900 text-brass-300 flex items-center justify-center mb-4">
+            <div aria-hidden="true" className="w-12 h-12 rounded bg-steel-50 border border-steel-100 text-steel-800 flex items-center justify-center mb-4">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-display font-bold text-steel-900 mb-2">
@@ -104,7 +105,7 @@ export default async function AboutPage({
           </div>
 
           <div className="bg-white p-6 rounded-md shadow-sm border border-steel-200">
-            <div className="w-12 h-12 rounded bg-steel-900 text-brass-300 flex items-center justify-center mb-4">
+            <div aria-hidden="true" className="w-12 h-12 rounded bg-steel-50 border border-steel-100 text-steel-800 flex items-center justify-center mb-4">
               <Award className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-display font-bold text-steel-900 mb-2">
@@ -151,11 +152,11 @@ export default async function AboutPage({
       </div>
 
       {/* CTA Box */}
-      <div className="bg-signal-600 text-white p-8 sm:p-10 rounded-lg text-center space-y-4">
-        <h3 className="text-2xl sm:text-3xl font-display font-bold">
+      <div className="bg-brass-500 text-steel-950 p-8 sm:p-10 rounded-lg text-center space-y-4 border border-brass-600">
+        <h2 className="text-2xl sm:text-3xl font-display font-bold text-steel-950">
           Visit Our Aram Bagh Showroom
-        </h3>
-        <p className="text-white/90 max-w-lg mx-auto text-sm sm:text-base">
+        </h2>
+        <p className="text-steel-950 max-w-lg mx-auto text-sm sm:text-base">
           Come see our physical inventory, touch the metal, and discuss your custom requirements in person.
         </p>
         <div className="pt-2 flex flex-wrap justify-center gap-4">

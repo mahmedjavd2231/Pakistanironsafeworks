@@ -30,6 +30,7 @@ export default async function ProductsPage({
 
       <div className="my-6">
         <SectionHeading
+          as="h1"
           eyebrow="MADE IN KARACHI"
           title={t('title')}
           lede={t('intro')}

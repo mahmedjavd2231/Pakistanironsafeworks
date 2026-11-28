@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
   <defs>
     <linearGradient id="steel-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#01411C"/>
-      <stop offset="50%" stop-color="#0B4A29"/>
-      <stop offset="100%" stop-color="#01230F"/>
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#F3F8F5"/>
+      <stop offset="100%" stop-color="#E3EDE6"/>
     </linearGradient>
     <pattern id="brushed" width="4" height="4" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="4" y2="0" stroke="rgba(255,255,255,0.02)" stroke-width="1"/>
+      <line x1="0" y1="0" x2="4" y2="0" stroke="rgba(1,65,28,0.03)" stroke-width="1"/>
     </pattern>
   </defs>
 
@@ -35,7 +35,5 @@
   </g>
 
   <!-- Labels -->
-  <text x="400" y="470" text-anchor="middle" fill="#FFFFFF" font-family="'Barlow Condensed', sans-serif" font-weight="700" font-size="28" letter-spacing="1">HEAVY-DUTY IRON SAFE</text>
-  <text x="400" y="500" text-anchor="middle" fill="#C8963E" font-family="'Inter', sans-serif" font-size="14" font-weight="500">PAKISTAN IRON SAFE WORKS · KARACHI</text>
-  <text x="400" y="530" text-anchor="middle" fill="#B5C9BC" font-family="'Inter', sans-serif" font-size="12" opacity="0.7">[ Genuine Workshop Photo Coming Soon ]</text>
+  <text x="400" y="530" text-anchor="middle" fill="#3F6652" font-family="'Inter', sans-serif" font-size="14">[ Genuine Workshop Photo Coming Soon ]</text>
 </svg>

@@ -2,7 +2,7 @@
  * Colours as a single line of comma-separated hex codes, in this fixed order:
  *
  *   main, background, highlight, button, whatsapp
- *   e.g. #01411C, #F8FAF7, #C8963E, #B3261E, #1FAF5A
+ *   e.g. #01411C, #F8FAF7, #C8963E, #B3261E, #178244
  *
  * Used by the Designer page so colours can be copied from a preset or pasted in one go.
  */

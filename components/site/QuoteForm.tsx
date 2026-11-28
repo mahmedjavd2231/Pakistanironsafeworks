@@ -132,10 +132,11 @@ Please confirm receipt and share pricing.`;
       {/* Name and Phone */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
+          <label htmlFor="qf-1" className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
             {t('name')}
           </label>
           <input
+                id="qf-1"
             type="text"
             placeholder="Muhammad Ahmed"
             {...register('name')}
@@ -149,10 +150,11 @@ Please confirm receipt and share pricing.`;
         </div>
 
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
+          <label htmlFor="qf-2" className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
             {t('phone')}
           </label>
           <input
+                id="qf-2"
             type="tel"
             inputMode="tel"
             placeholder="0333 1234567"
@@ -170,10 +172,11 @@ Please confirm receipt and share pricing.`;
       {/* Email & City */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
+          <label htmlFor="qf-3" className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
             {t('email')}
           </label>
           <input
+                id="qf-3"
             type="email"
             placeholder="name@example.com"
             {...register('email')}
@@ -185,10 +188,11 @@ Please confirm receipt and share pricing.`;
         </div>
 
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
+          <label htmlFor="qf-4" className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
             {t('city')}
           </label>
           <input
+                id="qf-4"
             type="text"
             defaultValue="Karachi"
             {...register('city')}
@@ -200,10 +204,11 @@ Please confirm receipt and share pricing.`;
       {/* Need and Quantity */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="sm:col-span-2">
-          <label className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
+          <label htmlFor="qf-5" className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
             {t('need')}
           </label>
           <select
+                id="qf-5"
             {...register('need')}
             className="w-full px-4 py-2.5 rounded border border-steel-300 text-sm text-steel-900 bg-white focus:outline-none focus:ring-2 focus:ring-brass-500"
           >
@@ -219,10 +224,11 @@ Please confirm receipt and share pricing.`;
         </div>
 
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
+          <label htmlFor="qf-6" className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
             {t('quantity')}
           </label>
           <input
+                id="qf-6"
             type="number"
             min={1}
             max={1000}
@@ -235,10 +241,11 @@ Please confirm receipt and share pricing.`;
 
       {/* Lock preference */}
       <div>
-        <label className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
+        <label htmlFor="qf-7" className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
           {t('lock')}
         </label>
         <select
+                id="qf-7"
           {...register('lock')}
           className="w-full px-4 py-2.5 rounded border border-steel-300 text-sm text-steel-900 bg-white focus:outline-none focus:ring-2 focus:ring-brass-500"
         >
@@ -251,10 +258,11 @@ Please confirm receipt and share pricing.`;
 
       {/* Message */}
       <div>
-        <label className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
+        <label htmlFor="qf-8" className="block text-xs font-bold uppercase tracking-wider text-steel-800 mb-1">
           {t('message')}
         </label>
         <textarea
+                id="qf-8"
           rows={3}
           placeholder="e.g. Dimensions approx 36x24x18 inches, 2 shelves, delivery needed to Clifton Karachi..."
           {...register('message')}
@@ -290,7 +298,7 @@ Please confirm receipt and share pricing.`;
         <span>{isSubmitting ? t('submitting') : t('submit')}</span>
       </Button>
 
-      <p className="text-center text-[11px] text-steel-400">
+      <p className="text-center text-[11px] text-steel-600">
         {t('reassurance')}
       </p>
     </form>

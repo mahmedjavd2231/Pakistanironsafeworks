@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { NextIntlClientProvider } from 'next-intl';
 import { routing } from '@/i18n/routing';
 import { fontVariables } from '@/lib/fonts';
@@ -76,6 +76,7 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const messages = await getMessages();
+  const tCommon = await getTranslations('common');
   const dir = locale === 'ur' ? 'rtl' : 'ltr';
 
   const localBusinessJsonLd = getLocalBusinessJsonLd();
@@ -102,8 +103,14 @@ export default async function LocaleLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-paper text-steel-900 antialiased selection:bg-brass-500 selection:text-white">
         <NextIntlClientProvider locale={locale} messages={messages}>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[60] focus:px-4 focus:py-3 focus:rounded focus:bg-steel-900 focus:text-white focus:font-semibold"
+          >
+            {tCommon('skipToContent')}
+          </a>
           <Header logoSrc={logoSrc} />
-          <main className="flex-1 pt-14 sm:pt-[72px] pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
+          <main id="main-content" tabIndex={-1} className="focus:outline-none flex-1 pt-14 sm:pt-[72px] pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
             {children}
           </main>
           <Footer logoSrc={logoSrc} />

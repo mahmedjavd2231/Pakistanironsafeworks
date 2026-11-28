@@ -36,7 +36,7 @@ export const PRESETS: Preset[] = [
     background: '#F8FAF7',
     accent: '#C8963E',
     button: '#B3261E',
-    whatsapp: '#1FAF5A',
+    whatsapp: '#178244',
     scale: {
       50: '#F3F8F5',
       100: '#E8F0EA',
@@ -51,7 +51,7 @@ export const PRESETS: Preset[] = [
       950: '#01230F',
     },
     accent300: '#E3C186',
-    accent600: '#A87A2A',
+    accent600: '#86601F',
     button700: '#8F1D17',
   },
   {
@@ -61,7 +61,7 @@ export const PRESETS: Preset[] = [
     background: '#FAFAF8',
     accent: '#C8963E',
     button: '#B3261E',
-    whatsapp: '#1FAF5A',
+    whatsapp: '#178244',
   },
   {
     id: 'navy-gold',
@@ -70,7 +70,7 @@ export const PRESETS: Preset[] = [
     background: '#F7F8FA',
     accent: '#C9A227',
     button: '#B3261E',
-    whatsapp: '#1FAF5A',
+    whatsapp: '#178244',
   },
   {
     id: 'charcoal-copper',
@@ -79,7 +79,7 @@ export const PRESETS: Preset[] = [
     background: '#FAF8F5',
     accent: '#B87333',
     button: '#9F2A1C',
-    whatsapp: '#1FAF5A',
+    whatsapp: '#178244',
   },
   {
     id: 'maroon-gold',
@@ -88,7 +88,7 @@ export const PRESETS: Preset[] = [
     background: '#FBF8F6',
     accent: '#C8963E',
     button: '#B4430C',
-    whatsapp: '#1FAF5A',
+    whatsapp: '#178244',
   },
 ];
 

@@ -8,6 +8,8 @@ interface SectionHeadingProps {
   align?: 'center' | 'start';
   dark?: boolean;
   className?: string;
+  /** Use "h1" for the main heading at the top of a page (one per page). */
+  as?: 'h1' | 'h2';
 }
 
 export function SectionHeading({
@@ -17,6 +19,7 @@ export function SectionHeading({
   align = 'start',
   dark = false,
   className,
+  as: Heading = 'h2',
 }: SectionHeadingProps) {
   const isCenter = align === 'center';
 
@@ -30,6 +33,7 @@ export function SectionHeading({
     >
       {/* Brass Hairline Rule */}
       <div
+        aria-hidden="true"
         className={clsx(
           'brass-rule',
           isCenter ? 'mx-auto' : ''
@@ -47,14 +51,14 @@ export function SectionHeading({
         </span>
       )}
 
-      <h2
+      <Heading
         className={clsx(
           'text-3xl sm:text-4xl lg:text-5xl font-display font-bold tracking-tight',
           dark ? 'text-white' : 'text-steel-900'
         )}
       >
         {title}
-      </h2>
+      </Heading>
 
       {lede && (
         <p

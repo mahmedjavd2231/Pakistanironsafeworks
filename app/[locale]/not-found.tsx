@@ -6,7 +6,7 @@ import { getWhatsAppUrl } from '@/lib/whatsapp';
 export default function NotFound() {
   return (
     <div className="py-20 sm:py-32 max-w-container mx-auto px-4 sm:px-6 text-center space-y-6">
-      <div className="w-16 h-16 rounded-full bg-steel-900 border border-brass-500/50 text-brass-300 flex items-center justify-center mx-auto shadow-elevated">
+      <div aria-hidden="true" className="w-16 h-16 rounded-full bg-white border border-brass-500/50 text-brass-600 flex items-center justify-center mx-auto shadow-card">
         <ShieldAlert className="w-8 h-8" />
       </div>
 

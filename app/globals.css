@@ -19,10 +19,10 @@
 
   --brass-300: 227 193 134; /* #E3C186 */
   --brass-500: 200 150 62; /* #C8963E */
-  --brass-600: 168 122 42; /* #A87A2A */
+  --brass-600: 134 96 31; /* #86601F — gold for text on light backgrounds (AA) */
   --signal-600: 179 38 30; /* #B3261E */
   --signal-700: 143 29 23; /* #8F1D17 */
-  --whatsapp: 31 175 90; /* #1FAF5A */
+  --whatsapp: 23 130 68; /* #178244 — white text passes AA (4.9:1) */
 
   /* Card/panel background. White in light mode; the Designer's dark mode changes it. */
   --surface: 255 255 255;
@@ -86,6 +86,24 @@
     radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 60%),
     linear-gradient(180deg, rgb(var(--steel-950) / 0.8) 0%, rgb(var(--steel-950) / 0.98) 100%),
     repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.012) 2px, rgba(255, 255, 255, 0.012) 4px);
+}
+
+/* Light hero: page background with a soft brand tint (follows the Designer colours) */
+.bg-hero {
+  background-color: rgb(var(--paper));
+  background-image:
+    radial-gradient(ellipse at 85% 10%, rgb(var(--brass-300) / 0.22) 0%, transparent 45%),
+    radial-gradient(ellipse at 0% 100%, rgb(var(--steel-100)) 0%, transparent 55%),
+    linear-gradient(180deg, rgb(var(--paper)) 0%, rgb(var(--steel-50)) 100%);
+}
+
+/* Light map placeholder with a faint grid */
+.bg-map-light {
+  background-color: rgb(var(--steel-50));
+  background-image:
+    linear-gradient(rgb(var(--steel-100)) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--steel-100)) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* Brass hairline divider rule */

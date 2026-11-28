@@ -4,6 +4,13 @@
  * live preview uses exactly the same logic as the website.
  */
 import { contrastRatio, hexToRgb, isHex, rgbToHex, shade, tint, toChannels, type Rgb } from './color';
+
+/** Darken a colour step by step until it reaches `ratio` contrast against `bg` (for text colours). */
+function ensureContrast(color: Rgb, bg: Rgb, ratio: number): Rgb {
+  let c = color;
+  for (let i = 0; i < 20 && contrastRatio(c, bg) < ratio; i++) c = shade(c, 0.08);
+  return c;
+}
 import {
   BODY_FONTS,
   CORNER_OPTIONS,
@@ -152,7 +159,8 @@ export function resolveTheme(input: BrandKitInput | null | undefined): ResolvedT
     accent: {
       300: presetShade(preset.accent300, customAccent, tint(accent500, 0.4)),
       500: accent500,
-      600: presetShade(preset.accent600, customAccent, shade(accent500, 0.16)),
+      // Used for gold TEXT on light backgrounds, so it must stay readable (WCAG AA on light sections).
+      600: presetShade(preset.accent600, customAccent, ensureContrast(shade(accent500, 0.16), tint(primary[900], 0.9), 4.6)),
     },
     button: { 600: button600, 700: presetShade(preset.button700, customButton, shade(button600, 0.2)) },
     whatsapp: pickColor(kit.whatsappColor, preset.whatsapp),
@@ -189,7 +197,7 @@ export function themeToCssVars(theme: ResolvedTheme): Record<string, string> {
 }
 
 /**
- * Overrides for light-coloured areas in dark mode. Header, footer, hero and other
+ * Overrides for light-coloured areas in dark mode. Footer and other
  * already-dark sections get the normal (light-mode) values back — see DARK_KEEP_SELECTOR.
  */
 export function themeToDarkCssVars(theme: ResolvedTheme): Record<string, string> {
@@ -213,7 +221,6 @@ export function themeToDarkCssVars(theme: ResolvedTheme): Record<string, string>
 const startsWithClass = (prefix: string) => `[class^="${prefix}"],[class*=" ${prefix}"]`;
 
 export const DARK_KEEP_SELECTOR = [
-  'header',
   'footer',
   '.bg-brushed-steel',
   startsWithClass('bg-steel-8'),

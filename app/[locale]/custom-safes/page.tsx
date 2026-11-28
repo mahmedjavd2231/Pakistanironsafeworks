@@ -31,6 +31,7 @@ export default async function CustomSafesPage({
       {/* Hero / Header */}
       <div>
         <SectionHeading
+          as="h1"
           eyebrow="MADE TO MEASURE IN KARACHI"
           title={t('title')}
           lede={t('subtitle')}
@@ -50,7 +51,7 @@ export default async function CustomSafesPage({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-white p-6 rounded-md shadow-sm border border-steel-200">
-            <div className="w-10 h-10 rounded bg-steel-900 text-brass-300 flex items-center justify-center mb-4">
+            <div className="w-10 h-10 rounded bg-steel-50 border border-steel-100 text-steel-800 flex items-center justify-center mb-4">
               <Ruler className="w-5 h-5" />
             </div>
             <h3 className="font-display font-bold text-lg text-steel-900 mb-2">
@@ -62,7 +63,7 @@ export default async function CustomSafesPage({
           </div>
 
           <div className="bg-white p-6 rounded-md shadow-sm border border-steel-200">
-            <div className="w-10 h-10 rounded bg-steel-900 text-brass-300 flex items-center justify-center mb-4">
+            <div className="w-10 h-10 rounded bg-steel-50 border border-steel-100 text-steel-800 flex items-center justify-center mb-4">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <h3 className="font-display font-bold text-lg text-steel-900 mb-2">
@@ -74,7 +75,7 @@ export default async function CustomSafesPage({
           </div>
 
           <div className="bg-white p-6 rounded-md shadow-sm border border-steel-200">
-            <div className="w-10 h-10 rounded bg-steel-900 text-brass-300 flex items-center justify-center mb-4">
+            <div className="w-10 h-10 rounded bg-steel-50 border border-steel-100 text-steel-800 flex items-center justify-center mb-4">
               <Lock className="w-5 h-5" />
             </div>
             <h3 className="font-display font-bold text-lg text-steel-900 mb-2">
@@ -110,17 +111,17 @@ export default async function CustomSafesPage({
             </div>
           ))}
         </div>
-        <p className="text-xs text-steel-500 italic">
+        <p className="text-xs text-steel-600 italic">
           * Options depend on the model and structural feasibility — we will confirm exact engineering specifications with you before fabrication.
         </p>
       </div>
 
       {/* CTA Band */}
-      <div className="bg-steel-950 text-white p-8 sm:p-12 rounded-lg text-center space-y-4">
-        <h3 className="text-2xl sm:text-3xl font-display font-bold">
+      <div className="bg-brass-500 text-steel-950 p-8 sm:p-10 rounded-lg text-center space-y-4 border border-brass-600">
+        <h2 className="text-2xl sm:text-3xl font-display font-bold text-steel-950">
           Ready to Discuss Your Custom Dimensions?
-        </h3>
-        <p className="text-steel-300 max-w-xl mx-auto text-sm sm:text-base">
+        </h2>
+        <p className="text-steel-950 max-w-xl mx-auto text-sm sm:text-base">
           Send us your measurements or architectural drawings on WhatsApp for an immediate assessment.
         </p>
         <div className="pt-2 flex flex-wrap justify-center gap-4">

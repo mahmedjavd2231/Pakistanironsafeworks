@@ -68,7 +68,7 @@ export function GalleryView({ items }: GalleryViewProps) {
               onClick={() => setSelectedItem(item)}
               className="group cursor-pointer bg-white border border-steel-200 rounded-lg overflow-hidden shadow-card hover:shadow-elevated hover:border-steel-400 transition-all"
             >
-              <div className="relative aspect-[4/3] w-full bg-steel-950 overflow-hidden">
+              <div className="relative aspect-[4/3] w-full bg-steel-50 overflow-hidden">
                 <Image
                   src={item.src}
                   alt={title}
@@ -84,10 +84,10 @@ export function GalleryView({ items }: GalleryViewProps) {
               </div>
 
               <div className="p-4">
-                <h3 className="font-display font-bold text-base text-steel-900 group-hover:text-signal-700 transition-colors">
+                <h2 className="font-display font-bold text-base text-steel-900 group-hover:text-signal-700 transition-colors">
                   {title}
-                </h3>
-                <p className="mt-1 text-xs text-steel-500">
+                </h2>
+                <p className="mt-1 text-xs text-steel-600">
                   {item.caption}
                 </p>
               </div>
@@ -127,9 +127,9 @@ export function GalleryView({ items }: GalleryViewProps) {
             </div>
 
             <div className="p-6 bg-steel-900 text-white">
-              <h3 className="text-xl font-display font-bold text-brass-300">
+              <h2 className="text-xl font-display font-bold text-brass-300">
                 {isUrdu && selectedItem.title_ur ? selectedItem.title_ur : selectedItem.title}
-              </h3>
+              </h2>
               <p className="mt-1 text-sm text-steel-300">
                 {selectedItem.caption}
               </p>

@@ -65,7 +65,7 @@ export function ProductCatalogue({ products, categories }: ProductCatalogueProps
       <div className="bg-white border border-steel-200 rounded-lg p-4 sm:p-6 shadow-sm space-y-4">
         {/* Search input */}
         <div className="relative">
-          <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-steel-400 rtl:left-auto rtl:right-3.5" />
+          <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-steel-600 rtl:left-auto rtl:right-3.5" />
           <input
             type="text"
             value={searchQuery}
@@ -76,7 +76,7 @@ export function ProductCatalogue({ products, categories }: ProductCatalogueProps
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-steel-400 hover:text-steel-600 rtl:right-auto rtl:left-3"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-steel-600 hover:text-steel-600 rtl:right-auto rtl:left-3"
             >
               <X className="w-4 h-4" />
             </button>
@@ -136,7 +136,7 @@ export function ProductCatalogue({ products, categories }: ProductCatalogueProps
       </div>
 
       {/* Results Count & Product Grid */}
-      <div className="flex items-center justify-between text-xs text-steel-500">
+      <div className="flex items-center justify-between text-xs text-steel-600">
         <span>
           Showing <strong>{filteredProducts.length}</strong> products
         </span>
@@ -157,13 +157,13 @@ export function ProductCatalogue({ products, categories }: ProductCatalogueProps
       {filteredProducts.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProducts.map((product) => (
-            <ProductCard key={product.slug} product={product} />
+            <ProductCard key={product.slug} product={product} headingLevel="h2" />
           ))}
         </div>
       ) : (
         /* Empty State */
         <div className="bg-white border border-steel-200 rounded-lg p-10 text-center shadow-card space-y-4">
-          <div className="w-12 h-12 rounded-full bg-steel-100 text-steel-500 flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-full bg-steel-100 text-steel-600 flex items-center justify-center mx-auto">
             <Search className="w-6 h-6" />
           </div>
           <h3 className="text-xl font-display font-bold text-steel-900">

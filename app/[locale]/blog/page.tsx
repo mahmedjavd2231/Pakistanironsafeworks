@@ -30,6 +30,7 @@ export default async function BlogPage({
 
       <div>
         <SectionHeading
+          as="h1"
           eyebrow="SECURITY KNOWLEDGE BASE"
           title={isUrdu ? 'سیکیورٹی گائیڈز اور مضامین' : 'Safe Buying Guides & Insights'}
           lede={
@@ -51,7 +52,7 @@ export default async function BlogPage({
               className="bg-white border border-steel-200 rounded-lg p-6 shadow-sm hover:shadow-card hover:border-steel-400 transition-all flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center gap-2 text-xs text-steel-500 mb-3">
+                <div className="flex items-center gap-2 text-xs text-steel-600 mb-3">
                   <Clock className="w-3.5 h-3.5 text-brass-500" />
                   <span>{post.readingTime}</span>
                   <span>•</span>

@@ -152,7 +152,7 @@ export function ColorsCsvInput(props: StringInputProps) {
           rows={2}
           value={pasted}
           readOnly={readOnly}
-          placeholder="#01411C, #F8FAF7, #C8963E, #B3261E, #1FAF5A"
+          placeholder="#01411C, #F8FAF7, #C8963E, #B3261E, #178244"
           style={mono}
           aria-label="Paste 5 hex colour codes"
           onChange={(event) => {

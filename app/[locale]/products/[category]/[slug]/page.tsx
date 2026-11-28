@@ -105,7 +105,7 @@ export default async function ProductDetailPage({
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left Column: Image Gallery (6 cols) */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="relative aspect-[4/3] rounded-lg overflow-hidden border-2 border-steel-200 shadow-card bg-steel-950">
+          <div className="relative aspect-[4/3] rounded-lg overflow-hidden border-2 border-steel-200 shadow-card bg-steel-50">
             <Image
               src={imageSrc}
               alt={imageAlt}
@@ -115,8 +115,8 @@ export default async function ProductDetailPage({
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
             {product.customSize && (
-              <div className="absolute top-3 left-3 bg-steel-900/90 backdrop-blur-sm text-brass-300 border border-steel-700/80 px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow">
-                <ShieldCheck className="w-3.5 h-3.5 text-brass-500" />
+              <div className="absolute top-3 start-3 bg-white/95 backdrop-blur-sm text-steel-900 border border-steel-200 px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-subtle">
+                <ShieldCheck className="w-3.5 h-3.5 text-brass-600" aria-hidden="true" />
                 <span>Custom Size Available</span>
               </div>
             )}
@@ -150,14 +150,14 @@ export default async function ProductDetailPage({
           {/* Price Note & Reassurance */}
           <div className="p-4 rounded-lg bg-steel-100 border border-steel-200 flex items-center justify-between">
             <div>
-              <span className="text-xs text-steel-500 uppercase font-bold tracking-wider block">
+              <span className="text-xs text-steel-600 uppercase font-bold tracking-wider block">
                 Estimated Price
               </span>
               <span className="text-xl sm:text-2xl font-display font-extrabold text-signal-700">
                 {product.priceNote}
               </span>
             </div>
-            <span className="text-xs text-steel-500 text-end">
+            <span className="text-xs text-steel-600 text-end">
               Varies by dimensions<br />and locking mechanism
             </span>
           </div>
@@ -196,9 +196,9 @@ export default async function ProductDetailPage({
           {/* Key Features Bullets */}
           {features && features.length > 0 && (
             <div className="pt-4 border-t border-steel-200">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-steel-800 mb-3 font-display">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-steel-800 mb-3 font-display">
                 Key Features
-              </h3>
+              </h2>
               <ul className="space-y-2">
                 {features.map((feat, idx) => (
                   <li key={idx} className="flex items-start gap-2.5 text-sm text-steel-700">
@@ -213,9 +213,9 @@ export default async function ProductDetailPage({
           {/* Specifications Table */}
           {product.specs && Object.keys(product.specs).length > 0 && (
             <div className="pt-4 border-t border-steel-200">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-steel-800 mb-3 font-display">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-steel-800 mb-3 font-display">
                 Technical Specifications
-              </h3>
+              </h2>
               <div className="rounded border border-steel-200 overflow-hidden text-xs sm:text-sm">
                 <table className="w-full divide-y divide-steel-200">
                   <tbody className="divide-y divide-steel-200 bg-white">
@@ -241,9 +241,9 @@ export default async function ProductDetailPage({
           {/* Detailed Description */}
           {fullDesc && (
             <div className="pt-4 border-t border-steel-200">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-steel-800 mb-2 font-display">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-steel-800 mb-2 font-display">
                 Overview
-              </h3>
+              </h2>
               <p className="text-sm text-steel-600 leading-relaxed">
                 {fullDesc}
               </p>

@@ -75,10 +75,10 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
         <div className="lg:col-span-7 space-y-6">
           <div className="flex items-center justify-between pb-3 border-b border-steel-100">
             <div className="flex items-center gap-2">
-              <Sliders className="w-5 h-5 text-brass-500" />
-              <h3 className="text-xl font-display font-bold text-steel-900">
+              <Sliders className="w-5 h-5 text-brass-600" aria-hidden="true" />
+              <h2 className="text-xl font-display font-bold text-steel-900">
                 {t('customizerTitle')}
-              </h3>
+              </h2>
             </div>
 
             {/* Unit Toggle */}
@@ -106,10 +106,11 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
 
           {/* Product Type Selection */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-steel-700 mb-2">
+            <label htmlFor="sc-1" className="block text-xs font-bold uppercase tracking-wider text-steel-700 mb-2">
               {t('itemType')}
             </label>
             <select
+                id="sc-1"
               value={itemType}
               onChange={(e) => setItemType(e.target.value)}
               className="w-full px-3 py-2.5 rounded bg-steel-100 border border-steel-300 text-steel-900 text-sm font-medium focus:ring-2 focus:ring-brass-500 focus:outline-none"
@@ -125,10 +126,11 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
           {/* Dimensions Sliders / Inputs */}
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-steel-700 mb-1">
+              <label htmlFor="sc-2" className="block text-xs font-bold uppercase tracking-wider text-steel-700 mb-1">
                 {t('height')} ({unit})
               </label>
               <input
+                id="sc-2"
                 type="number"
                 min={12}
                 max={unit === 'in' ? 96 : 240}
@@ -139,10 +141,11 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-steel-700 mb-1">
+              <label htmlFor="sc-3" className="block text-xs font-bold uppercase tracking-wider text-steel-700 mb-1">
                 {t('width')} ({unit})
               </label>
               <input
+                id="sc-3"
                 type="number"
                 min={10}
                 max={unit === 'in' ? 84 : 200}
@@ -153,10 +156,11 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-steel-700 mb-1">
+              <label htmlFor="sc-4" className="block text-xs font-bold uppercase tracking-wider text-steel-700 mb-1">
                 {t('depth')} ({unit})
               </label>
               <input
+                id="sc-4"
                 type="number"
                 min={8}
                 max={unit === 'in' ? 48 : 120}
@@ -170,10 +174,11 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
           {/* Shelves & Lock Type */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-steel-700 mb-1">
+              <label htmlFor="sc-5" className="block text-xs font-bold uppercase tracking-wider text-steel-700 mb-1">
                 {t('shelves')}: <span className="text-signal-700">{shelves}</span>
               </label>
               <input
+                id="sc-5"
                 type="range"
                 min={0}
                 max={6}
@@ -184,10 +189,11 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-steel-700 mb-1">
+              <label htmlFor="sc-6" className="block text-xs font-bold uppercase tracking-wider text-steel-700 mb-1">
                 {t('lockType')}
               </label>
               <select
+                id="sc-6"
                 value={lockType}
                 onChange={(e) => setLockType(e.target.value)}
                 className="w-full px-3 py-2 rounded bg-steel-100 border border-steel-300 text-steel-900 text-sm focus:ring-2 focus:ring-brass-500"
@@ -202,17 +208,18 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
 
           {/* Color Swatches */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-steel-700 mb-2">
+            <p id="sc-finish" className="block text-xs font-bold uppercase tracking-wider text-steel-700 mb-2">
               {t('finish')}: <span className="font-semibold text-steel-900">{color.name}</span>
-            </label>
-            <div className="flex items-center gap-3">
+            </p>
+            <div className="flex items-center gap-2" role="group" aria-labelledby="sc-finish">
               {colors.map((c) => (
                 <button
                   key={c.hex}
                   type="button"
                   onClick={() => setColor(c)}
                   style={{ backgroundColor: c.hex }}
-                  className={`w-8 h-8 rounded-full border-2 transition-transform duration-200 ${
+                  aria-pressed={color.hex === c.hex}
+                  className={`w-11 h-11 rounded-full border-2 motion-safe:transition-transform duration-200 ${
                     color.hex === c.hex
                       ? 'border-brass-500 scale-110 shadow-md ring-2 ring-brass-300'
                       : 'border-steel-300 hover:scale-105'
@@ -231,7 +238,7 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
               onClick={handleWhatsApp}
               className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-whatsapp text-white font-semibold shadow hover:opacity-95 transition-opacity"
             >
-              <MessageSquare className="w-4 h-4" />
+              <MessageSquare className="w-4 h-4" aria-hidden="true" />
               <span>{t('sendWhatsApp')}</span>
             </button>
 
@@ -247,21 +254,22 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
         </div>
 
         {/* Live SVG Scaled Proportional Preview Column (5 cols) */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center bg-steel-950 p-6 rounded-lg border border-steel-800 shadow-inner">
-          <div className="flex items-center gap-2 mb-2 text-brass-300 text-xs font-bold uppercase tracking-wider">
-            <Shield className="w-3.5 h-3.5 text-brass-500" />
+        <div className="lg:col-span-5 flex flex-col items-center justify-center bg-steel-50 p-6 rounded-lg border border-steel-100">
+          <div className="flex items-center gap-2 mb-2 text-steel-800 text-xs font-bold uppercase tracking-wider">
+            <Shield className="w-3.5 h-3.5 text-brass-600" aria-hidden="true" />
             <span>Live Scaled Preview (Front View)</span>
           </div>
 
           <svg
             viewBox="0 0 300 360"
             className="w-full max-w-[280px] h-[300px] select-none"
-            aria-label="Proportional safe preview"
+            role="img"
+            aria-label={`Safe preview: ${width} × ${height} ${unit}`}
           >
             {/* Background Grid Lines */}
             <defs>
               <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(1,65,28,0.08)" strokeWidth="1" />
               </pattern>
             </defs>
             <rect width="300" height="360" fill="url(#grid)" />
@@ -342,7 +350,7 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
               x="150"
               y="348"
               textAnchor="middle"
-              className="fill-brass-500"
+              className="fill-brass-600"
               fontSize="12"
               fontFamily="sans-serif"
               fontWeight="600"
@@ -354,7 +362,7 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
               y="180"
               textAnchor="middle"
               transform="rotate(-90 14 180)"
-              className="fill-brass-500"
+              className="fill-brass-600"
               fontSize="12"
               fontFamily="sans-serif"
               fontWeight="600"
@@ -363,7 +371,7 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
             </text>
           </svg>
 
-          <p className="text-center text-[11px] text-steel-400 mt-2">
+          <p className="text-center text-xs text-steel-700 mt-2">
             Proportional 2D scale · Finish: {color.name}
           </p>
         </div>

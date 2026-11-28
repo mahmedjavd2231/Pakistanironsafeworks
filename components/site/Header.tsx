@@ -63,7 +63,7 @@ export function Header({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 h-14 sm:h-[72px] motion-safe:transition-[background-color,box-shadow,border-color] motion-safe:duration-300 ${
         isSolid
-          ? 'bg-steel-900 shadow-lg border-b border-steel-800'
+          ? 'bg-paper/95 backdrop-blur-md shadow-subtle border-b border-steel-100'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
@@ -72,17 +72,17 @@ export function Header({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
           <div className="relative h-7 w-7 sm:h-9 sm:w-9 shrink-0">
             <Image
               src={logoSrc}
-              alt="Pakistan Iron Safe Works Dial Icon"
+              alt=""
               fill
               className="object-contain motion-safe:group-hover:rotate-12 motion-safe:transition-transform motion-safe:duration-300"
               priority
             />
           </div>
           <div className="flex min-w-0 flex-col">
-            <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.18em] sm:tracking-[0.25em] text-brass-500 uppercase leading-none">
+            <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.18em] sm:tracking-[0.25em] text-brass-600 uppercase leading-none">
               PAKISTAN
             </span>
-            <span className="truncate text-[13px] sm:text-lg font-display font-bold tracking-tight text-white leading-tight whitespace-nowrap">
+            <span className="truncate text-[13px] sm:text-lg font-display font-bold tracking-tight text-steel-900 leading-tight whitespace-nowrap">
               IRON SAFE WORKS
             </span>
           </div>
@@ -96,8 +96,9 @@ export function Header({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium whitespace-nowrap transition-colors hover:text-brass-300 ${
-                  isActive ? 'text-brass-300 font-semibold border-b-2 border-brass-500 pb-0.5' : 'text-steel-300'
+                aria-current={isActive ? 'page' : undefined}
+                className={`text-sm font-medium whitespace-nowrap transition-colors hover:text-steel-900 border-b-2 pb-0.5 ${
+                  isActive ? 'text-steel-900 font-semibold border-brass-500' : 'text-steel-700 border-transparent'
                 }`}
               >
                 {link.label}
@@ -111,9 +112,9 @@ export function Header({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
 
           <a
             href={`tel:${siteConfig.phoneTel}`}
-            className="hidden xl:flex items-center gap-1.5 text-xs text-steel-300 hover:text-brass-300 px-2 py-1 transition-colors"
+            className="hidden xl:flex items-center gap-1.5 min-h-11 text-sm font-medium text-steel-800 hover:text-steel-950 px-2 transition-colors"
           >
-            <Phone className="w-3.5 h-3.5 text-brass-500" />
+            <Phone className="w-4 h-4 text-brass-600" aria-hidden="true" />
             <span>{siteConfig.phoneDisplay}</span>
           </a>
 
@@ -131,7 +132,7 @@ export function Header({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex h-11 w-11 items-center justify-center rounded text-steel-300 hover:text-brass-300 hover:bg-steel-800 transition-colors focus:outline-none focus:ring-2 focus:ring-brass-500"
+            className="flex h-11 w-11 items-center justify-center rounded text-steel-800 hover:text-steel-950 hover:bg-steel-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brass-500"
             aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
@@ -144,7 +145,7 @@ export function Header({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
       {mobileMenuOpen && (
         <div
           id="mobile-navigation"
-          className="lg:hidden fixed inset-x-0 top-14 sm:top-[72px] bottom-0 z-40 flex flex-col bg-steel-900 border-t border-steel-800 px-4 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] overflow-y-auto"
+          className="lg:hidden fixed inset-x-0 top-14 sm:top-[72px] bottom-0 z-40 flex flex-col bg-paper border-t border-steel-100 px-4 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
@@ -157,8 +158,9 @@ export function Header({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`flex min-h-12 items-center text-lg font-display font-bold border-b border-steel-800 transition-colors ${
-                    isActive ? 'text-brass-300 ps-2' : 'text-steel-300 hover:text-brass-300'
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`flex min-h-12 items-center text-lg font-display font-bold border-b border-steel-100 transition-colors ${
+                    isActive ? 'text-steel-950 ps-3 border-s-4 border-s-brass-500' : 'text-steel-700 hover:text-steel-950'
                   }`}
                 >
                   {link.label}
@@ -182,20 +184,20 @@ export function Header({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
                 rel="noopener noreferrer"
                 className="flex min-h-12 items-center justify-center gap-2 rounded bg-whatsapp text-white text-sm font-semibold shadow-sm"
               >
-                <MessageSquare className="w-4 h-4" />
+                <MessageSquare className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
 
               <a
                 href={`tel:${siteConfig.phoneTel}`}
-                className="flex min-h-12 items-center justify-center gap-2 rounded bg-steel-800 text-white text-sm font-semibold border border-steel-800"
+                className="flex min-h-12 items-center justify-center gap-2 rounded bg-white text-steel-900 text-sm font-semibold border border-steel-300 hover:bg-steel-50"
               >
-                <Phone className="w-4 h-4 text-brass-300" />
-                <span>Call Shop</span>
+                <Phone className="w-4 h-4 text-brass-600" aria-hidden="true" />
+                <span>{t('callShop')}</span>
               </a>
             </div>
 
-            <p className="text-center text-xs text-steel-300 pt-2">
+            <p className="text-center text-xs text-steel-600 pt-2">
               Furniture Market, Panjrapur Road, Aram Bagh, Karachi
             </p>
           </div>

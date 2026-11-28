@@ -29,6 +29,7 @@ export default async function GalleryPage({
 
       <div>
         <SectionHeading
+          as="h1"
           eyebrow="GENUINE WORKSHOP PRODUCTION"
           title={isUrdu ? 'ورکشاپ اور شو روم گیلری' : 'Workshop & Showroom Gallery'}
           lede={

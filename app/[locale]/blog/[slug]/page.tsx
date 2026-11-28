@@ -72,14 +72,14 @@ export default async function BlogPostPage({
       </Link>
 
       <header className="space-y-4">
-        <div className="flex items-center gap-3 text-xs text-steel-500 font-medium">
+        <div className="flex items-center gap-3 text-xs text-steel-600 font-medium">
           <span className="flex items-center gap-1">
-            <Clock className="w-3.5 h-3.5 text-brass-500" />
+            <Clock className="w-3.5 h-3.5 text-brass-600" aria-hidden="true" />
             {post.readingTime}
           </span>
           <span>•</span>
           <span className="flex items-center gap-1">
-            <Calendar className="w-3.5 h-3.5 text-brass-500" />
+            <Calendar className="w-3.5 h-3.5 text-brass-600" aria-hidden="true" />
             {post.date}
           </span>
         </div>
@@ -101,14 +101,14 @@ export default async function BlogPostPage({
       </div>
 
       {/* Workshop consultation CTA at end of article */}
-      <div className="mt-12 p-8 bg-steel-950 text-white rounded-lg border border-steel-800 text-center space-y-4 shadow-elevated">
-        <div className="w-10 h-10 rounded-full bg-steel-900 border border-brass-500/50 text-brass-300 flex items-center justify-center mx-auto">
+      <div className="mt-12 p-8 bg-steel-50 text-steel-900 rounded-lg border border-steel-100 text-center space-y-4">
+        <div aria-hidden="true" className="w-10 h-10 rounded-full bg-white border border-brass-500/50 text-brass-600 flex items-center justify-center mx-auto">
           <ShieldCheck className="w-5 h-5" />
         </div>
-        <h3 className="text-xl sm:text-2xl font-display font-bold">
+        <h2 className="text-xl sm:text-2xl font-display font-bold text-steel-900">
           Have Questions About Sizing or Steel Thickness?
-        </h3>
-        <p className="text-xs sm:text-sm text-steel-300 max-w-md mx-auto">
+        </h2>
+        <p className="text-sm text-steel-700 max-w-md mx-auto">
           Speak directly with our Karachi workshop masters for transparent, professional advice.
         </p>
         <div className="pt-2 flex justify-center">

@@ -49,13 +49,13 @@ export default async function HomePage({
 
   return (
     <div className="flex flex-col">
-      {/* 1. HERO SECTION (Dark Brushed Steel) */}
-      <section className="relative bg-brushed-steel text-white -mt-14 sm:-mt-[72px] pt-[76px] sm:pt-[104px] pb-24 sm:pb-32 overflow-hidden border-b border-steel-800">
+      {/* 1. HERO SECTION (light, soft brand tint) */}
+      <section className="relative bg-hero text-steel-900 -mt-14 sm:-mt-[72px] pt-[76px] sm:pt-[104px] pb-24 sm:pb-32 overflow-hidden border-b border-steel-100">
         {/* Subtle Dial Watermark Background */}
-        <div className="absolute -right-24 -top-24 w-96 h-96 opacity-5 pointer-events-none animate-dial-spin">
+        <div aria-hidden="true" className="absolute -right-24 -top-24 w-96 h-96 opacity-10 pointer-events-none motion-safe:animate-dial-spin">
           <svg viewBox="0 0 100 100" className="w-full h-full">
             <circle cx="50" cy="50" r="45" fill="none" className="stroke-brass-500" strokeWidth="2" strokeDasharray="4 2" />
-            <circle cx="50" cy="50" r="30" fill="none" stroke="white" strokeWidth="1" />
+            <circle cx="50" cy="50" r="30" fill="none" className="stroke-steel-300" strokeWidth="1" />
           </svg>
         </div>
 
@@ -63,16 +63,16 @@ export default async function HomePage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             {/* Left Hero Text (7 cols) */}
             <div className="lg:col-span-7 space-y-6 text-center lg:text-start">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-steel-900/90 border border-brass-500/40 text-brass-300 text-xs font-bold tracking-[0.2em] uppercase">
-                <Sparkles className="w-3.5 h-3.5 text-brass-500" />
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-brass-500/50 text-brass-600 text-xs font-bold tracking-[0.2em] uppercase shadow-subtle">
+                <Sparkles className="w-3.5 h-3.5 text-brass-500" aria-hidden="true" />
                 <span>{tHero('eyebrow')}</span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-white uppercase leading-[1.05]">
+              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-steel-950 uppercase leading-[1.05]">
                 {tHero('title')}
               </h1>
 
-              <p className="text-base sm:text-xl text-steel-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              <p className="text-base sm:text-xl text-steel-700 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
                 {tHero('subtitle')}
               </p>
 
@@ -91,7 +91,7 @@ export default async function HomePage({
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded text-base font-semibold bg-whatsapp text-white hover:opacity-95 shadow-md transition-opacity"
                 >
-                  <MessageSquare className="w-5 h-5" />
+                  <MessageSquare className="w-5 h-5" aria-hidden="true" />
                   <span>{tHero('whatsappChat')}</span>
                 </a>
               </div>
@@ -104,19 +104,18 @@ export default async function HomePage({
 
             {/* Right Hero Visual (5 cols) */}
             <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/3] rounded-lg overflow-hidden border-2 border-steel-700/80 shadow-2xl bg-steel-900 group">
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-steel-200 shadow-elevated bg-steel-50 group">
                 <Image
                   src={siteSettings.heroImage}
-                  alt="Pakistan Iron Safe Works Showroom Display Karachi"
+                  alt={t('heroImageAlt')}
                   fill
                   priority
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-steel-950 via-transparent to-transparent opacity-60" />
-                <div className="absolute bottom-3 left-3 right-3 text-center bg-steel-950/80 backdrop-blur-sm p-2 rounded border border-steel-800">
-                  <span className="text-xs font-semibold text-brass-300 uppercase tracking-wider">
-                    Karachi Workshop & Showroom
+                <div className="absolute bottom-3 left-3 right-3 text-center bg-white/95 backdrop-blur-sm p-2 rounded border border-steel-100 shadow-subtle">
+                  <span className="text-xs font-semibold text-steel-800 uppercase tracking-wider">
+                    {t('heroCaption')}
                   </span>
                 </div>
               </div>
@@ -152,29 +151,28 @@ export default async function HomePage({
                 href={`/products/${cat.slug}`}
                 className="group relative bg-white border border-steel-200 rounded-lg overflow-hidden shadow-card hover:shadow-elevated hover:border-steel-400 transition-all flex flex-col justify-between"
               >
-                <div className="relative aspect-[4/3] w-full bg-steel-950 overflow-hidden">
+                <div className="relative aspect-[4/3] w-full bg-steel-50 overflow-hidden border-b border-steel-100">
                   <Image
                     src={cat.image || '/placeholders/safe-placeholder.svg'}
-                    alt={catName}
+                    alt=""
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover motion-safe:group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-500"
                     sizes="(max-width: 768px) 50vw, 33vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-steel-950/90 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3">
-                    <h3 className="text-base sm:text-xl font-display font-bold text-white group-hover:text-brass-300 transition-colors">
-                      {catName}
-                    </h3>
-                  </div>
                 </div>
 
                 <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between">
-                  <p className="text-xs sm:text-sm text-steel-600 line-clamp-2">
-                    {catIntro}
-                  </p>
+                  <div>
+                    <h3 className="text-base sm:text-xl font-display font-bold text-steel-900 group-hover:text-steel-700 transition-colors mb-1">
+                      {catName}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-steel-600 line-clamp-2">
+                      {catIntro}
+                    </p>
+                  </div>
                   <div className="mt-3 flex items-center gap-1 text-xs font-bold text-signal-600 group-hover:text-signal-700">
-                    <span>Explore Products</span>
-                    <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                    <span>{t('exploreProducts')}</span>
+                    <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
                   </div>
                 </div>
               </Link>
@@ -183,14 +181,13 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 4. CUSTOM-MADE SECTION (Dark Section with 4 Steps) */}
-      <section className="bg-steel-950 text-white py-16 sm:py-24 border-y border-steel-800">
+      {/* 4. CUSTOM-MADE SECTION (light tinted section with 4 steps) */}
+      <section className="bg-steel-50 text-steel-900 py-16 sm:py-24 border-y border-steel-100">
         <div className="max-w-container mx-auto px-4 sm:px-6">
           <SectionHeading
-            eyebrow="MADE-TO-MEASURE WORKSHOP"
+            eyebrow={t('customEyebrow')}
             title={t('customTitle')}
             lede={t('customSubtitle')}
-            dark
             align="center"
           />
 
@@ -203,16 +200,16 @@ export default async function HomePage({
             ].map((step, idx) => (
               <div
                 key={idx}
-                className="relative bg-steel-900 border border-steel-800 p-6 rounded-md shadow-card flex flex-col justify-between"
+                className="relative bg-white border border-steel-100 p-6 rounded-md shadow-card flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-3xl font-display font-extrabold text-brass-500/40 block mb-3">
+                  <span aria-hidden="true" className="text-3xl font-display font-extrabold text-brass-600 block mb-3">
                     {step.num}
                   </span>
-                  <h4 className="text-lg font-display font-bold text-white mb-2">
+                  <h3 className="text-lg font-display font-bold text-steel-900 mb-2">
                     {step.title}
-                  </h4>
-                  <p className="text-xs sm:text-sm text-steel-400 leading-relaxed">
+                  </h3>
+                  <p className="text-xs sm:text-sm text-steel-600 leading-relaxed">
                     {step.desc}
                   </p>
                 </div>
@@ -226,7 +223,7 @@ export default async function HomePage({
               className="inline-flex items-center gap-2 px-8 py-4 rounded bg-signal-600 hover:bg-signal-700 text-white font-bold text-sm uppercase tracking-wider shadow-elevated transition-colors"
             >
               <span>{t('customCta')}</span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -244,8 +241,8 @@ export default async function HomePage({
             href="/products"
             className="mt-4 sm:mt-0 inline-flex items-center gap-1.5 text-sm font-bold text-signal-600 hover:text-signal-700"
           >
-            <span>View All Catalogue</span>
-            <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            <span>{t('viewAllCatalogue')}</span>
+            <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
           </Link>
         </div>
 
@@ -267,7 +264,7 @@ export default async function HomePage({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-4">
             <div className="bg-white p-8 rounded-lg shadow-card border border-steel-200">
-              <div className="w-12 h-12 rounded bg-steel-900 text-brass-300 flex items-center justify-center mb-5">
+              <div className="w-12 h-12 rounded bg-steel-50 border border-steel-100 text-steel-800 flex items-center justify-center mb-5" aria-hidden="true">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-display font-bold text-steel-900 mb-2">
@@ -279,7 +276,7 @@ export default async function HomePage({
             </div>
 
             <div className="bg-white p-8 rounded-lg shadow-card border border-steel-200">
-              <div className="w-12 h-12 rounded bg-steel-900 text-brass-300 flex items-center justify-center mb-5">
+              <div className="w-12 h-12 rounded bg-steel-50 border border-steel-100 text-steel-800 flex items-center justify-center mb-5" aria-hidden="true">
                 <Ruler className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-display font-bold text-steel-900 mb-2">
@@ -291,7 +288,7 @@ export default async function HomePage({
             </div>
 
             <div className="bg-white p-8 rounded-lg shadow-card border border-steel-200">
-              <div className="w-12 h-12 rounded bg-steel-900 text-brass-300 flex items-center justify-center mb-5">
+              <div className="w-12 h-12 rounded bg-steel-50 border border-steel-100 text-steel-800 flex items-center justify-center mb-5" aria-hidden="true">
                 <Clock className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-display font-bold text-steel-900 mb-2">
@@ -308,7 +305,7 @@ export default async function HomePage({
       {/* 7. WHO WE SERVE SECTION */}
       <section className="py-16 sm:py-20 max-w-container mx-auto px-4 sm:px-6 w-full">
         <SectionHeading
-          eyebrow="APPLICATIONS & CLIENTS"
+          eyebrow={t('serveEyebrow')}
           title={t('serveTitle')}
           align="center"
         />
@@ -326,12 +323,12 @@ export default async function HomePage({
                 key={idx}
                 className="bg-white p-6 rounded border border-steel-200 shadow-sm flex flex-col items-center text-center"
               >
-                <div className="w-12 h-12 rounded-full bg-steel-100 flex items-center justify-center text-steel-800 mb-4">
-                  <Icon className="w-6 h-6 text-signal-600" />
+                <div className="w-12 h-12 rounded-full bg-steel-50 border border-steel-100 flex items-center justify-center text-steel-800 mb-4" aria-hidden="true">
+                  <Icon className="w-6 h-6 text-brass-600" />
                 </div>
-                <h4 className="text-lg font-display font-bold text-steel-900 mb-1.5">
+                <h3 className="text-lg font-display font-bold text-steel-900 mb-1.5">
                   {client.title}
-                </h4>
+                </h3>
                 <p className="text-xs sm:text-sm text-steel-600">{client.desc}</p>
               </div>
             );
@@ -355,9 +352,9 @@ export default async function HomePage({
                   key={idx}
                   className="group bg-white border border-steel-200 rounded p-4 text-start [&_summary::-webkit-details-marker]:hidden"
                 >
-                  <summary className="flex items-center justify-between font-display font-bold text-base sm:text-lg text-steel-900 cursor-pointer select-none">
+                  <summary className="flex min-h-11 items-center justify-between gap-3 font-display font-bold text-base sm:text-lg text-steel-900 cursor-pointer select-none rounded focus-visible:outline-2">
                     <span>{isUrdu && faq.q_ur ? faq.q_ur : faq.q}</span>
-                    <ChevronDown className="w-5 h-5 text-steel-400 group-open:rotate-180 transition-transform duration-200" />
+                    <ChevronDown className="w-5 h-5 shrink-0 text-steel-600 group-open:rotate-180 motion-safe:transition-transform duration-200" aria-hidden="true" />
                   </summary>
                   <p className="mt-3 text-xs sm:text-sm text-steel-600 leading-relaxed border-t border-steel-100 pt-3">
                     {isUrdu && faq.a_ur ? faq.a_ur : faq.a}
@@ -371,8 +368,8 @@ export default async function HomePage({
                 href="/faq"
                 className="text-xs sm:text-sm font-bold text-signal-600 hover:text-signal-700 inline-flex items-center gap-1"
               >
-                <span>View all frequently asked questions</span>
-                <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                <span>{t('viewAllFaqs')}</span>
+                <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -385,7 +382,7 @@ export default async function HomePage({
                 title={t('visitTitle')}
               />
               <p className="text-xs sm:text-sm text-steel-600 mb-4 leading-relaxed">
-                Visit our physical showroom in Aram Bagh to inspect steel thickness, finish quality, and lock mechanisms before ordering.
+                {t('visitDesc')}
               </p>
             </div>
 

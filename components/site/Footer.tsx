@@ -88,15 +88,15 @@ export function Footer({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
 
           {/* Col 2: Products */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-brass-300 mb-4 font-display">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-brass-300 mb-4 font-display">
               {t('products')}
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm">
               {productLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="hover:text-white transition-colors"
+                    className="inline-flex min-h-6 items-center py-1 hover:text-white transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -107,15 +107,15 @@ export function Footer({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
 
           {/* Col 3: Company */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-brass-300 mb-4 font-display">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-brass-300 mb-4 font-display">
               {t('quickLinks')}
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm">
               {companyLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="hover:text-white transition-colors"
+                    className="inline-flex min-h-6 items-center py-1 hover:text-white transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -126,9 +126,9 @@ export function Footer({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
 
           {/* Col 4: Visit & Direct Contact */}
           <div className="space-y-3.5">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-brass-300 mb-4 font-display">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-brass-300 mb-4 font-display">
               {t('visit')}
-            </h3>
+            </h2>
 
             <div className="flex items-start gap-2.5 text-sm">
               <MapPin className="w-4 h-4 text-brass-500 mt-1 flex-shrink-0" />
@@ -146,7 +146,7 @@ export function Footer({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
               <Phone className="w-4 h-4 text-brass-500 flex-shrink-0" />
               <a
                 href={`tel:${siteConfig.phoneTel}`}
-                className="hover:text-white transition-colors"
+                className="inline-flex min-h-6 items-center py-1 hover:text-white transition-colors"
               >
                 Call {siteConfig.phoneDisplay}
               </a>

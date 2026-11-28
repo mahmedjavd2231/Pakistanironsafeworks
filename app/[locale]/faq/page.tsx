@@ -37,6 +37,7 @@ export default async function FaqPage({
 
       <div>
         <SectionHeading
+          as="h1"
           eyebrow="CLEAR & HONEST ANSWERS"
           title={isUrdu ? 'عام پوچھے جانے والے سوالات' : 'Frequently Asked Questions'}
           lede={
@@ -55,7 +56,7 @@ export default async function FaqPage({
           >
             <summary className="flex items-center justify-between font-display font-bold text-lg text-steel-900 cursor-pointer select-none">
               <span>{isUrdu && faq.q_ur ? faq.q_ur : faq.q}</span>
-              <ChevronDown className="w-5 h-5 text-steel-400 group-open:rotate-180 transition-transform duration-200" />
+              <ChevronDown className="w-5 h-5 shrink-0 text-steel-600 group-open:rotate-180 motion-safe:transition-transform duration-200" aria-hidden="true" />
             </summary>
             <p className="mt-3 text-sm text-steel-600 leading-relaxed border-t border-steel-100 pt-3">
               {isUrdu && faq.a_ur ? faq.a_ur : faq.a}
@@ -66,9 +67,9 @@ export default async function FaqPage({
 
       {/* Still have questions? */}
       <div className="bg-steel-100 p-8 rounded-lg border border-steel-200 text-center space-y-4 max-w-3xl">
-        <h3 className="text-xl font-display font-bold text-steel-900">
+        <h2 className="text-xl font-display font-bold text-steel-900">
           Have a Question Not Listed Here?
-        </h3>
+        </h2>
         <p className="text-sm text-steel-600 max-w-md mx-auto">
           Contact our workshop directly. We are always happy to discuss metal gauges, lock capabilities, and specific installations.
         </p>
