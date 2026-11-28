@@ -1,4 +1,23 @@
-import { Inter, Barlow_Condensed, Noto_Nastaliq_Urdu, Noto_Sans_Arabic } from 'next/font/google';
+import {
+  Inter,
+  Barlow_Condensed,
+  Noto_Nastaliq_Urdu,
+  Noto_Sans_Arabic,
+  Oswald,
+  Montserrat,
+  Roboto_Slab,
+  Playfair_Display,
+  Roboto,
+  Open_Sans,
+  Source_Sans_3,
+} from 'next/font/google';
+
+/*
+ * Default fonts (preloaded). The other fonts are choices in the admin Designer page.
+ * They are declared here so they can be switched without a code change, but they are
+ * not preloaded: a visitor's browser only downloads a font that the page actually uses.
+ * The list of choices lives in lib/theme/options.ts — keep both in sync.
+ */
 
 export const fontInter = Inter({
   subsets: ['latin'],
@@ -26,3 +45,37 @@ export const fontArabicFallback = Noto_Sans_Arabic({
   variable: '--font-arabic',
   display: 'swap',
 });
+
+/* --- Optional heading fonts --- */
+const fontOswald = Oswald({ subsets: ['latin'], variable: '--font-oswald', display: 'swap', preload: false });
+const fontMontserrat = Montserrat({ subsets: ['latin'], variable: '--font-montserrat', display: 'swap', preload: false });
+const fontRobotoSlab = Roboto_Slab({ subsets: ['latin'], variable: '--font-roboto-slab', display: 'swap', preload: false });
+const fontPlayfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap', preload: false });
+
+/* --- Optional body fonts --- */
+const fontRoboto = Roboto({
+  weight: ['400', '500', '700'],
+  subsets: ['latin'],
+  variable: '--font-roboto',
+  display: 'swap',
+  preload: false,
+});
+const fontOpenSans = Open_Sans({ subsets: ['latin'], variable: '--font-open-sans', display: 'swap', preload: false });
+const fontSourceSans = Source_Sans_3({ subsets: ['latin'], variable: '--font-source-sans', display: 'swap', preload: false });
+
+/** All font CSS variables, for the className of <html>. */
+export const fontVariables = [
+  fontInter,
+  fontBarlow,
+  fontUrdu,
+  fontArabicFallback,
+  fontOswald,
+  fontMontserrat,
+  fontRobotoSlab,
+  fontPlayfair,
+  fontRoboto,
+  fontOpenSans,
+  fontSourceSans,
+]
+  .map((f) => f.variable)
+  .join(' ');

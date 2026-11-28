@@ -44,3 +44,24 @@ export const SETTINGS_QUERY = `*[_id == "siteSettings"][0]{
   "logo": logo.asset->url,
   "heroImage": heroImage.asset->url
 }`;
+
+/** Single "Designer" document: colours, fonts, shape and brand images. */
+export const BRAND_KIT_QUERY = `*[_id == "brandKit"][0]{
+  preset,
+  primaryColor,
+  backgroundColor,
+  accentColor,
+  buttonColor,
+  whatsappColor,
+  headingFont,
+  bodyFont,
+  headingCase,
+  corners,
+  shadows,
+  texture,
+  rivets,
+  accentRule,
+  "logo": logo.asset->url,
+  "favicon": favicon.asset->url,
+  "shareImage": shareImage.asset->url
+}`;

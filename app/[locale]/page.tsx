@@ -53,8 +53,8 @@ export default async function HomePage({
         {/* Subtle Dial Watermark Background */}
         <div className="absolute -right-24 -top-24 w-96 h-96 opacity-5 pointer-events-none animate-dial-spin">
           <svg viewBox="0 0 100 100" className="w-full h-full">
-            <circle cx="50" cy="50" r="45" fill="none" stroke="#C8963E" strokeWidth="2" strokeDasharray="4 2" />
-            <circle cx="50" cy="50" r="30" fill="none" stroke="#FFFFFF" strokeWidth="1" />
+            <circle cx="50" cy="50" r="45" fill="none" className="stroke-brass-500" strokeWidth="2" strokeDasharray="4 2" />
+            <circle cx="50" cy="50" r="30" fill="none" stroke="white" strokeWidth="1" />
           </svg>
         </div>
 
