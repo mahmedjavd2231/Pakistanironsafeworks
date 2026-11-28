@@ -3,10 +3,12 @@ import Image from 'next/image';
 import { setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
-import { getCategories, getFeaturedProducts, getGallery } from '@/lib/products';
+import { getCategories, getFeaturedProducts } from '@/lib/products';
+import { getClientLogos } from '@/lib/clients';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 import { getSiteSettings } from '@/lib/settings';
 import { TrustStrip } from '@/components/site/TrustStrip';
+import { ClientLogoStrip } from '@/components/site/ClientLogoStrip';
 import { SectionHeading } from '@/components/site/SectionHeading';
 import { ProductCard } from '@/components/site/ProductCard';
 import { ReviewBadge } from '@/components/site/ReviewBadge';
@@ -41,10 +43,9 @@ export default async function HomePage({
 
   const categories = await getCategories();
   const featuredProducts = await getFeaturedProducts(4);
-  const galleryData = await getGallery();
+  const clientLogos = await getClientLogos();
   const siteSettings = await getSiteSettings();
   const previewFaqs = faqData.slice(0, 5);
-  const galleryStrip = galleryData.slice(0, 6);
 
   return (
     <div className="flex flex-col">
@@ -53,8 +54,8 @@ export default async function HomePage({
         {/* Subtle Dial Watermark Background */}
         <div className="absolute -right-24 -top-24 w-96 h-96 opacity-5 pointer-events-none animate-dial-spin">
           <svg viewBox="0 0 100 100" className="w-full h-full">
-            <circle cx="50" cy="50" r="45" fill="none" stroke="#C8963E" strokeWidth="2" strokeDasharray="4 2" />
-            <circle cx="50" cy="50" r="30" fill="none" stroke="#FFFFFF" strokeWidth="1" />
+            <circle cx="50" cy="50" r="45" fill="none" className="stroke-brass-500" strokeWidth="2" strokeDasharray="4 2" />
+            <circle cx="50" cy="50" r="30" fill="none" stroke="white" strokeWidth="1" />
           </svg>
         </div>
 
@@ -128,6 +129,9 @@ export default async function HomePage({
       <div className="-mt-8 sm:-mt-10 mb-12 sm:mb-16">
         <TrustStrip />
       </div>
+
+      {/* 2b. CLIENT LOGO STRIP (managed in /studio → Client logos; hidden when empty) */}
+      <ClientLogoStrip logos={clientLogos} locale={locale} />
 
       {/* 3. CATEGORIES SECTION */}
       <section className="py-12 sm:py-16 max-w-container mx-auto px-4 sm:px-6 w-full">
@@ -332,43 +336,6 @@ export default async function HomePage({
               </div>
             );
           })}
-        </div>
-      </section>
-
-      {/* 8. WORKSHOP GALLERY STRIP */}
-      <section className="bg-steel-950 py-16 text-white border-y border-steel-800">
-        <div className="max-w-container mx-auto px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
-            <SectionHeading
-              eyebrow={t('galleryEyebrow')}
-              title={t('galleryTitle')}
-              dark
-              className="mb-0 sm:mb-0"
-            />
-            <Link
-              href="/gallery"
-              className="mt-4 sm:mt-0 text-sm font-bold text-brass-300 hover:text-white"
-            >
-              {t('galleryViewAll')} →
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {galleryStrip.map((item) => (
-              <div
-                key={item.id}
-                className="relative aspect-square rounded overflow-hidden bg-steel-900 border border-steel-800 group"
-              >
-                <Image
-                  src={item.src}
-                  alt={isUrdu && item.title_ur ? item.title_ur : item.title}
-                  fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-300"
-                  sizes="(max-width: 640px) 50vw, 16vw"
-                />
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

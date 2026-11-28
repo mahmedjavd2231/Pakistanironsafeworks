@@ -276,7 +276,7 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
                 height={svgH}
                 rx={6}
                 fill={color.hex}
-                stroke="#C8963E"
+                className="stroke-brass-500"
                 strokeWidth={3}
               />
 
@@ -288,7 +288,7 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
                 height={Math.max(svgH - 16, 20)}
                 rx={3}
                 fill="none"
-                stroke="#3F6652"
+                className="stroke-steel-600"
                 strokeWidth={1.5}
               />
 
@@ -303,7 +303,7 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
                       y1={shelfY}
                       x2={svgX + svgW - 10}
                       y2={shelfY}
-                      stroke="#B5C9BC"
+                      className="stroke-steel-300"
                       strokeWidth={1.5}
                       strokeDasharray="4 2"
                       opacity={0.6}
@@ -316,15 +316,14 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
                 cx={svgX + svgW / 2}
                 cy={svgY + svgH / 2}
                 r={Math.min(svgW, svgH) * 0.14}
-                fill="#01230F"
-                stroke="#C8963E"
+                className="fill-steel-950 stroke-brass-500"
                 strokeWidth={2}
               />
               <circle
                 cx={svgX + svgW / 2}
                 cy={svgY + svgH / 2}
                 r={Math.min(svgW, svgH) * 0.05}
-                fill="#C8963E"
+                className="fill-brass-500"
               />
 
               {/* Handle Bar on Right */}
@@ -334,7 +333,7 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
                 width={4}
                 height={28}
                 rx={2}
-                fill="#B5C9BC"
+                className="fill-steel-300"
               />
             </g>
 
@@ -343,7 +342,7 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
               x="150"
               y="348"
               textAnchor="middle"
-              fill="#C8963E"
+              className="fill-brass-500"
               fontSize="12"
               fontFamily="sans-serif"
               fontWeight="600"
@@ -355,7 +354,7 @@ export function SizeCustomizer({ initialType = 'Heavy-Duty Safe' }: SizeCustomiz
               y="180"
               textAnchor="middle"
               transform="rotate(-90 14 180)"
-              fill="#C8963E"
+              className="fill-brass-500"
               fontSize="12"
               fontFamily="sans-serif"
               fontWeight="600"

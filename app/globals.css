@@ -28,6 +28,16 @@
   --container: 1200px;
   --gutter: 20px;
   --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.12), 0 8px 24px rgba(0, 0, 0, 0.10);
+
+  /* Fonts. The admin Designer page can switch these (see lib/theme/options.ts). */
+  --font-heading: var(--font-barlow), sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  /*
+   * Everything above is the built-in design. When colours, fonts or corners are saved in
+   * the admin Designer page (/studio → Designer), the layout adds a <style id="brand-theme">
+   * that overrides these values. No page code needs to change.
+   */
 }
 
 @layer base {
@@ -38,7 +48,7 @@
   body {
     background-color: rgb(var(--paper));
     color: rgb(var(--steel-900));
-    font-family: var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -71,7 +81,7 @@
   background-color: rgb(var(--steel-950));
   background-image: 
     radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 60%),
-    linear-gradient(180deg, rgba(1, 35, 15, 0.8) 0%, rgba(1, 35, 15, 0.98) 100%),
+    linear-gradient(180deg, rgb(var(--steel-950) / 0.8) 0%, rgb(var(--steel-950) / 0.98) 100%),
     repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.012) 2px, rgba(255, 255, 255, 0.012) 4px);
 }
 
@@ -91,4 +101,29 @@
   background-color: rgb(var(--brass-500));
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.6);
   opacity: 0.6;
+}
+
+/* ---------------------------------------------------------------------------
+ * Switches from the admin Designer page (data attributes on <html>).
+ * ------------------------------------------------------------------------- */
+
+/* Headings in normal case instead of CAPITAL LETTERS */
+[data-heading-case='normal'] .font-display {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Brushed-metal texture off: keep the plain dark colour */
+[data-texture='off'] .bg-brushed-steel {
+  background-image: none;
+}
+
+/* Gold rivet dots off */
+[data-rivets='off'] .rivet-dot {
+  display: none;
+}
+
+/* Gold line above section headings off */
+[data-accent-rule='off'] .brass-rule {
+  display: none;
 }

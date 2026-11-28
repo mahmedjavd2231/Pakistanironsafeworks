@@ -28,8 +28,29 @@ Open the product → **Photos** tab → click the old photo → **Remove**, then
 ## 5. Categories
 **Category** lets you change names, the short introduction and the category photo. Do not change the "web address part" after the site is live.
 
-## 6. Things that are NOT in the admin panel (yet)
-The logo and main picture are in **Site settings**. Phone number, WhatsApp number, address and opening hours are still stored in the website file `content/site.json`, and the category links in the footer are fixed. Ask your developer or Claude to change those.
+## 6. Change the website's colours, fonts and logo (Designer)
+Open **/studio** → **Designer (colours, fonts & brand kit)**. There are two tabs at the top: **Edit** and **Live preview**. On a computer, open both side by side (the split icon next to the tabs) and the preview updates as you type.
+
+- **Colours tab**: pick a **Colour preset** first. Then change any single colour with the colour box or by typing a code like `#01411C`. **Use preset colour** puts it back. The *main colour* should be dark, because it is used for text and the top bar.
+- **Fonts tab**: font for headings, CAPITAL or normal headings, font for text. Urdu always uses Noto Nastaliq Urdu.
+- **Shape & style tab**: corners (sharp → extra round), shadows, brushed-metal texture, the gold line above headings, rivet dots on cards.
+- **Logo & icons tab**: logo for the top bar and footer, browser-tab icon (favicon), and the picture shown when a link is shared on WhatsApp/Facebook.
+- **Live preview** also shows the **Brand kit** (colour codes to give printers and sign makers) and a **Readability check**. If a line says *Hard to read*, choose a darker colour.
+- Click **Publish**. The website changes within about a minute (instantly if the webhook in step C is set up).
+- To undo everything: choose the **Flag green & gold (current)** preset, clear the colours and **Publish**, or delete the Designer document (⋯ menu → Delete) to go back to the built-in design.
+
+Note: the product and hero pictures that came with the website are drawings with fixed green colours. They do not change with the Designer. Replace them with real photos.
+
+## 7. Client logos (strip under the main picture on the home page)
+Open **/studio** → **Client logos**.
+- **Add a logo:** click **+** → type the client's name, upload the logo (PNG/SVG with a transparent background, wide shape works best), optionally add their website → **Publish**.
+- **Remove a logo:** open it → **⋯** menu → **Delete**. Or untick **Show on website** to hide it but keep it for later.
+- **Change the order:** set **Order** (1 shows first, then 2, 3 …).
+- Logos are shown in grey and turn to full colour when you point at them. If there are no logos, the strip is not shown at all.
+- Only add real clients who are happy for their logo to appear on your website.
+
+## 8. Things that are NOT in the admin panel (yet)
+The main picture is in **Site settings**. The logo is in **Designer** (if empty, the logo in Site settings is used). Phone number, WhatsApp number, address and opening hours are still stored in the website file `content/site.json`, and the category links in the footer are fixed. Ask your developer or Claude to change those.
 
 ---
 

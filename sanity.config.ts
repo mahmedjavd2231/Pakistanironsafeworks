@@ -2,6 +2,7 @@ import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 import { visionTool } from '@sanity/vision';
 import { schemaTypes } from './sanity/schemas';
+import { DesignerPreview } from './sanity/components/DesignerPreview';
 import { SANITY_DATASET, SANITY_PROJECT_ID } from './lib/sanity/config';
 
 /** Sanity Studio = the admin panel, available at /studio on the website. */
@@ -17,13 +18,38 @@ export default defineConfig({
         S.list()
           .title('Content')
           .items([
+            // "Designer" is a single document: colours, fonts, shape and brand kit, with a live preview.
+            S.listItem()
+              .title('Designer (colours, fonts & brand kit)')
+              .id('brandKit')
+              .child(
+                S.document()
+                  .schemaType('brandKit')
+                  .documentId('brandKit')
+                  .title('Designer')
+                  .views([
+                    S.view.form().title('Edit').id('edit'),
+                    S.view.component(DesignerPreview).title('Live preview').id('preview'),
+                  ])
+              ),
             // "Site settings" is a single document (logo + main picture), not a list.
             S.listItem()
               .title('Site settings (logo & main picture)')
               .id('siteSettings')
               .child(S.document().schemaType('siteSettings').documentId('siteSettings')),
+            // Client logos: the strip under the home page hero. "+" adds a logo, ⋯ → Delete removes it.
+            S.listItem()
+              .title('Client logos')
+              .id('clientLogos')
+              .child(
+                S.documentTypeList('clientLogo')
+                  .title('Client logos')
+                  .defaultOrdering([{ field: 'sortOrder', direction: 'asc' }])
+              ),
             S.divider(),
-            ...S.documentTypeListItems().filter((item) => item.getId() !== 'siteSettings'),
+            ...S.documentTypeListItems().filter(
+              (item) => !['siteSettings', 'brandKit', 'clientLogo'].includes(item.getId() ?? '')
+            ),
           ]),
     }),
     visionTool(),

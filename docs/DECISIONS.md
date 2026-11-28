@@ -4,3 +4,20 @@
 - Colours are stored as R G B channels in `app/globals.css` and read by Tailwind with `<alpha-value>`, so opacity classes like `bg-steel-900/80` work. Before this, those classes and `steel-50/200/400/500/700` were not defined and silently did nothing.
 - Gold (brass) accents, red main button and the WhatsApp green button were left unchanged.
 - To try another green, change the `--steel-*` values at the top of `app/globals.css`.
+
+## Designer page (colours, fonts & brand kit) — admin-configurable design
+- **Where:** a single Sanity document `brandKit` (id `brandKit`), shown in /studio as "Designer" with an **Edit** form and a **Live preview** view (`sanity/components/DesignerPreview.tsx`). Same pattern as `siteSettings`; no separate admin app.
+- **How it reaches the site:** `lib/theme/server.ts` fetches the published document; `lib/theme/resolve.ts` turns it into the same CSS variables already used everywhere (`--steel-*`, `--paper`, `--brass-*`, `--signal-*`, `--whatsapp`, `--radius`, `--shadow-card`, plus new `--font-heading` / `--font-body`). The layout injects them as `<style id="brand-theme">` and adds `data-*` switches on `<html>`. No client JS is added to the public site.
+- **Fallback:** no Designer document, or Sanity unreachable → nothing is injected and `app/globals.css` (flag green) is used. The "Flag green & gold" preset reproduces the current values exactly (checked shade-by-shade).
+- **Colour scales:** the admin picks one dark "main" colour; the 50–950 scale is mixed from it with white/black. Presets may pin hand-tuned shades. Values are validated hex, so the injected CSS can't contain anything else.
+- **Fonts:** next/font needs fonts at build time, so the choices are a fixed list declared in `lib/fonts.ts` with `preload: false`. Browsers only download fonts that are used, so unused choices cost nothing for visitors. Urdu font is fixed (Noto Nastaliq Urdu).
+- **Corners:** Tailwind `rounded-sm/md/lg/xl` now derive from `--radius` (default 6px gives the old 4/6/8/12px).
+- **Hard-coded colours removed** from the custom-size safe drawing and the hero dial (now use tokens). Product finish swatches in the size customiser stay fixed because they are real paint colours.
+- **Not themed:** placeholder SVG pictures in /public (green drawings) — they're meant to be replaced by real photos.
+- **Accessibility:** the live preview shows WCAG AA contrast checks. The default WhatsApp green (#1FAF5A) with white text is 2.9:1 (below 4.5:1). Left unchanged to keep the current look; the owner can pick a darker green in the Designer.
+
+## Home page: client logo strip replaces the "Workshop & Showroom" gallery strip
+- Removed the dark "Workshop & Showroom" gallery strip from the home page (photos are still on /gallery). The hero picture caption is unchanged.
+- Added a "Our clients · Trusted by" logo strip directly under the hero + trust strip. Logos are `clientLogo` documents in /studio → Client logos (add with +, delete, hide, order).
+- No built-in/placeholder logos (AGENTS.md rule 1: never fabricate clients). With no logos, or Sanity unreachable, the strip renders nothing.
+- Static wrapped row, not an auto-scrolling marquee (spec 03 §4: no autoplay carousels). Logos are greyscale and turn to colour on hover. Server component only, so no client JS.

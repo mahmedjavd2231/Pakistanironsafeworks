@@ -43,21 +43,23 @@ const config: Config = {
         whatsapp: 'rgb(var(--whatsapp) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-barlow)', 'sans-serif'],
+        // Set in app/globals.css and switchable from the admin Designer page.
+        sans: ['var(--font-body)'],
+        display: ['var(--font-heading)'],
         urdu: ['var(--font-urdu)', 'var(--font-arabic)', 'serif'],
       },
       borderRadius: {
+        // All corners follow --radius (Designer → Corners). With the default 6px: sm 4, md 6, lg 8, xl 12.
         DEFAULT: 'var(--radius)',
-        sm: '4px',
-        md: '6px',
-        lg: '8px',
-        xl: '12px',
+        sm: 'calc(var(--radius) * 2 / 3)',
+        md: 'var(--radius)',
+        lg: 'calc(var(--radius) * 4 / 3)',
+        xl: 'calc(var(--radius) * 2)',
       },
       boxShadow: {
         card: 'var(--shadow-card)',
         subtle: '0 1px 2px rgba(0, 0, 0, 0.05)',
-        elevated: '0 4px 20px -2px rgba(1, 35, 15, 0.18)',
+        elevated: '0 4px 20px -2px rgb(var(--steel-950) / 0.18)',
       },
       maxWidth: {
         container: 'var(--container)',

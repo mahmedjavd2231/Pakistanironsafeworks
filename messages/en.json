@@ -59,9 +59,6 @@
     "reviewsTitle": "Google Business Rating",
     "reviewsDesc": "Rated 4.1 out of 5 based on genuine client reviews on Google Maps.",
     "readGoogleReviews": "View Google Listing",
-    "galleryTitle": "Workshop & Showroom",
-    "galleryEyebrow": "GENUINE PRODUCTION",
-    "galleryViewAll": "View All Photos",
     "faqTitle": "Frequently Asked Questions",
     "faqEyebrow": "COMMON INQUIRIES",
     "visitTitle": "Visit Our Karachi Showroom",
@@ -70,7 +67,9 @@
     "ctaBandTitle": "Need a safe or steel furniture today?",
     "ctaBandDesc": "Speak directly with our Karachi workshop for quick consultation and instant quotes.",
     "callWorkshop": "Call the Workshop",
-    "whatsappWorkshop": "WhatsApp Us"
+    "whatsappWorkshop": "WhatsApp Us",
+    "clientsEyebrow": "OUR CLIENTS",
+    "clientsTitle": "Trusted by"
   },
   "products": {
     "title": "Our Products",
