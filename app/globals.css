@@ -24,6 +24,9 @@
   --signal-700: 143 29 23; /* #8F1D17 */
   --whatsapp: 31 175 90; /* #1FAF5A */
 
+  /* Card/panel background. White in light mode; the Designer's dark mode changes it. */
+  --surface: 255 255 255;
+
   --radius: 6px;
   --container: 1200px;
   --gutter: 20px;
@@ -116,6 +119,11 @@
 /* Brushed-metal texture off: keep the plain dark colour */
 [data-texture='off'] .bg-brushed-steel {
   background-image: none;
+}
+
+/* White cards and inputs follow --surface (white unless dark mode is on) */
+html .bg-white {
+  background-color: rgb(var(--surface));
 }
 
 /* Gold rivet dots off */

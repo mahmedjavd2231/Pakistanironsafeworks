@@ -61,6 +61,7 @@ export const BRAND_KIT_QUERY = `*[_id == "brandKit"][0]{
   texture,
   rivets,
   accentRule,
+  mode,
   "logo": logo.asset->url,
   "favicon": favicon.asset->url,
   "shareImage": shareImage.asset->url

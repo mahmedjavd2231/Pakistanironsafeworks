@@ -158,3 +158,10 @@ export const HEADING_CASE_OPTIONS = [
   { id: 'normal', title: 'Normal case' },
 ] as const;
 export const DEFAULT_HEADING_CASE = 'upper';
+
+export const MODE_OPTIONS = [
+  { id: 'light', title: 'Light (current)' },
+  { id: 'dark', title: 'Dark' },
+  { id: 'auto', title: "Auto — follow the visitor's phone/computer setting" },
+] as const;
+export const DEFAULT_MODE = 'light';

@@ -38,7 +38,10 @@ export interface BrandKitInput {
   texture?: boolean | null;
   rivets?: boolean | null;
   accentRule?: boolean | null;
+  mode?: string | null;
 }
+
+export type ThemeMode = 'light' | 'dark' | 'auto';
 
 export interface ResolvedTheme {
   preset: Preset;
@@ -55,6 +58,10 @@ export interface ResolvedTheme {
   texture: boolean;
   rivets: boolean;
   accentRule: boolean;
+  /** light = always light, dark = always dark, auto = follow the visitor's phone/computer setting. */
+  mode: ThemeMode;
+  /** Shades used on light-coloured areas when dark mode is on. */
+  dark: { scale: Record<Shade, Rgb>; paper: Rgb; surface: Rgb };
 }
 
 /** How much white (tints) or black (950) to mix into the base colour for each shade. */
@@ -71,6 +78,31 @@ const SCALE_MIX: Record<Shade, number> = {
   900: 0,
   950: 0.45,
 };
+
+/**
+ * Dark-mode neutrals, tinted with the main colour. Same roles as the light scale:
+ * paper = page, 50–100 = light sections, 200–300 = borders, 400–600 = muted text, 700–950 = text.
+ */
+const DARK_MIX: Record<Shade, number> = {
+  50: 0.03,
+  100: 0.07,
+  200: 0.13,
+  300: 0.22,
+  400: 0.4,
+  500: 0.52,
+  600: 0.68,
+  700: 0.8,
+  800: 0.88,
+  900: 0.94,
+  950: 0.98,
+};
+
+export function buildDarkScale(base: Rgb): { scale: Record<Shade, Rgb>; paper: Rgb; surface: Rgb } {
+  const ink = shade(base, 0.72);
+  const scale = {} as Record<Shade, Rgb>;
+  for (const s of SHADES) scale[s] = tint(ink, DARK_MIX[s]);
+  return { scale, paper: ink, surface: tint(ink, 0.05) };
+}
 
 export function buildScale(base: Rgb): Record<Shade, Rgb> {
   const scale = {} as Record<Shade, Rgb>;
@@ -132,6 +164,8 @@ export function resolveTheme(input: BrandKitInput | null | undefined): ResolvedT
     texture: kit.texture ?? true,
     rivets: kit.rivets ?? true,
     accentRule: kit.accentRule ?? true,
+    mode: kit.mode === 'dark' || kit.mode === 'auto' ? kit.mode : 'light',
+    dark: buildDarkScale(primary[900]),
   };
 }
 
@@ -150,14 +184,61 @@ export function themeToCssVars(theme: ResolvedTheme): Record<string, string> {
   vars['--shadow-card'] = theme.shadow;
   vars['--font-heading'] = `var(${theme.headingFont.cssVar}), ${theme.headingFont.fallback}`;
   vars['--font-body'] = `var(${theme.bodyFont.cssVar}), ${theme.bodyFont.fallback}`;
+  vars['--surface'] = '255 255 255';
   return vars;
 }
 
-export function themeToCss(theme: ResolvedTheme): string {
-  const body = Object.entries(themeToCssVars(theme))
+/**
+ * Overrides for light-coloured areas in dark mode. Header, footer, hero and other
+ * already-dark sections get the normal (light-mode) values back — see DARK_KEEP_SELECTOR.
+ */
+export function themeToDarkCssVars(theme: ResolvedTheme): Record<string, string> {
+  const vars: Record<string, string> = {};
+  for (const s of SHADES) vars[`--steel-${s}`] = toChannels(theme.dark.scale[s]);
+  vars['--paper'] = toChannels(theme.dark.paper);
+  vars['--surface'] = toChannels(theme.dark.surface);
+  // Darker gold labels are hard to read on dark backgrounds: use the light gold instead.
+  vars['--brass-600'] = toChannels(theme.accent[300]);
+  // Red text links: lighter red on dark. Red buttons keep their colour (they are in DARK_KEEP_SELECTOR).
+  vars['--signal-600'] = toChannels(tint(theme.button[600], 0.4));
+  vars['--signal-700'] = toChannels(tint(theme.button[600], 0.25));
+  return vars;
+}
+
+/** Sections that are dark in both modes. They keep the light-mode colour values. */
+export const DARK_KEEP_SELECTOR = [
+  'header',
+  'footer',
+  '.bg-brushed-steel',
+  '[class*="bg-steel-8"]',
+  '[class*="bg-steel-9"]',
+  '[class*="bg-signal"]',
+  '[class*="bg-whatsapp"]',
+].join(',');
+
+const block = (vars: Record<string, string>) =>
+  Object.entries(vars)
     .map(([k, v]) => `${k}:${v}`)
     .join(';');
-  return `:root{${body}}`;
+
+const COLOUR_KEYS = (k: string) =>
+  k.startsWith('--steel-') || ['--paper', '--surface', '--brass-600', '--signal-600', '--signal-700'].includes(k);
+
+export function themeToCss(theme: ResolvedTheme): string {
+  const light = themeToCssVars(theme);
+  let css = `:root{${block(light)}}`;
+  if (theme.mode === 'light') return css;
+
+  const dark = `${block(themeToDarkCssVars(theme))};color-scheme:dark`;
+  const keepLight = Object.fromEntries(Object.entries(light).filter(([k]) => COLOUR_KEYS(k)));
+  const keep = `:is(${DARK_KEEP_SELECTOR}){${block(keepLight)}}`;
+
+  if (theme.mode === 'dark') {
+    css += `html[data-mode="dark"]{${dark}}html[data-mode="dark"] ${keep}`;
+  } else {
+    css += `@media (prefers-color-scheme: dark){html[data-mode="auto"]{${dark}}html[data-mode="auto"] ${keep}}`;
+  }
+  return css;
 }
 
 /** Attributes for <html>; app/globals.css switches decorations on/off with them. */
@@ -167,6 +248,7 @@ export function themeToDataAttributes(theme: ResolvedTheme): Record<string, stri
     'data-texture': theme.texture ? 'on' : 'off',
     'data-rivets': theme.rivets ? 'on' : 'off',
     'data-accent-rule': theme.accentRule ? 'on' : 'off',
+    'data-mode': theme.mode,
   };
 }
 
@@ -192,6 +274,14 @@ export function contrastChecks(theme: ResolvedTheme): ContrastCheck[] {
     ['White text on WhatsApp button', white, theme.whatsapp, 4.5],
     ['Highlight colour on dark sections', theme.accent[500], theme.primary[950], 3],
   ];
+  if (theme.mode !== 'light') {
+    rows.push(
+      ['Dark mode: main text on page background', theme.dark.scale[900], theme.dark.paper, 4.5],
+      ['Dark mode: grey text on page background', theme.dark.scale[600], theme.dark.paper, 4.5],
+      ['Dark mode: gold labels on cards', theme.accent[300], theme.dark.surface, 4.5],
+      ['Dark mode: red links on cards', tint(theme.button[600], 0.4), theme.dark.surface, 4.5]
+    );
+  }
   return rows.map(([label, fg, bg, required]) => {
     const ratio = contrastRatio(fg, bg);
     return { label, ratio: Math.round(ratio * 10) / 10, required, pass: ratio >= required };

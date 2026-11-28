@@ -1,5 +1,6 @@
 import { defineField, defineType } from 'sanity';
 import { ColorInput } from '../components/ColorInput';
+import { ColorsCsvInput } from '../components/ColorsCsvInput';
 import {
   BODY_FONTS,
   CORNER_OPTIONS,
@@ -9,6 +10,8 @@ import {
   DEFAULT_HEADING_FONT,
   DEFAULT_PRESET_ID,
   DEFAULT_SHADOWS,
+  DEFAULT_MODE,
+  MODE_OPTIONS,
   HEADING_CASE_OPTIONS,
   HEADING_FONTS,
   PRESETS,
@@ -47,6 +50,16 @@ export const brandKit = defineType({
   fields: [
     /* ---------- Colours ---------- */
     defineField({
+      name: 'mode',
+      title: 'Light or dark',
+      description:
+        'Dark makes the page background and cards dark with light text. The top bar, main picture area and footer are dark in both. Auto follows each visitor\'s phone/computer setting.',
+      type: 'string',
+      group: 'colours',
+      initialValue: DEFAULT_MODE,
+      options: { list: MODE_OPTIONS.map((o) => ({ title: o.title, value: o.id })), layout: 'radio', direction: 'horizontal' },
+    }),
+    defineField({
       name: 'preset',
       title: 'Colour preset',
       description:
@@ -55,6 +68,16 @@ export const brandKit = defineType({
       group: 'colours',
       initialValue: DEFAULT_PRESET_ID,
       options: { list: PRESETS.map((p) => ({ title: p.title, value: p.id })), layout: 'radio' },
+    }),
+    defineField({
+      name: 'colorsCsv',
+      title: 'Colours as CSV (hex codes)',
+      description:
+        'Use a preset with one click, copy its codes, or paste your own 5 hex codes in this order: main, background, highlight, button, whatsapp.',
+      type: 'string',
+      group: 'colours',
+      // Helper only: it fills the preset and colour fields below and stores nothing itself.
+      components: { input: ColorsCsvInput },
     }),
     colorField(
       'primaryColor',

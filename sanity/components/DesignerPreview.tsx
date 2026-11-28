@@ -7,6 +7,7 @@ import {
   resolveTheme,
   themeSwatches,
   themeToCssVars,
+  themeToDarkCssVars,
   type BrandKitInput,
 } from '@/lib/theme/resolve';
 
@@ -48,6 +49,12 @@ export function DesignerPreview(props: { document: { displayed: DesignerDoc } })
   const checks = useMemo(() => contrastChecks(theme), [theme]);
   const swatches = useMemo(() => themeSwatches(theme), [theme]);
   const [device, setDevice] = useState<'phone' | 'desktop'>('phone');
+  const [previewDark, setPreviewDark] = useState<boolean | null>(null);
+  // Show what visitors get: dark for "dark", light for "light"; "auto" can be switched.
+  const showDark = theme.mode === 'dark' || (theme.mode === 'auto' && previewDark === true);
+  const darkVars = useMemo(() => (showDark ? themeToDarkCssVars(theme) : {}), [showDark, theme]);
+  // Dark sections (top bar, hero, footer, dark buttons) keep the light-mode values, like on the website.
+  const keep = (showDark ? vars : {}) as React.CSSProperties;
 
   const logo = imageUrl(doc.logo) ?? '/brand/icon.svg';
   const favicon = imageUrl(doc.favicon, 64);
@@ -119,6 +126,26 @@ export function DesignerPreview(props: { document: { displayed: DesignerDoc } })
             {d === 'phone' ? 'Phone' : 'Desktop'}
           </button>
         ))}
+        {theme.mode === 'auto' &&
+          ([false, true] as const).map((d) => (
+            <button
+              key={String(d)}
+              type="button"
+              onClick={() => setPreviewDark(d)}
+              aria-pressed={showDark === d}
+              style={{
+                padding: '6px 12px',
+                borderRadius: 6,
+                border: '1px solid #ccc',
+                background: showDark === d ? '#222' : '#fff',
+                color: showDark === d ? '#fff' : '#222',
+                fontSize: 13,
+                cursor: 'pointer',
+              }}
+            >
+              {d ? 'Dark' : 'Light'}
+            </button>
+          ))}
         <a href="/" target="_blank" rel="noreferrer" style={{ fontSize: 13, color: '#1a5fb4' }}>
           Open website ↗
         </a>
@@ -130,6 +157,8 @@ export function DesignerPreview(props: { document: { displayed: DesignerDoc } })
           width: device === 'phone' ? 360 : '100%',
           maxWidth: 1000,
           margin: '0 auto 28px',
+          ...(darkVars as React.CSSProperties),
+          color: c('steel-900'),
           background: c('paper'),
           borderRadius: 12,
           overflow: 'hidden',
@@ -140,6 +169,7 @@ export function DesignerPreview(props: { document: { displayed: DesignerDoc } })
         {/* Header */}
         <div
           style={{
+            ...keep,
             background: c('steel-900'),
             color: '#fff',
             display: 'flex',
@@ -172,6 +202,7 @@ export function DesignerPreview(props: { document: { displayed: DesignerDoc } })
         {/* Hero */}
         <div
           style={{
+            ...keep,
             backgroundColor: c('steel-950'),
             backgroundImage: texture,
             color: '#fff',
@@ -209,14 +240,14 @@ export function DesignerPreview(props: { document: { displayed: DesignerDoc } })
                 key={name}
                 style={{
                   position: 'relative',
-                  background: '#fff',
+                  background: c('surface'),
                   border: `1px solid ${c('steel-100')}`,
                   borderRadius: radius(4 / 3),
                   boxShadow: 'var(--shadow-card)',
                   overflow: 'hidden',
                 }}
               >
-                <div style={{ aspectRatio: '4 / 3', background: `linear-gradient(135deg, ${c('steel-700')}, ${c('steel-950')})` }} />
+                <div style={{ ...keep, aspectRatio: '4 / 3', background: `linear-gradient(135deg, ${c('steel-700')}, ${c('steel-950')})` }} />
                 {theme.rivets &&
                   [
                     { top: 8, left: 8 },
@@ -234,7 +265,7 @@ export function DesignerPreview(props: { document: { displayed: DesignerDoc } })
                   <div style={{ ...heading, fontSize: 18, marginBottom: 6 }}>{name}</div>
                   <div style={{ fontSize: 13, color: c('steel-600'), marginBottom: 12 }}>One-line description of the product.</div>
                   <div style={{ display: 'flex', gap: 8 }}>
-                    <span style={{ ...button(c('steel-900')), minHeight: 36, fontSize: 13 }}>View</span>
+                    <span style={{ ...keep, ...button(c('steel-900')), minHeight: 36, fontSize: 13 }}>View</span>
                     <span
                       style={{
                         ...button('transparent', c('steel-900')),
@@ -257,14 +288,14 @@ export function DesignerPreview(props: { document: { displayed: DesignerDoc } })
         <div style={{ background: c('steel-100'), padding: '18px', fontSize: 14, color: c('steel-800') }}>
           Light section background (used to alternate with the page background).
         </div>
-        <div style={{ background: c('steel-950'), color: c('steel-300'), padding: '18px', fontSize: 13 }}>
+        <div style={{ ...keep, background: c('steel-950'), color: c('steel-300'), padding: '18px', fontSize: 13 }}>
           <span style={{ color: '#fff', fontWeight: 600 }}>Footer</span> · Aram Bagh, Karachi ·{' '}
           <span style={{ color: c('brass-500') }}>0333 3814911</span>
         </div>
 
         {/* Mobile sticky bar */}
         {device === 'phone' && (
-          <div style={{ background: c('steel-900'), display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, padding: 8 }}>
+          <div style={{ ...keep, background: c('steel-900'), display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, padding: 8 }}>
             <span style={{ ...button(c('steel-800')), minHeight: 40, fontSize: 12, padding: 0 }}>Call</span>
             <span style={{ ...button(c('whatsapp')), minHeight: 40, fontSize: 12, padding: 0 }}>WhatsApp</span>
             <span style={{ ...button(c('signal-600')), minHeight: 40, fontSize: 12, padding: 0 }}>Quote</span>
@@ -276,7 +307,7 @@ export function DesignerPreview(props: { document: { displayed: DesignerDoc } })
       <section style={{ background: '#fff', borderRadius: 12, padding: 20, maxWidth: 1000, margin: '0 auto 20px', border: '1px solid #ddd' }}>
         <h3 style={{ margin: '0 0 4px', fontSize: 16, fontFamily: 'system-ui, sans-serif' }}>Brand kit</h3>
         <p style={{ margin: '0 0 16px', fontSize: 13, color: '#555', fontFamily: 'system-ui, sans-serif' }}>
-          Preset: <strong>{theme.preset.title}</strong>. Give these colour codes to printers and sign makers so everything matches.
+          Preset: <strong>{theme.preset.title}</strong> · Mode: <strong>{theme.mode}</strong>. Give these colour codes to printers and sign makers so everything matches.
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 12, marginBottom: 20 }}>

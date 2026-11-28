@@ -21,3 +21,8 @@
 - Added a "Our clients · Trusted by" logo strip directly under the hero + trust strip. Logos are `clientLogo` documents in /studio → Client logos (add with +, delete, hide, order).
 - No built-in/placeholder logos (AGENTS.md rule 1: never fabricate clients). With no logos, or Sanity unreachable, the strip renders nothing.
 - Static wrapped row, not an auto-scrolling marquee (spec 03 §4: no autoplay carousels). Logos are greyscale and turn to colour on hover. Server component only, so no client JS.
+
+## Designer: colours as CSV + light/dark mode
+- **CSV:** one line of 5 hex codes in a fixed order — `main, background, highlight, button, whatsapp` (`lib/theme/csv.ts`). Presets are shown in this format with "Use this preset" / "Copy"; pasted CSV fills the five colour fields (`sanity/components/ColorsCsvInput.tsx`). The `colorsCsv` field is a helper and stores nothing; it patches the document via `useDocumentOperation`.
+- **Mode:** `light` (default) / `dark` / `auto` (`prefers-color-scheme`). Dark mode re-maps the `--steel-*` scale, `--paper` and new `--surface` (card/input background, used by `.bg-white`) to dark neutrals tinted with the main colour. Already-dark sections (header, footer, brushed hero, `bg-steel-8xx/9xx`, red/WhatsApp buttons) keep light-mode values via a CSS scope, so no component changes were needed. Gold labels and red text links switch to lighter shades on dark backgrounds. All presets pass WCAG AA in dark mode.
+- No visitor-facing light/dark toggle (would need client JS); "Auto" covers visitors' own preference.
