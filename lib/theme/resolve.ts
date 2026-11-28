@@ -206,14 +206,21 @@ export function themeToDarkCssVars(theme: ResolvedTheme): Record<string, string>
 }
 
 /** Sections that are dark in both modes. They keep the light-mode colour values. */
+/**
+ * Match a class that STARTS with the given prefix (e.g. "bg-steel-9" matches "bg-steel-900/80"),
+ * but not variants like "hover:bg-steel-900" or "selection:bg-brass-500".
+ */
+const startsWithClass = (prefix: string) => `[class^="${prefix}"],[class*=" ${prefix}"]`;
+
 export const DARK_KEEP_SELECTOR = [
   'header',
   'footer',
   '.bg-brushed-steel',
-  '[class*="bg-steel-8"]',
-  '[class*="bg-steel-9"]',
-  '[class*="bg-signal"]',
-  '[class*="bg-whatsapp"]',
+  startsWithClass('bg-steel-8'),
+  startsWithClass('bg-steel-9'),
+  startsWithClass('bg-signal'),
+  startsWithClass('bg-whatsapp'),
+  startsWithClass('bg-brass'),
 ].join(',');
 
 const block = (vars: Record<string, string>) =>
@@ -273,6 +280,7 @@ export function contrastChecks(theme: ResolvedTheme): ContrastCheck[] {
     ['White text on main button', white, theme.button[600], 4.5],
     ['White text on WhatsApp button', white, theme.whatsapp, 4.5],
     ['Highlight colour on dark sections', theme.accent[500], theme.primary[950], 3],
+    ['Dark text on highlight band (bottom of home page)', theme.primary[950], theme.accent[500], 4.5],
   ];
   if (theme.mode !== 'light') {
     rows.push(

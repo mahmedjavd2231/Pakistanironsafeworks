@@ -395,13 +395,14 @@ export default async function HomePage({
       </section>
 
       {/* 10. CTA BAND */}
-      <section className="bg-signal-600 text-white py-12 sm:py-16">
+      {/* Brand highlight (gold) band with dark brand text; follows the Designer colours. */}
+      <section className="bg-brass-500 text-steel-950 py-12 sm:py-16 border-t border-brass-600">
         <div className="max-w-container mx-auto px-4 sm:px-6 text-center space-y-6">
-          <h2 className="text-3xl sm:text-5xl font-display font-extrabold uppercase tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-display font-extrabold uppercase tracking-tight text-steel-950">
             {t('ctaBandTitle')}
           </h2>
 
-          <p className="text-base sm:text-lg text-white/90 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-steel-950 max-w-2xl mx-auto">
             {t('ctaBandDesc')}
           </p>
 

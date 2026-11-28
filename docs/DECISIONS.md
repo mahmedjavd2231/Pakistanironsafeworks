@@ -26,3 +26,8 @@
 - **CSV:** one line of 5 hex codes in a fixed order — `main, background, highlight, button, whatsapp` (`lib/theme/csv.ts`). Presets are shown in this format with "Use this preset" / "Copy"; pasted CSV fills the five colour fields (`sanity/components/ColorsCsvInput.tsx`). The `colorsCsv` field is a helper and stores nothing; it patches the document via `useDocumentOperation`.
 - **Mode:** `light` (default) / `dark` / `auto` (`prefers-color-scheme`). Dark mode re-maps the `--steel-*` scale, `--paper` and new `--surface` (card/input background, used by `.bg-white`) to dark neutrals tinted with the main colour. Already-dark sections (header, footer, brushed hero, `bg-steel-8xx/9xx`, red/WhatsApp buttons) keep light-mode values via a CSS scope, so no component changes were needed. Gold labels and red text links switch to lighter shades on dark backgrounds. All presets pass WCAG AA in dark mode.
 - No visitor-facing light/dark toggle (would need client JS); "Auto" covers visitors' own preference.
+
+## Home page CTA band: gold instead of red
+- The "Need a safe or steel furniture today?" band at the bottom of the home page was red (`bg-signal-600`). It is now the brand highlight colour (`bg-brass-500`) with the darkest brand colour for text (`text-steel-950`, 6.3:1 with the default preset). Red stays for the main action buttons only.
+- The Designer preview checks this pair ("Dark text on highlight band").
+- Dark mode: `bg-brass-*` sections keep their light-mode colours. Fixed the keep-selector to match only classes that start with the prefix, so variants like `selection:bg-brass-500` on `<body>` (or `hover:bg-steel-800`) no longer keep the whole page light.
