@@ -37,9 +37,18 @@ export default defineConfig({
               .title('Site settings (logo & main picture)')
               .id('siteSettings')
               .child(S.document().schemaType('siteSettings').documentId('siteSettings')),
+            // Client logos: the strip under the home page hero. "+" adds a logo, ⋯ → Delete removes it.
+            S.listItem()
+              .title('Client logos')
+              .id('clientLogos')
+              .child(
+                S.documentTypeList('clientLogo')
+                  .title('Client logos')
+                  .defaultOrdering([{ field: 'sortOrder', direction: 'asc' }])
+              ),
             S.divider(),
             ...S.documentTypeListItems().filter(
-              (item) => !['siteSettings', 'brandKit'].includes(item.getId() ?? '')
+              (item) => !['siteSettings', 'brandKit', 'clientLogo'].includes(item.getId() ?? '')
             ),
           ]),
     }),

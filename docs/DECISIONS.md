@@ -15,3 +15,9 @@
 - **Hard-coded colours removed** from the custom-size safe drawing and the hero dial (now use tokens). Product finish swatches in the size customiser stay fixed because they are real paint colours.
 - **Not themed:** placeholder SVG pictures in /public (green drawings) — they're meant to be replaced by real photos.
 - **Accessibility:** the live preview shows WCAG AA contrast checks. The default WhatsApp green (#1FAF5A) with white text is 2.9:1 (below 4.5:1). Left unchanged to keep the current look; the owner can pick a darker green in the Designer.
+
+## Home page: client logo strip replaces the "Workshop & Showroom" gallery strip
+- Removed the dark "Workshop & Showroom" gallery strip from the home page (photos are still on /gallery). The hero picture caption is unchanged.
+- Added a "Our clients · Trusted by" logo strip directly under the hero + trust strip. Logos are `clientLogo` documents in /studio → Client logos (add with +, delete, hide, order).
+- No built-in/placeholder logos (AGENTS.md rule 1: never fabricate clients). With no logos, or Sanity unreachable, the strip renders nothing.
+- Static wrapped row, not an auto-scrolling marquee (spec 03 §4: no autoplay carousels). Logos are greyscale and turn to colour on hover. Server component only, so no client JS.

@@ -3,5 +3,6 @@ import { product } from './product';
 import { galleryItem } from './galleryItem';
 import { siteSettings } from './siteSettings';
 import { brandKit } from './brandKit';
+import { clientLogo } from './clientLogo';
 
-export const schemaTypes = [product, category, galleryItem, siteSettings, brandKit];
+export const schemaTypes = [product, category, galleryItem, siteSettings, brandKit, clientLogo];

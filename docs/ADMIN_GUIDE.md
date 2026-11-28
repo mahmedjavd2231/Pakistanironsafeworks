@@ -41,7 +41,15 @@ Open **/studio** → **Designer (colours, fonts & brand kit)**. There are two ta
 
 Note: the product and hero pictures that came with the website are drawings with fixed green colours. They do not change with the Designer. Replace them with real photos.
 
-## 7. Things that are NOT in the admin panel (yet)
+## 7. Client logos (strip under the main picture on the home page)
+Open **/studio** → **Client logos**.
+- **Add a logo:** click **+** → type the client's name, upload the logo (PNG/SVG with a transparent background, wide shape works best), optionally add their website → **Publish**.
+- **Remove a logo:** open it → **⋯** menu → **Delete**. Or untick **Show on website** to hide it but keep it for later.
+- **Change the order:** set **Order** (1 shows first, then 2, 3 …).
+- Logos are shown in grey and turn to full colour when you point at them. If there are no logos, the strip is not shown at all.
+- Only add real clients who are happy for their logo to appear on your website.
+
+## 8. Things that are NOT in the admin panel (yet)
 The main picture is in **Site settings**. The logo is in **Designer** (if empty, the logo in Site settings is used). Phone number, WhatsApp number, address and opening hours are still stored in the website file `content/site.json`, and the category links in the footer are fixed. Ask your developer or Claude to change those.
 
 ---
