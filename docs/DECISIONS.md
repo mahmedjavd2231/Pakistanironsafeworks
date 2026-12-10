@@ -32,6 +32,16 @@
 - The Designer preview checks this pair ("Dark text on highlight band").
 - Dark mode: `bg-brass-*` sections keep their light-mode colours. Fixed the keep-selector to match only classes that start with the prefix, so variants like `selection:bg-brass-500` on `<body>` (or `hover:bg-steel-800`) no longer keep the whole page light.
 
+## Home hero: product picker (adapted from a sneaker "colourway selector" design)
+- **What:** `components/site/hero/HeroPicker.tsx` + `hero-picker.css` replace the old text + photo hero. Up to 12 real products (with a real photo, featured first) are shown one at a time: big photo in the middle, product name huge behind it, facts top right, thumbnails underneath, Call / WhatsApp / Request a quote along the bottom. Each product has its own colour theme (`content/hero-themes.json`); the hero background and text re-theme when the product changes. The rest of the site keeps the Designer (brand kit) colours — the themes are scoped to the hero only.
+- **Facts only (AGENTS.md rule 1):** the design's "member points / GOLD rank", prices, shipping progress and add-to-bag were replaced with real things: Google rating 4.1 · 15 reviews, "Karachi", "Made to your size", "Delivery & placement" (from the home page steps), and the three primary actions. The thumbnail dot marks *featured* products.
+- **Dropped on purpose:** autoplay (spec 03 §4: no autoplay carousels) and mouse-wheel stepping (it would trap visitors in the hero and block scrolling to the rest of the page). Inputs: arrow buttons, ← / → keys, thumbnails, touch swipe.
+- **Photos:** product photos are JPGs with grey studio backgrounds, not transparent cut-outs, so each sits in a rounded white-bordered frame instead of floating. Uploading transparent PNG cut-outs would let them float like the original design (frame styling in `.hp-card`).
+- **Urdu:** the giant name animates word by word (letters join in Urdu script) and the halves are ordered right-to-left. The hero stage itself is laid out left-to-right in both languages.
+- **h1:** the page heading (`hero.title`) is the small caps line above the product summary (bottom left).
+- **Font:** Schibsted Grotesk via next/font (`--font-hero`, not preloaded) — only the home page uses it.
+- **Motion:** intro, switching, hover parallax and idle float are off under `prefers-reduced-motion`. Before JS runs the intro, elements are hidden only when scripting is on, with a 4 s CSS failsafe.
+
 ## Design & accessibility review (light mode)
 - **Light mode feels light:** header, mobile menu, home hero (`.bg-hero`), trust strip, "Tell us the size" steps, map card (`.bg-map-light`), sticky mobile bar, product/category cards and inner-page CTA boxes moved from dark green/red to light surfaces (page-end CTAs use the gold band style). Footer stays dark as the page anchor. Placeholder SVGs now have light backgrounds; their duplicate in-image titles were removed (cards show the name).
 - **Contrast (WCAG AA):** WhatsApp green #1FAF5A → #178244 (white text 2.9 → 4.9:1); `--brass-600` #A87A2A → #86601F for gold text on light; grey text uses `steel-600`+; decorative step numbers solid gold. Custom highlight colours from the Designer are auto-darkened for gold text.

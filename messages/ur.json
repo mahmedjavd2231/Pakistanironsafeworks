@@ -18,6 +18,25 @@
     "requestQuote": "کوٹیشن حاصل کریں",
     "whatsappChat": "واٹس ایپ پر بات کریں"
   },
+  "heroPicker": {
+    "regionLabel": "ہماری مصنوعات دیکھیں",
+    "roleDescription": "پروڈکٹ چُنیں",
+    "ratingLabel": "گوگل ریٹنگ",
+    "reviews": "{count} ریویوز",
+    "city": "کراچی",
+    "viewDetails": "تفصیل دیکھیں",
+    "chooseLabel": "پروڈکٹ چُنیں",
+    "previous": "پچھلی پروڈکٹ",
+    "next": "اگلی پروڈکٹ",
+    "selected": "منتخب",
+    "featured": "نمایاں",
+    "madeToSize": "آپ کے سائز کے مطابق",
+    "delivery": "ڈیلیوری اور تنصیب",
+    "call": "کال کریں",
+    "whatsapp": "واٹس ایپ",
+    "quote": "کوٹیشن حاصل کریں",
+    "announce": "پروڈکٹ {index} از {total}: {name}"
+  },
   "trust": {
     "madeToSize": "آپ کے سائز کے مطابق",
     "metals": "اعلیٰ معیار کی دھات",

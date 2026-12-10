@@ -18,6 +18,25 @@
     "requestQuote": "Request a Quote",
     "whatsappChat": "Chat on WhatsApp"
   },
+  "heroPicker": {
+    "regionLabel": "Browse our products",
+    "roleDescription": "product picker",
+    "ratingLabel": "Google rating",
+    "reviews": "{count} reviews",
+    "city": "Karachi",
+    "viewDetails": "View details",
+    "chooseLabel": "Choose a product",
+    "previous": "Previous product",
+    "next": "Next product",
+    "selected": "Selected",
+    "featured": "featured",
+    "madeToSize": "Made to your size",
+    "delivery": "Delivery & placement",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "quote": "Request a quote",
+    "announce": "Product {index} of {total}: {name}"
+  },
   "trust": {
     "madeToSize": "Made to Your Size",
     "metals": "High-Grade Metals",
