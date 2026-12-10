@@ -15,6 +15,7 @@ import { HeroPicker, type HeroPickerItem, type HeroTheme } from '@/components/si
 import faqData from '@/content/faq.json';
 import siteConfig from '@/content/site.json';
 import heroThemes from '@/content/hero-themes.json';
+import heroPickerConfig from '@/content/hero-picker.json';
 import type { Category, Product } from '@/lib/schema';
 import {
   MessageSquare,
@@ -31,17 +32,27 @@ import {
 
 const HERO_MAX_ITEMS = 12;
 
+/** Transparent product image for the hero, if one exists (content/hero-picker.json `cutouts`). */
+function cutoutFor(slug: string): string | undefined {
+  return (heroPickerConfig.cutouts as Record<string, string>)[slug];
+}
+
 /**
  * Products for the home page hero: ones with a real photo (featured first), up to 12.
+ * Products listed in content/hero-picker.json `excludeProducts` are left out, and the
+ * `middleCategory` (if set) is added as one slide in the middle, linking to its category page.
  * Falls back to all products (placeholder drawings) if fewer than 3 have photos.
  */
 function buildHeroItems(products: Product[], categories: Category[], isUrdu: boolean): HeroPickerItem[] {
+  const excluded = new Set<string>(heroPickerConfig.excludeProducts);
   const hasPhoto = (p: Product) => Boolean(p.images[0]) && !p.images[0].src.startsWith('/placeholders/');
-  const withPhoto = products.filter(hasPhoto);
-  const pool = withPhoto.length >= 3 ? withPhoto : products;
-  const ordered = [...pool.filter((p) => p.featured), ...pool.filter((p) => !p.featured)].slice(0, HERO_MAX_ITEMS);
+  // Products from the middle category are represented by its single category slide.
+  const candidates = products.filter((p) => !excluded.has(p.slug) && p.category !== heroPickerConfig.middleCategory);
+  const withPhoto = candidates.filter(hasPhoto);
+  const pool = withPhoto.length >= 3 ? withPhoto : candidates;
+  const ordered = [...pool.filter((p) => p.featured), ...pool.filter((p) => !p.featured)].slice(0, HERO_MAX_ITEMS - 1);
 
-  return ordered.map((p) => {
+  const items = ordered.map((p): HeroPickerItem => {
     const cat = categories.find((c) => c.slug === p.category);
     const href = `/products/${p.category}/${p.slug}`;
     const image = p.images[0] ?? { src: '/placeholders/safe-placeholder.svg', alt: p.name };
@@ -53,10 +64,30 @@ function buildHeroItems(products: Product[], categories: Category[], isUrdu: boo
       short: isUrdu && p.short_ur ? p.short_ur : p.short,
       features: isUrdu && p.features_ur?.length ? p.features_ur : p.features,
       image: { src: image.src, alt: isUrdu && image.alt_ur ? image.alt_ur : image.alt },
+      cutout: cutoutFor(p.slug),
       featured: p.featured,
       whatsappUrl: getProductWhatsAppUrl(p.name, `${siteConfig.url}${href}`),
     };
   });
+
+  const middle = categories.find((c) => c.slug === heroPickerConfig.middleCategory);
+  if (middle?.image) {
+    const href = `/products/${middle.slug}`;
+    const name = isUrdu && middle.name_ur ? middle.name_ur : middle.name;
+    items.splice(Math.floor(items.length / 2), 0, {
+      slug: `category-${middle.slug}`,
+      href,
+      name,
+      category: name,
+      short: isUrdu && middle.intro_ur ? middle.intro_ur : middle.intro,
+      features: [],
+      image: { src: middle.image, alt: name },
+      cutout: cutoutFor(middle.slug),
+      featured: false,
+      whatsappUrl: getProductWhatsAppUrl(middle.name, `${siteConfig.url}${href}`),
+    });
+  }
+  return items;
 }
 
 export default async function HomePage({
@@ -85,7 +116,6 @@ export default async function HomePage({
         themes={heroThemes as HeroTheme[]}
         title={tHero('title')}
         phoneTel={siteConfig.phoneTel}
-        rating={{ value: siteConfig.rating.value, count: siteConfig.rating.count }}
       />
 
       {/* 2. TRUST STRIP */}
@@ -99,7 +129,6 @@ export default async function HomePage({
       {/* 3. CATEGORIES SECTION */}
       <section className="py-12 sm:py-16 max-w-container mx-auto px-4 sm:px-6 w-full">
         <SectionHeading
-          eyebrow={t('categoriesEyebrow')}
           title={t('categoriesTitle')}
           align="center"
         />
@@ -149,7 +178,6 @@ export default async function HomePage({
       <section className="bg-steel-50 text-steel-900 py-16 sm:py-24 border-y border-steel-100">
         <div className="max-w-container mx-auto px-4 sm:px-6">
           <SectionHeading
-            eyebrow={t('customEyebrow')}
             title={t('customTitle')}
             lede={t('customSubtitle')}
             align="center"
@@ -197,7 +225,6 @@ export default async function HomePage({
       <section className="py-16 sm:py-24 max-w-container mx-auto px-4 sm:px-6 w-full">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-12">
           <SectionHeading
-            eyebrow={t('featuredEyebrow')}
             title={t('featuredTitle')}
             className="mb-0 sm:mb-0"
           />
@@ -221,17 +248,14 @@ export default async function HomePage({
       <section className="bg-steel-100 py-16 sm:py-24 border-y border-steel-200">
         <div className="max-w-container mx-auto px-4 sm:px-6">
           <SectionHeading
-            eyebrow={t('whyEyebrow')}
             title={t('whyTitle')}
             align="center"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-4">
             <div className="bg-white p-8 rounded-lg shadow-card border border-steel-200">
-              <div className="w-12 h-12 rounded bg-steel-50 border border-steel-100 text-steel-800 flex items-center justify-center mb-5" aria-hidden="true">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-display font-bold text-steel-900 mb-2">
+              <h3 className="flex items-center gap-3 text-xl font-display font-bold text-steel-900 mb-2">
+                <ShieldCheck className="w-6 h-6 shrink-0 text-brass-600" aria-hidden="true" strokeWidth={2.2} />
                 {t('why1Title')}
               </h3>
               <p className="text-sm text-steel-600 leading-relaxed">
@@ -240,10 +264,8 @@ export default async function HomePage({
             </div>
 
             <div className="bg-white p-8 rounded-lg shadow-card border border-steel-200">
-              <div className="w-12 h-12 rounded bg-steel-50 border border-steel-100 text-steel-800 flex items-center justify-center mb-5" aria-hidden="true">
-                <Ruler className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-display font-bold text-steel-900 mb-2">
+              <h3 className="flex items-center gap-3 text-xl font-display font-bold text-steel-900 mb-2">
+                <Ruler className="w-6 h-6 shrink-0 text-brass-600" aria-hidden="true" strokeWidth={2.2} />
                 {t('why2Title')}
               </h3>
               <p className="text-sm text-steel-600 leading-relaxed">
@@ -252,10 +274,8 @@ export default async function HomePage({
             </div>
 
             <div className="bg-white p-8 rounded-lg shadow-card border border-steel-200">
-              <div className="w-12 h-12 rounded bg-steel-50 border border-steel-100 text-steel-800 flex items-center justify-center mb-5" aria-hidden="true">
-                <Clock className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-display font-bold text-steel-900 mb-2">
+              <h3 className="flex items-center gap-3 text-xl font-display font-bold text-steel-900 mb-2">
+                <Clock className="w-6 h-6 shrink-0 text-brass-600" aria-hidden="true" strokeWidth={2.2} />
                 {t('why3Title')}
               </h3>
               <p className="text-sm text-steel-600 leading-relaxed">
@@ -269,7 +289,6 @@ export default async function HomePage({
       {/* 7. WHO WE SERVE SECTION */}
       <section className="py-16 sm:py-20 max-w-container mx-auto px-4 sm:px-6 w-full">
         <SectionHeading
-          eyebrow={t('serveEyebrow')}
           title={t('serveTitle')}
           align="center"
         />
@@ -306,7 +325,6 @@ export default async function HomePage({
           {/* FAQ (7 cols) */}
           <div className="lg:col-span-7">
             <SectionHeading
-              eyebrow={t('faqEyebrow')}
               title={t('faqTitle')}
             />
 
@@ -342,7 +360,6 @@ export default async function HomePage({
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
               <SectionHeading
-                eyebrow={t('visitEyebrow')}
                 title={t('visitTitle')}
               />
               <p className="text-xs sm:text-sm text-steel-600 mb-4 leading-relaxed">

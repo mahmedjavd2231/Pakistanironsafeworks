@@ -79,7 +79,7 @@ export function Header({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
             />
           </div>
           <div className="flex min-w-0 flex-col">
-            <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.18em] sm:tracking-[0.25em] text-brass-600 uppercase leading-none">
+            <span className="text-[11px] font-bold tracking-[0.14em] sm:tracking-[0.22em] text-brass-600 uppercase leading-none">
               PAKISTAN
             </span>
             <span className="truncate text-[13px] sm:text-lg font-display font-bold tracking-tight text-steel-900 leading-tight whitespace-nowrap">

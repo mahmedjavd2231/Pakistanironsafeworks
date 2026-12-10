@@ -48,3 +48,14 @@
 - **Structure:** one h1 per page (`SectionHeading as="h1"`), heading levels in order, every form control labelled, finish swatches are a labelled button group with `aria-pressed`, visible text = accessible name on buttons/links, decorative icons `aria-hidden`, 44px touch targets on main actions, sticky bar is a `<nav>`, skip-to-content link, `aria-current` on nav, catch-all route so unknown URLs show the localized 404.
 - **i18n:** shared strings that were hard-coded English (home sections, map, review badge, menu) now in `messages/en.json` + `ur.json`. Inner-page body copy (About, Custom Safes, Quote, Blog, Privacy, Terms) is still English-only on /ur — needs Urdu copy from the owner.
 - **Result:** axe-core (WCAG 2.0/2.1/2.2 A+AA + best practice) on all 28 pages (EN + UR) at 390px: 0 issues (was 8 issue types, ~430 nodes).
+
+### Home hero: which products the slider shows
+- The owner asked to drop these from the hero slider: both Fire Resistant Almirahs, Digital Combination Iron Safe, the 4-drawer and 3-drawer File Cabinets, and Steel Office Table. They are listed in `content/hero-picker.json` (`excludeProducts`), so the list can change without touching code.
+- Digital Imported Safes appears as one slide in the middle (`middleCategory`), linking to its category page, instead of its 14 individual models.
+- Call, WhatsApp and Request a quote sit together bottom right as one matched button set; the WhatsApp fill is darkened slightly from the CMS green so white text passes AA.
+
+### Home hero: floating product cut-outs and bottom layout
+- The hero shows each product as a transparent cut-out (background removed), floating with no photo frame; the thumbnails show the cut-outs with no disc behind them. Files: `public/images/hero-cutouts/<slug>.webp`, listed in `content/hero-picker.json` `cutouts`. A slide without a cut-out falls back to the framed photo.
+- Cut-outs were made once from the Sanity photos with the @imgly/background-removal-node AI model, run locally outside the project (the tool is not a project dependency). CSS-only blending was tried first and dropped: it washed out colours or left a glow. When a hero product photo changes, its cut-out must be remade.
+- Removed from the hero: the "Made to your size" pill, "Delivery & placement", the shield badge and the yellow "featured" dots (screen readers still hear "featured").
+- The hero no longer shows each product's description. The slogan (page heading) sits large and centred at the top of the hero in the hero display font (Schibsted Grotesk), split after its first sentence onto two lines with the second line in the red accent; the brown selection dot and "Selected" label under the active thumbnail were removed (aria-current still marks it); the Call / WhatsApp / Quote group is centred at the bottom.

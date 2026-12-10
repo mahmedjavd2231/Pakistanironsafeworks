@@ -32,8 +32,8 @@
   {
     "q": "What are your showroom opening hours?",
     "q_ur": "شو روم کے اوقات کار کیا ہیں؟",
-    "a": "We are open Monday to Saturday starting at 11:00 AM. We are closed on Sunday.",
-    "a_ur": "ہم پیر تا ہفتہ صبح 11:00 بجے سے کھلے ہیں۔ اتوار کو چھٹی ہوتی ہے۔"
+    "a": "We are open Monday to Saturday, 11:00 AM to 8:00 PM. We are closed on Sunday.",
+    "a_ur": "ہم پیر تا ہفتہ صبح 11:00 بجے سے رات 8:00 بجے تک کھلے ہیں۔ اتوار کو چھٹی ہوتی ہے۔"
   },
   {
     "q": "Do you deliver outside Karachi?",

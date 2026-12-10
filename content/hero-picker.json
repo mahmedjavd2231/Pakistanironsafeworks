@@ -1,0 +1,21 @@
+{
+  "_comment": "Home hero slider. excludeProducts: product slugs never shown in the slider. middleCategory: a category shown as one slide in the middle of the slider (links to its category page). cutouts: transparent product images (background removed) keyed by product or category slug; the hero shows these floating, with no photo frame. Slugs without a cut-out fall back to the framed photo.",
+  "excludeProducts": [
+    "fire-resistant-almirah",
+    "fire-resistant-document-cabinet",
+    "digital-and-combination-iron-safe",
+    "steel-file-cabinet",
+    "file-cabinet-3-drawer",
+    "steel-office-table"
+  ],
+  "middleCategory": "digital-imported-safes",
+  "cutouts": {
+    "heavy-duty-iron-safe": "/images/hero-cutouts/heavy-duty-iron-safe.webp",
+    "office-almirah": "/images/hero-cutouts/office-almirah.webp",
+    "school-institution-locker": "/images/hero-cutouts/school-institution-locker.webp",
+    "digital-imported-safes": "/images/hero-cutouts/digital-imported-safes.webp",
+    "staff-locker-12-door": "/images/hero-cutouts/staff-locker-12-door.webp",
+    "shop-cash-safe": "/images/hero-cutouts/shop-cash-safe.webp",
+    "home-iron-safe": "/images/hero-cutouts/home-iron-safe.webp"
+  }
+}
