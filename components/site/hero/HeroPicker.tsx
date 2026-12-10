@@ -18,14 +18,8 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Lock,
   MessageCircle,
   Phone,
-  Ruler,
-  ShieldCheck,
-  Star,
-  Truck,
-  type LucideIcon,
 } from 'lucide-react';
 import './hero-picker.css';
 
@@ -56,6 +50,8 @@ export interface HeroPickerItem {
   short: string;
   features: string[];
   image: { src: string; alt: string };
+  /** Transparent product image (background removed). When set, the product floats with no frame. */
+  cutout?: string;
   featured: boolean;
   whatsappUrl: string;
 }
@@ -65,7 +61,6 @@ interface HeroPickerProps {
   themes: HeroTheme[];
   title: string;
   phoneTel: string;
-  rating: { value: number; count: number };
 }
 
 const THEME_KEYS = [
@@ -73,7 +68,6 @@ const THEME_KEYS = [
   'burnt', 'tip', 'pale', 'sh', 'disc', 'keyInk', 'hexS',
 ] as const;
 
-const FEATURE_ICONS: LucideIcon[] = [ShieldCheck, Ruler, Lock];
 const SMALL_LAYOUT = '(max-width: 820px), (max-aspect-ratio: 1/1)';
 
 const EASE_OUT = 'cubic-bezier(.22,1,.36,1)';
@@ -112,16 +106,13 @@ function frameUnit(root: HTMLElement): number {
   return small ? Math.min(w / 430, window.innerHeight / 860) : Math.min(w / 1440, root.clientHeight / 900);
 }
 
-/** Hexagon outline used by the badges; defined once per hero. */
-function Hexagon() {
-  return (
-    <svg className="hp-hx" viewBox="0 0 100 112" aria-hidden="true" focusable="false">
-      <use href="#hp-hex" />
-    </svg>
-  );
+/** Splits the slogan after its first sentence (". " or "، ") so it shows on two lines. */
+function sloganLines(title: string): string[] {
+  const m = title.match(/^(.+?[.،])\s+(.+)$/);
+  return m ? [m[1], m[2]] : [title];
 }
 
-export function HeroPicker({ items, themes, title, phoneTel, rating }: HeroPickerProps) {
+export function HeroPicker({ items, themes, title, phoneTel }: HeroPickerProps) {
   const t = useTranslations('heroPicker');
   const locale = useLocale();
   const script: 'en' | 'ur' = locale === 'ur' ? 'ur' : 'en';
@@ -515,7 +506,7 @@ export function HeroPicker({ items, themes, title, phoneTel, rating }: HeroPicke
   const textItem = items[textIdx];
   const giantHalves = splitName(items[giantIdx].name, script);
   const activeItem = items[active];
-  const features = textItem.features.slice(0, 3);
+  // Two short facts are enough here; the product page has the full details.
   let letterKey = 0;
 
   return (
@@ -527,108 +518,11 @@ export function HeroPicker({ items, themes, title, phoneTel, rating }: HeroPicke
       aria-label={t('regionLabel')}
       onKeyDown={onKeyDown}
     >
-      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
-        <symbol id="hp-hex" viewBox="0 0 100 112">
-          <path
-            d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z"
-            fill="#fff"
-            stroke="var(--hp-hexS)"
-            strokeWidth="8"
-            strokeLinejoin="round"
-          />
-        </symbol>
-      </svg>
-
       <div className="hp-stage" dir="ltr" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-        {/* Top left: shop rating (real Google figures from content/site.json) */}
-        <div className="hp-acct hp-tl hp-px">
-          <div className="hp-acct-in hp-intro" data-intro="fade" data-delay="650">
-            <div className="hp-hex">
-              <Hexagon />
-              <div className="hp-avatar">
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                  <Image
-                    src={activeItem.image.src}
-                    alt=""
-                    fill
-                    sizes="64px"
-                    unoptimized={activeItem.image.src.endsWith('.svg')}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="hp-acct-text" dir={script === 'ur' ? 'rtl' : 'ltr'}>
-              <div className="hp-acct-label">{t('ratingLabel')}</div>
-              <div className="hp-acct-value">
-                {rating.value.toFixed(1)}{' '}
-                <Star aria-hidden="true" style={{ display: 'inline', width: '0.7em', height: '0.7em', fill: 'currentColor' }} />{' '}
-                <span>{t('reviews', { count: rating.count })}</span>
-              </div>
-            </div>
-            <div className="hp-pill">{t('city')}</div>
-          </div>
-        </div>
-
-        {/* Top right: product facts */}
-        <div className="hp-prod hp-tr hp-px">
-          <div className="hp-prod-in" dir={script === 'ur' ? 'rtl' : 'ltr'}>
-            {/* Decorative: the category is also in the caps line under the product name. */}
-            <div className="hp-mask hp-intro" data-intro="fade" data-delay="720" aria-hidden="true">
-              <span className="hp-cat" data-slide>
-                {textItem.category}
-              </span>
-            </div>
-            <div className="hp-list">
-              <div className="hp-row hp-row-head hp-intro" data-intro="fade" data-delay="800" data-dy="12">
-                <div className="hp-hex">
-                  <Hexagon />
-                  <span className="hp-mask">
-                    <span data-slide>{String(textIdx + 1).padStart(2, '0')}</span>
-                  </span>
-                </div>
-                <div style={{ minWidth: 0 }}>
-                  <span className="hp-mask">
-                    <span data-slide>
-                      <Link href={textItem.href} className="hp-name">
-                        {textItem.name}
-                      </Link>
-                    </span>
-                  </span>
-                  <span className="hp-mask">
-                    <span className="hp-caps" data-slide>
-                      {textItem.category}
-                    </span>
-                  </span>
-                </div>
-              </div>
-              {features.map((feature, k) => {
-                const Icon = FEATURE_ICONS[k % FEATURE_ICONS.length];
-                return (
-                  <div
-                    key={k}
-                    className="hp-row hp-row-feat hp-intro"
-                    data-intro="fade"
-                    data-delay={890 + k * 90}
-                    data-dy="12"
-                  >
-                    <div className="hp-hex">
-                      <Hexagon />
-                      <Icon className="hp-ico" aria-hidden="true" strokeWidth={2.2} />
-                    </div>
-                    <span className="hp-mask" style={{ minWidth: 0 }}>
-                      <span className="hp-feat-title" data-slide>
-                        {feature}
-                      </span>
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
         <div className="hp-hero-box">
-          {/* Giant name behind the picture (decorative; the real name is in the panel) */}
+          {/* Giant name behind the picture (decorative; the name is announced to screen readers) */}
+          {/* The giant name is visual only; this gives screen readers the current product name. */}
+          <p className="hp-sr">{textItem.name}</p>
           <div className="hp-giant hp-c hp-px" aria-hidden="true">
             <span
               ref={giantRef}
@@ -667,9 +561,14 @@ export function HeroPicker({ items, themes, title, phoneTel, rating }: HeroPicke
                       className={`hp-layer${i === active ? ' is-on' : ''}`}
                       aria-hidden={i === active ? undefined : true}
                     >
-                      <Link href={item.href} className="hp-card" tabIndex={-1} aria-hidden="true">
+                      <Link
+                        href={item.href}
+                        className={item.cutout ? 'hp-card hp-card-cut' : 'hp-card'}
+                        tabIndex={-1}
+                        aria-hidden="true"
+                      >
                         <Image
-                          src={item.image.src}
+                          src={item.cutout ?? item.image.src}
                           alt={item.image.alt}
                           fill
                           priority={i === 0}
@@ -707,8 +606,6 @@ export function HeroPicker({ items, themes, title, phoneTel, rating }: HeroPicke
             <div className="hp-rail">
               <div className="hp-track">
                 <div className="hp-pill-sel hp-intro" data-intro="clip" data-delay="980" aria-hidden="true">
-                  <span className="hp-pill-glyph" />
-                  <span className="hp-pill-label">{t('selected')}</span>
                 </div>
                 {items.map((item, i) => (
                   <button
@@ -721,11 +618,10 @@ export function HeroPicker({ items, themes, title, phoneTel, rating }: HeroPicke
                     aria-label={item.featured ? `${item.name} (${t('featured')})` : item.name}
                     aria-current={i === active ? 'true' : undefined}
                   >
-                    {item.featured && <span className="hp-dot" aria-hidden="true" />}
-                    <span className="hp-disc">
-                      <span style={{ position: 'absolute', inset: 0 }}>
+                    <span className={item.cutout ? 'hp-disc hp-disc-cut' : 'hp-disc'}>
+                      <span className="hp-disc-img">
                         <Image
-                          src={item.image.src}
+                          src={item.cutout ?? item.image.src}
                           alt=""
                           fill
                           sizes="96px"
@@ -751,74 +647,53 @@ export function HeroPicker({ items, themes, title, phoneTel, rating }: HeroPicke
           </div>
         </div>
 
-        {/* Bottom left: page heading + product summary */}
-        <div className="hp-desc hp-bl hp-px" dir={script === 'ur' ? 'rtl' : 'ltr'}>
+        {/* Top centre: the slogan (page heading); on phones it is the first row */}
+        <div className="hp-desc hp-bc hp-px" dir={script === 'ur' ? 'rtl' : 'ltr'}>
           <div className="hp-intro" data-intro="fade" data-delay="1000">
-            <h1 className="hp-h1">{title}</h1>
-            <span className="hp-mask">
-              <span className="hp-short" data-slide>
-                {textItem.short}
-              </span>
-            </span>
+            <h1 className="hp-h1">
+              {sloganLines(title).map((line, i) => (
+                <span key={i} className={i === 1 ? 'hp-h1-line hp-h1-accent' : 'hp-h1-line'}>
+                  {line}
+                  {i === 0 ? ' ' : null}
+                </span>
+              ))}
+            </h1>
           </div>
         </div>
 
-        {/* Bottom centre: made-to-size + delivery */}
-        <div className="hp-ship hp-bc hp-px">
-          <div className="hp-ship-in hp-intro" data-intro="fade" data-delay="1080" dir={script === 'ur' ? 'rtl' : 'ltr'}>
-            <div className="hp-hex">
-              <Hexagon />
-              <ShieldCheck className="hp-ico" aria-hidden="true" strokeWidth={2.2} />
-            </div>
-            <span className="hp-bar">
-              <span className="hp-bar-dot">
-                <Ruler aria-hidden="true" strokeWidth={2.4} />
-              </span>
-              {t('madeToSize')}
-            </span>
-            <span className="hp-ship-note">
-              <Truck aria-hidden="true" strokeWidth={2} />
-              {t('delivery')}
-            </span>
-          </div>
-        </div>
-
-        {/* Bottom: primary actions (Call, WhatsApp, Quote) */}
+        {/* Bottom centre: the three contact actions as one matched button group (Call, WhatsApp, Quote). */}
         <div className="hp-acts">
-          <div className="hp-act hp-act-x hp-bl hp-px">
-            <a className="hp-btn hp-intro" data-intro="fade" data-delay="1120" data-dy="10" href={`tel:${phoneTel}`}>
-              <span className="hp-key">
-                <Phone aria-hidden="true" strokeWidth={2.4} />
-              </span>
-              {t('call')}
-            </a>
-          </div>
-          <div className="hp-act hp-act-y hp-bc hp-px">
-            <a
-              className="hp-btn hp-intro"
-              data-intro="fade"
-              data-delay="1190"
-              data-dy="10"
-              href={activeItem.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="hp-key">
-                <MessageCircle aria-hidden="true" strokeWidth={2.4} />
-              </span>
-              {t('whatsapp')}
-            </a>
-          </div>
-          <div className="hp-act hp-act-b hp-br hp-px">
-            <Link className="hp-btn hp-btn-main hp-intro" data-intro="fade" data-delay="1260" data-dy="10" href="/quote">
-              {t('quote')}
-              <span className="hp-key">
-                <ArrowRight aria-hidden="true" strokeWidth={2.6} />
-              </span>
-            </Link>
+          <div className="hp-act hp-act-b hp-bc hp-px">
+            <div className="hp-cta-group">
+              <a
+                className="hp-cta hp-cta-call hp-intro"
+                data-intro="fade"
+                data-delay="1120"
+                data-dy="10"
+                href={`tel:${phoneTel}`}
+              >
+                <Phone aria-hidden="true" strokeWidth={2.2} />
+                {t('call')}
+              </a>
+              <a
+                className="hp-cta hp-cta-wa hp-intro"
+                data-intro="fade"
+                data-delay="1190"
+                data-dy="10"
+                href={activeItem.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle aria-hidden="true" strokeWidth={2.2} />
+                {t('whatsapp')}
+              </a>
+              <Link className="hp-cta hp-cta-quote hp-intro" data-intro="fade" data-delay="1260" data-dy="10" href="/quote">
+                {t('quote')}
+                <ArrowRight className="hp-cta-arrow" aria-hidden="true" strokeWidth={2.4} />
+              </Link>
+            </div>
           </div>
         </div>
-
         <p className="hp-sr" aria-live="polite">
           {t('announce', { index: active + 1, total: n, name: activeItem.name })}
         </p>

@@ -47,7 +47,7 @@ export function Footer({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="text-[10px] font-bold tracking-[0.2em] text-brass-500 uppercase leading-none">
+                <span className="text-[11px] font-bold tracking-[0.2em] text-brass-500 uppercase leading-none">
                   PAKISTAN
                 </span>
                 <span className="text-base font-display font-bold text-white tracking-tight leading-tight">
@@ -139,7 +139,7 @@ export function Footer({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
 
             <div className="flex items-center gap-2.5 text-sm">
               <Clock className="w-4 h-4 text-brass-500 flex-shrink-0" />
-              <span>Mon–Sat from 11:00 AM (Sun closed)</span>
+              <span>Mon–Sat 11:00 AM – 8:00 PM (Sun closed)</span>
             </div>
 
             <div className="flex items-center gap-2.5 text-sm">

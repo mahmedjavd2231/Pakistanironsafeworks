@@ -140,7 +140,7 @@ export default async function AboutPage({
               </tr>
               <tr>
                 <td className="px-4 py-3 font-semibold text-steel-900 w-1/3 bg-steel-50">Hours</td>
-                <td className="px-4 py-3 text-steel-700">Mon–Sat from 11:00 AM (Closed Sunday)</td>
+                <td className="px-4 py-3 text-steel-700">Mon–Sat 11:00 AM – 8:00 PM (Closed Sunday)</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-semibold text-steel-900 w-1/3 bg-steel-50">Google Rating</td>

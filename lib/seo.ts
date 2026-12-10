@@ -42,6 +42,7 @@ export function getLocalBusinessJsonLd() {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
         opens: siteConfig.hours.open || '11:00',
+        closes: siteConfig.hours.close || '20:00',
       },
     ],
     sameAs: [siteConfig.social.facebook, siteConfig.social.googleListing].filter(Boolean),

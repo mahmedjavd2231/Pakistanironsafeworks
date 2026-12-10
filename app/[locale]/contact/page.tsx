@@ -116,7 +116,7 @@ export default async function ContactPage({
               Working Hours
             </h2>
             <p className="text-xs sm:text-sm text-steel-600 leading-relaxed">
-              Mon–Sat: Opens 11:00 AM<br />
+              Mon–Sat: 11:00 AM – 8:00 PM<br />
               Sunday: Closed
             </p>
           </div>

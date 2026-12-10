@@ -99,7 +99,7 @@ export default async function QuotePage({
             <div className="pt-4 border-t border-steel-100 space-y-3 text-sm text-steel-700">
               <div className="flex items-start gap-2">
                 <Clock className="w-4 h-4 text-brass-600 mt-0.5 flex-shrink-0" aria-hidden="true" />
-                <span>Working Hours: Mon–Sat from 11:00 AM (Sunday closed)</span>
+                <span>Working Hours: Mon–Sat 11:00 AM – 8:00 PM (Sunday closed)</span>
               </div>
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-brass-600 mt-0.5 flex-shrink-0" aria-hidden="true" />

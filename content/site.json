@@ -27,7 +27,7 @@
   "hours": {
     "timezone": "Asia/Karachi",
     "open": "11:00",
-    "close": null,
+    "close": "20:00",
     "closedDays": ["Sunday"]
   },
   "social": {

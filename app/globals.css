@@ -44,6 +44,14 @@
 }
 
 @layer base {
+  /* Even line lengths: no headings or paragraphs ending in one stray word. */
+  h1, h2 {
+    text-wrap: balance;
+  }
+  h3, h4, p, li, summary {
+    text-wrap: pretty;
+  }
+
   * {
     border-color: rgb(var(--steel-100));
   }
