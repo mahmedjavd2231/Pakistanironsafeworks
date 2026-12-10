@@ -1,0 +1,25 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "bounce-easing",
+        "value": "*",
+        "files": [
+          "components/site/hero/HeroPicker.tsx",
+          "components/site/hero/hero-picker.css"
+        ],
+        "createdAt": "2026-12-10T20:21:26.440Z",
+        "reason": "user brief: pasted hero prompt specifies cubic-bezier(.34,1.56,.64,1) for hover and pop-in springs"
+      }
+    ]
+  }
+}

@@ -3,31 +3,61 @@ import Image from 'next/image';
 import { setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
-import { getCategories, getFeaturedProducts } from '@/lib/products';
+import { getCategories, getFeaturedProducts, getProducts } from '@/lib/products';
 import { getClientLogos } from '@/lib/clients';
-import { getWhatsAppUrl } from '@/lib/whatsapp';
-import { getSiteSettings } from '@/lib/settings';
+import { getProductWhatsAppUrl, getWhatsAppUrl } from '@/lib/whatsapp';
 import { TrustStrip } from '@/components/site/TrustStrip';
 import { ClientLogoStrip } from '@/components/site/ClientLogoStrip';
 import { SectionHeading } from '@/components/site/SectionHeading';
 import { ProductCard } from '@/components/site/ProductCard';
-import { ReviewBadge } from '@/components/site/ReviewBadge';
 import { MapEmbed } from '@/components/site/MapEmbed';
+import { HeroPicker, type HeroPickerItem, type HeroTheme } from '@/components/site/hero/HeroPicker';
 import faqData from '@/content/faq.json';
 import siteConfig from '@/content/site.json';
+import heroThemes from '@/content/hero-themes.json';
+import type { Category, Product } from '@/lib/schema';
 import {
   MessageSquare,
   ArrowRight,
   ShieldCheck,
   Ruler,
   Clock,
-  Sparkles,
   Home as HomeIcon,
   Store,
   Building2,
   GraduationCap,
   ChevronDown,
 } from 'lucide-react';
+
+const HERO_MAX_ITEMS = 12;
+
+/**
+ * Products for the home page hero: ones with a real photo (featured first), up to 12.
+ * Falls back to all products (placeholder drawings) if fewer than 3 have photos.
+ */
+function buildHeroItems(products: Product[], categories: Category[], isUrdu: boolean): HeroPickerItem[] {
+  const hasPhoto = (p: Product) => Boolean(p.images[0]) && !p.images[0].src.startsWith('/placeholders/');
+  const withPhoto = products.filter(hasPhoto);
+  const pool = withPhoto.length >= 3 ? withPhoto : products;
+  const ordered = [...pool.filter((p) => p.featured), ...pool.filter((p) => !p.featured)].slice(0, HERO_MAX_ITEMS);
+
+  return ordered.map((p) => {
+    const cat = categories.find((c) => c.slug === p.category);
+    const href = `/products/${p.category}/${p.slug}`;
+    const image = p.images[0] ?? { src: '/placeholders/safe-placeholder.svg', alt: p.name };
+    return {
+      slug: p.slug,
+      href,
+      name: isUrdu && p.name_ur ? p.name_ur : p.name,
+      category: (isUrdu && cat?.name_ur ? cat.name_ur : cat?.name) ?? '',
+      short: isUrdu && p.short_ur ? p.short_ur : p.short,
+      features: isUrdu && p.features_ur?.length ? p.features_ur : p.features,
+      image: { src: image.src, alt: isUrdu && image.alt_ur ? image.alt_ur : image.alt },
+      featured: p.featured,
+      whatsappUrl: getProductWhatsAppUrl(p.name, `${siteConfig.url}${href}`),
+    };
+  });
+}
 
 export default async function HomePage({
   params,
@@ -44,88 +74,22 @@ export default async function HomePage({
   const categories = await getCategories();
   const featuredProducts = await getFeaturedProducts(4);
   const clientLogos = await getClientLogos();
-  const siteSettings = await getSiteSettings();
+  const heroItems = buildHeroItems(await getProducts(), categories, isUrdu);
   const previewFaqs = faqData.slice(0, 5);
 
   return (
     <div className="flex flex-col">
-      {/* 1. HERO SECTION (light, soft brand tint) */}
-      <section className="relative bg-hero text-steel-900 -mt-14 sm:-mt-[72px] pt-[76px] sm:pt-[104px] pb-24 sm:pb-32 overflow-hidden border-b border-steel-100">
-        {/* Subtle Dial Watermark Background */}
-        <div aria-hidden="true" className="absolute -right-24 -top-24 w-96 h-96 opacity-10 pointer-events-none motion-safe:animate-dial-spin">
-          <svg viewBox="0 0 100 100" className="w-full h-full">
-            <circle cx="50" cy="50" r="45" fill="none" className="stroke-brass-500" strokeWidth="2" strokeDasharray="4 2" />
-            <circle cx="50" cy="50" r="30" fill="none" className="stroke-steel-300" strokeWidth="1" />
-          </svg>
-        </div>
+      {/* 1. HERO: product picker (components/site/hero). Each product re-themes the hero. */}
+      <HeroPicker
+        items={heroItems}
+        themes={heroThemes as HeroTheme[]}
+        title={tHero('title')}
+        phoneTel={siteConfig.phoneTel}
+        rating={{ value: siteConfig.rating.value, count: siteConfig.rating.count }}
+      />
 
-        <div className="max-w-container mx-auto px-4 sm:px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            {/* Left Hero Text (7 cols) */}
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-start">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-brass-500/50 text-brass-600 text-xs font-bold tracking-[0.2em] uppercase shadow-subtle">
-                <Sparkles className="w-3.5 h-3.5 text-brass-500" aria-hidden="true" />
-                <span>{tHero('eyebrow')}</span>
-              </div>
-
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-steel-950 uppercase leading-[1.05]">
-                {tHero('title')}
-              </h1>
-
-              <p className="text-base sm:text-xl text-steel-700 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                {tHero('subtitle')}
-              </p>
-
-              {/* Hero CTA Stack */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                <Link
-                  href="/quote"
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded text-base font-bold uppercase tracking-wider bg-signal-600 text-white hover:bg-signal-700 shadow-elevated transition-all active:scale-[0.98]"
-                >
-                  {tHero('requestQuote')}
-                </Link>
-
-                <a
-                  href={getWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded text-base font-semibold bg-whatsapp text-white hover:opacity-95 shadow-md transition-opacity"
-                >
-                  <MessageSquare className="w-5 h-5" aria-hidden="true" />
-                  <span>{tHero('whatsappChat')}</span>
-                </a>
-              </div>
-
-              {/* Review Badge Under CTAs */}
-              <div className="pt-2 flex justify-center lg:justify-start">
-                <ReviewBadge />
-              </div>
-            </div>
-
-            {/* Right Hero Visual (5 cols) */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-steel-200 shadow-elevated bg-steel-50 group">
-                <Image
-                  src={siteSettings.heroImage}
-                  alt={t('heroImageAlt')}
-                  fill
-                  priority
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                />
-                <div className="absolute bottom-3 left-3 right-3 text-center bg-white/95 backdrop-blur-sm p-2 rounded border border-steel-100 shadow-subtle">
-                  <span className="text-xs font-semibold text-steel-800 uppercase tracking-wider">
-                    {t('heroCaption')}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. TRUST STRIP (Overlapping Hero) */}
-      <div className="-mt-8 sm:-mt-10 mb-12 sm:mb-16">
+      {/* 2. TRUST STRIP */}
+      <div className="mt-8 sm:mt-10 mb-12 sm:mb-16">
         <TrustStrip />
       </div>
 

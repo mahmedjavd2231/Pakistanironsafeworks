@@ -10,6 +10,7 @@ import {
   Roboto,
   Open_Sans,
   Source_Sans_3,
+  Schibsted_Grotesk,
 } from 'next/font/google';
 
 /*
@@ -63,6 +64,15 @@ const fontRoboto = Roboto({
 const fontOpenSans = Open_Sans({ subsets: ['latin'], variable: '--font-open-sans', display: 'swap', preload: false });
 const fontSourceSans = Source_Sans_3({ subsets: ['latin'], variable: '--font-source-sans', display: 'swap', preload: false });
 
+/* --- Home page product hero (components/site/hero) --- */
+const fontHero = Schibsted_Grotesk({
+  weight: 'variable',
+  subsets: ['latin'],
+  variable: '--font-hero',
+  display: 'swap',
+  preload: false,
+});
+
 /** All font CSS variables, for the className of <html>. */
 export const fontVariables = [
   fontInter,
@@ -76,6 +86,7 @@ export const fontVariables = [
   fontRoboto,
   fontOpenSans,
   fontSourceSans,
+  fontHero,
 ]
   .map((f) => f.variable)
   .join(' ');
