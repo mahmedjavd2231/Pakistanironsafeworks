@@ -59,3 +59,7 @@
 - Cut-outs were made once from the Sanity photos with the @imgly/background-removal-node AI model, run locally outside the project (the tool is not a project dependency). CSS-only blending was tried first and dropped: it washed out colours or left a glow. When a hero product photo changes, its cut-out must be remade.
 - Removed from the hero: the "Made to your size" pill, "Delivery & placement", the shield badge and the yellow "featured" dots (screen readers still hear "featured").
 - The hero no longer shows each product's description. The slogan (page heading) sits large and centred at the top of the hero in the hero display font (Schibsted Grotesk), split after its first sentence onto two lines with the second line in the red accent; the brown selection dot and "Selected" label under the active thumbnail were removed (aria-current still marks it); the Call / WhatsApp / Quote group is centred at the bottom.
+
+### Tablet action bar and on-demand Urdu fonts
+- The sticky Call / WhatsApp / Quote bar now shows up to 1023px (`lg:hidden`), because the header only shows its own actions from 1024px. Before this, tablets (768–1023px) had no conversion buttons at all.
+- Noto Nastaliq Urdu and Noto Sans Arabic are no longer preloaded (`preload: false`). English pages no longer download ~400 KB of Urdu fonts; Urdu pages fetch them when text needs them. The "اردو" label in the language switcher uses the system font on English pages so it does not trigger the download.

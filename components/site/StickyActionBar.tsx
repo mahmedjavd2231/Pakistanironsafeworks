@@ -13,7 +13,7 @@ export function StickyActionBar() {
   return (
     <nav
       aria-label={t('label')}
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-paper/95 backdrop-blur-md border-t border-steel-200 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-paper/95 backdrop-blur-md border-t border-steel-200 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
     >
       <div className="grid grid-cols-3 gap-2 min-h-14">
         {/* Call Button */}

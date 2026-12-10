@@ -38,6 +38,8 @@ export const fontUrdu = Noto_Nastaliq_Urdu({
   subsets: ['arabic'],
   variable: '--font-urdu',
   display: 'swap',
+  // Not preloaded: English pages must not download it. Urdu pages fetch it when text needs it.
+  preload: false,
 });
 
 export const fontArabicFallback = Noto_Sans_Arabic({
@@ -45,6 +47,7 @@ export const fontArabicFallback = Noto_Sans_Arabic({
   subsets: ['arabic'],
   variable: '--font-arabic',
   display: 'swap',
+  preload: false,
 });
 
 /* --- Optional heading fonts --- */
