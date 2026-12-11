@@ -51,14 +51,13 @@ export default async function BlogPostPage({
     notFound();
   }
 
-  const isUrdu = locale === 'ur';
-  const title = isUrdu && post.title_ur ? post.title_ur : post.title;
+  const title = post.title;
 
   return (
     <article className="py-8 sm:py-16 max-w-3xl mx-auto px-4 sm:px-6 w-full space-y-8">
       <Breadcrumbs
         items={[
-          { label: isUrdu ? 'مضامین' : 'Articles', href: '/blog' },
+          { label: 'Articles', href: '/blog' },
           { label: title },
         ]}
       />
@@ -67,7 +66,7 @@ export default async function BlogPostPage({
         href="/blog"
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-steel-600 hover:text-steel-900 transition-colors"
       >
-        <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
+        <ArrowLeft className="w-3.5 h-3.5" />
         <span>Back to All Guides</span>
       </Link>
 
@@ -89,7 +88,7 @@ export default async function BlogPostPage({
         </h1>
 
         <p className="text-base sm:text-lg text-steel-600 leading-relaxed font-medium">
-          {isUrdu && post.excerpt_ur ? post.excerpt_ur : post.excerpt}
+          {post.excerpt}
         </p>
       </header>
 

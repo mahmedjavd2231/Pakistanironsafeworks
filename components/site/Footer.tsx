@@ -21,7 +21,7 @@ export function Footer({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
   ];
 
   const companyLinks = [
-    { href: '/custom-safes', label: tNav('customSafes') },
+    { href: '/design', label: tNav('design') },
     { href: '/about', label: tNav('about') },
     { href: '/gallery', label: tNav('gallery') },
     { href: '/faq', label: tNav('faq') },

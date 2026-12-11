@@ -13,21 +13,3 @@ export function getProductWhatsAppUrl(productName: string, productUrl?: string):
   return getWhatsAppUrl(message);
 }
 
-export function getCustomSafeWhatsAppUrl(params: {
-  type: string;
-  height: number | string;
-  width: number | string;
-  depth: number | string;
-  unit: string;
-  shelves: number | string;
-  lock: string;
-  color?: string;
-}): string {
-  const message = `Assalam o Alaikum, Custom order inquiry:
-- Item: ${params.type}
-- Dimensions: H ${params.height} × W ${params.width} × D ${params.depth} ${params.unit}
-- Internal Shelves: ${params.shelves}
-- Preferred Lock: ${params.lock}${params.color ? `\n- Finish: ${params.color}` : ''}
-Please provide an estimated quotation and lead time.`;
-  return getWhatsAppUrl(message);
-}

@@ -27,7 +27,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
           const isLast = idx === items.length - 1;
           return (
             <li key={idx} className="flex items-center gap-1.5">
-              <ChevronRight className="w-3.5 h-3.5 text-steel-600 rtl:rotate-180" />
+              <ChevronRight className="w-3.5 h-3.5 text-steel-600" />
               {item.href && !isLast ? (
                 <Link
                   href={item.href}

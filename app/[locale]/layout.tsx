@@ -77,7 +77,6 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const messages = await getMessages();
   const tCommon = await getTranslations('common');
-  const dir = locale === 'ur' ? 'rtl' : 'ltr';
 
   const localBusinessJsonLd = getLocalBusinessJsonLd();
   const [siteSettings, brand] = await Promise.all([getSiteSettings(), getBrandKit()]);
@@ -87,7 +86,6 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      dir={dir}
       className={fontVariables}
       {...themeAttributes}
     >

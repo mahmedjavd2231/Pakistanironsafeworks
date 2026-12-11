@@ -68,3 +68,15 @@
 - No email service is configured on Vercel (`RESEND_API_KEY` / `QUOTE_TO_EMAIL` empty), so quote requests were only written to the server log and never reached the shop.
 - Submit now opens WhatsApp to the shop number (0300 2224060) with every field filled in; the customer presses Send. A copy is still posted to `/api/quote` in the background, so email delivery starts working as soon as those two settings are added.
 - Phone validation now ignores spaces and dashes ("0333 1234567" was rejected before, although it is the placeholder format).
+
+### Urdu removed (2026-12-12, owner's request)
+- The site is English only: no language switch, no `/ur` pages, no Urdu fonts, no right-to-left styles, no Urdu fields in `content/*.json` or in the Sanity admin.
+- `/ur` and `/ur/*` redirect permanently (308) to the English page, so Google results and shared links keep working.
+- Urdu text already saved in Sanity stays stored but is no longer shown or editable.
+
+### Design-your-own builder (`/design`)
+- Ported from the sample the owner approved on localhost: CSS-3D model, drag-and-drop layout board for safe, almirah, file cabinet, staff lockers and office table, and a drawing (PNG) of the design for the quote.
+- `components/site/builder/engine.js` is the sample's plain-JS engine (typed through `engine.d.ts`, skipped by ESLint) and loads after the page, so first-load JS stays at 113 KB. Styles in `builder.css` are scoped under `.bld` and use the site colour tokens.
+- WhatsApp links cannot carry pictures. On phones the share menu sends the drawing and text together; on computers the drawing is copied to the clipboard and the customer pastes it (Ctrl+V) into the chat that opens, or attaches the downloaded file if copying is blocked.
+- Small/Medium/Large part sizes and the "over 21″ = 2 locks" rule are example values from the owner's brief; confirm them with the workshop.
+- The old Custom Safes page (`/custom-safes`, simple size form) was removed at the owner's request; `/custom-safes` redirects permanently to `/design`, and the home page and product pages now link to the designer.

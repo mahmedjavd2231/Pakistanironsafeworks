@@ -53,9 +53,8 @@ export default async function CategoryPage({
     notFound();
   }
 
-  const isUrdu = locale === 'ur';
-  const name = isUrdu && category.name_ur ? category.name_ur : category.name;
-  const intro = isUrdu && category.intro_ur ? category.intro_ur : category.intro;
+  const name = category.name;
+  const intro = category.intro;
 
   const products = await getProductsByCategory(categorySlug);
 
@@ -73,7 +72,7 @@ export default async function CategoryPage({
           href="/products"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-steel-600 hover:text-steel-900 mb-4 transition-colors"
         >
-          <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
+          <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to All Categories</span>
         </Link>
 

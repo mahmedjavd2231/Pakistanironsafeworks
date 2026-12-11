@@ -43,7 +43,7 @@ function cutoutFor(slug: string): string | undefined {
  * `middleCategory` (if set) is added as one slide in the middle, linking to its category page.
  * Falls back to all products (placeholder drawings) if fewer than 3 have photos.
  */
-function buildHeroItems(products: Product[], categories: Category[], isUrdu: boolean): HeroPickerItem[] {
+function buildHeroItems(products: Product[], categories: Category[]): HeroPickerItem[] {
   const excluded = new Set<string>(heroPickerConfig.excludeProducts);
   const hasPhoto = (p: Product) => Boolean(p.images[0]) && !p.images[0].src.startsWith('/placeholders/');
   // Products from the middle category are represented by its single category slide.
@@ -59,11 +59,11 @@ function buildHeroItems(products: Product[], categories: Category[], isUrdu: boo
     return {
       slug: p.slug,
       href,
-      name: isUrdu && p.name_ur ? p.name_ur : p.name,
-      category: (isUrdu && cat?.name_ur ? cat.name_ur : cat?.name) ?? '',
-      short: isUrdu && p.short_ur ? p.short_ur : p.short,
-      features: isUrdu && p.features_ur?.length ? p.features_ur : p.features,
-      image: { src: image.src, alt: isUrdu && image.alt_ur ? image.alt_ur : image.alt },
+      name: p.name,
+      category: cat?.name ?? '',
+      short: p.short,
+      features: p.features,
+      image: { src: image.src, alt: image.alt },
       cutout: cutoutFor(p.slug),
       featured: p.featured,
       whatsappUrl: getProductWhatsAppUrl(p.name, `${siteConfig.url}${href}`),
@@ -73,13 +73,13 @@ function buildHeroItems(products: Product[], categories: Category[], isUrdu: boo
   const middle = categories.find((c) => c.slug === heroPickerConfig.middleCategory);
   if (middle?.image) {
     const href = `/products/${middle.slug}`;
-    const name = isUrdu && middle.name_ur ? middle.name_ur : middle.name;
+    const name = middle.name;
     items.splice(Math.floor(items.length / 2), 0, {
       slug: `category-${middle.slug}`,
       href,
       name,
       category: name,
-      short: isUrdu && middle.intro_ur ? middle.intro_ur : middle.intro,
+      short: middle.intro,
       features: [],
       image: { src: middle.image, alt: name },
       cutout: cutoutFor(middle.slug),
@@ -100,12 +100,11 @@ export default async function HomePage({
 
   const t = await getTranslations('home');
   const tHero = await getTranslations('hero');
-  const isUrdu = locale === 'ur';
 
   const categories = await getCategories();
   const featuredProducts = await getFeaturedProducts(4);
   const clientLogos = await getClientLogos();
-  const heroItems = buildHeroItems(await getProducts(), categories, isUrdu);
+  const heroItems = buildHeroItems(await getProducts(), categories);
   const previewFaqs = faqData.slice(0, 5);
 
   return (
@@ -135,8 +134,8 @@ export default async function HomePage({
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
           {categories.map((cat) => {
-            const catName = isUrdu && cat.name_ur ? cat.name_ur : cat.name;
-            const catIntro = isUrdu && cat.intro_ur ? cat.intro_ur : cat.intro;
+            const catName = cat.name;
+            const catIntro = cat.intro;
 
             return (
               <Link
@@ -165,7 +164,7 @@ export default async function HomePage({
                   </div>
                   <div className="mt-3 flex items-center gap-1 text-xs font-bold text-signal-600 group-hover:text-signal-700">
                     <span>{t('exploreProducts')}</span>
-                    <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
                 </div>
               </Link>
@@ -211,11 +210,11 @@ export default async function HomePage({
 
           <div className="mt-12 text-center">
             <Link
-              href="/custom-safes"
+              href="/design"
               className="inline-flex items-center gap-2 px-8 py-4 rounded bg-signal-600 hover:bg-signal-700 text-white font-bold text-sm uppercase tracking-wider shadow-elevated transition-colors"
             >
               <span>{t('customCta')}</span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -233,7 +232,7 @@ export default async function HomePage({
             className="mt-4 sm:mt-0 inline-flex items-center gap-1.5 text-sm font-bold text-signal-600 hover:text-signal-700"
           >
             <span>{t('viewAllCatalogue')}</span>
-            <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
 
@@ -335,11 +334,11 @@ export default async function HomePage({
                   className="group bg-white border border-steel-200 rounded p-4 text-start [&_summary::-webkit-details-marker]:hidden"
                 >
                   <summary className="flex min-h-11 items-center justify-between gap-3 font-display font-bold text-base sm:text-lg text-steel-900 cursor-pointer select-none rounded focus-visible:outline-2">
-                    <span>{isUrdu && faq.q_ur ? faq.q_ur : faq.q}</span>
+                    <span>{faq.q}</span>
                     <ChevronDown className="w-5 h-5 shrink-0 text-steel-600 group-open:rotate-180 motion-safe:transition-transform duration-200" aria-hidden="true" />
                   </summary>
                   <p className="mt-3 text-xs sm:text-sm text-steel-600 leading-relaxed border-t border-steel-100 pt-3">
-                    {isUrdu && faq.a_ur ? faq.a_ur : faq.a}
+                    {faq.a}
                   </p>
                 </details>
               ))}
@@ -351,7 +350,7 @@ export default async function HomePage({
                 className="text-xs sm:text-sm font-bold text-signal-600 hover:text-signal-700 inline-flex items-center gap-1"
               >
                 <span>{t('viewAllFaqs')}</span>
-                <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </div>
           </div>

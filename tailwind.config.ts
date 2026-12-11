@@ -46,7 +46,6 @@ const config: Config = {
         // Set in app/globals.css and switchable from the admin Designer page.
         sans: ['var(--font-body)'],
         display: ['var(--font-heading)'],
-        urdu: ['var(--font-urdu)', 'var(--font-arabic)', 'serif'],
       },
       borderRadius: {
         // All corners follow --radius (Designer → Corners). With the default 6px: sm 4, md 6, lg 8, xl 12.

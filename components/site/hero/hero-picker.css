@@ -112,12 +112,10 @@
   color: var(--hp-site-ink);
   white-space: nowrap;
 }
-.hp-giant-in[data-script='ur'] { font-family: var(--font-urdu), serif; font-weight: 700; letter-spacing: 0; line-height: 1.9; }
 .hp-giant-in[data-halves='1'] { grid-template-columns: auto; }
 .hp-w { display: inline-block; overflow: hidden; padding: 0 .02em .06em; margin-bottom: -.06em; }
 .hp-w:first-child:not(:last-child) { justify-self: end; }
 .hp-w:last-child:not(:first-child) { justify-self: start; }
-.hp-giant-in[data-script='ur'] .hp-w { padding: .1em .05em .25em; }
 /* The picture sits in this gap: as wide as the picture frame, so both halves stay readable. */
 .hp-gap { display: inline-block; width: calc(430 * var(--u)); flex: none; }
 .hp-ch { display: inline-block; white-space: pre; }
@@ -282,7 +280,6 @@
 }
 .hp-h1-line { display: block; }
 .hp-h1-accent { color: rgb(var(--signal-600)); }
-.hp-desc[dir='rtl'] .hp-h1 { font-family: var(--font-urdu), var(--font-arabic), serif; letter-spacing: 0; line-height: 1.9; text-transform: none; }
 
 /* ---------- Bottom row ---------- */
 

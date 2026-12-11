@@ -23,7 +23,6 @@ export default async function FaqPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const isUrdu = locale === 'ur';
   const faqJsonLd = getFaqJsonLd(faqData, locale);
 
   return (
@@ -33,17 +32,15 @@ export default async function FaqPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <Breadcrumbs items={[{ label: isUrdu ? 'عام سوالات' : 'FAQ' }]} />
+      <Breadcrumbs items={[{ label: 'FAQ' }]} />
 
       <div>
         <SectionHeading
           as="h1"
           eyebrow="CLEAR & HONEST ANSWERS"
-          title={isUrdu ? 'عام پوچھے جانے والے سوالات' : 'Frequently Asked Questions'}
+          title={'Frequently Asked Questions'}
           lede={
-            isUrdu
-              ? 'کسٹم سائزنگ، فائر ریزسٹنس، لاک سسٹم اور ڈلیوری کے حوالے سے تمام ضروری معلومات۔'
-              : 'Everything you need to know about our custom iron safes, fireproof almirahs, commercial lockers and showroom hours in Karachi.'
+            'Everything you need to know about our custom iron safes, fireproof almirahs, commercial lockers and showroom hours in Karachi.'
           }
         />
       </div>
@@ -55,11 +52,11 @@ export default async function FaqPage({
             className="group bg-white border border-steel-200 rounded-lg p-5 shadow-sm text-start [&_summary::-webkit-details-marker]:hidden"
           >
             <summary className="flex items-center justify-between font-display font-bold text-lg text-steel-900 cursor-pointer select-none">
-              <span>{isUrdu && faq.q_ur ? faq.q_ur : faq.q}</span>
+              <span>{faq.q}</span>
               <ChevronDown className="w-5 h-5 shrink-0 text-steel-600 group-open:rotate-180 motion-safe:transition-transform duration-200" aria-hidden="true" />
             </summary>
             <p className="mt-3 text-sm text-steel-600 leading-relaxed border-t border-steel-100 pt-3">
-              {isUrdu && faq.a_ur ? faq.a_ur : faq.a}
+              {faq.a}
             </p>
           </details>
         ))}

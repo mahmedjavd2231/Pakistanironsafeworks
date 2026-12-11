@@ -3,7 +3,6 @@ import siteConfig from '@/content/site.json';
 export interface HoursStatus {
   isOpen: boolean;
   statusText: string;
-  statusTextUrdu: string;
 }
 
 export function getHoursStatus(): HoursStatus {
@@ -35,7 +34,6 @@ export function getHoursStatus(): HoursStatus {
       return {
         isOpen: false,
         statusText: 'Closed today (Sunday) · Opens Monday at 11:00 AM',
-        statusTextUrdu: 'آج اتوار کو بند ہے · پیر صبح 11:00 بجے کھلے گا',
       };
     }
 
@@ -43,14 +41,12 @@ export function getHoursStatus(): HoursStatus {
       return {
         isOpen: true,
         statusText: 'Open now · Until 8:00 PM',
-        statusTextUrdu: 'اس وقت کھلا ہے · رات 8:00 بجے تک',
       };
     }
     if (currentTimeInMinutes < openTimeInMinutes) {
       return {
         isOpen: false,
         statusText: 'Closed now · Opens today at 11:00 AM',
-        statusTextUrdu: 'اس وقت بند ہے · آج صبح 11:00 بجے کھلے گا',
       };
     }
     // After closing time: Saturday evening reopens on Monday.
@@ -58,13 +54,11 @@ export function getHoursStatus(): HoursStatus {
     return {
       isOpen: false,
       statusText: isSaturday ? 'Closed now · Opens Monday at 11:00 AM' : 'Closed now · Opens tomorrow at 11:00 AM',
-      statusTextUrdu: isSaturday ? 'اس وقت بند ہے · پیر صبح 11:00 بجے کھلے گا' : 'اس وقت بند ہے · کل صبح 11:00 بجے کھلے گا',
     };
   } catch {
     return {
       isOpen: true,
       statusText: 'Open Mon–Sat, 11:00 AM – 8:00 PM',
-      statusTextUrdu: 'پیر تا ہفتہ صبح 11:00 سے رات 8:00 بجے تک کھلا ہے',
     };
   }
 }

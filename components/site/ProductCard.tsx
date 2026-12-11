@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
-import { useTranslations, useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import type { Product } from '@/lib/schema';
 import { MessageSquare, ArrowRight, ShieldCheck } from 'lucide-react';
 import { getProductWhatsAppUrl } from '@/lib/whatsapp';
@@ -16,11 +16,9 @@ interface ProductCardProps {
 
 export function ProductCard({ product, headingLevel: Heading = 'h3' }: ProductCardProps) {
   const t = useTranslations('products');
-  const locale = useLocale();
-  const isUrdu = locale === 'ur';
 
-  const name = isUrdu && product.name_ur ? product.name_ur : product.name;
-  const shortDesc = isUrdu && product.short_ur ? product.short_ur : product.short;
+  const name = product.name;
+  const shortDesc = product.short;
   const imageSrc = product.images[0]?.src || '/placeholders/safe-placeholder.svg';
   const imageAlt = product.images[0]?.alt || product.name;
 
@@ -100,7 +98,7 @@ export function ProductCard({ product, headingLevel: Heading = 'h3' }: ProductCa
           className="inline-flex min-h-11 items-center justify-center gap-1 px-3 py-2 rounded text-xs sm:text-sm font-semibold bg-steel-100 hover:bg-steel-200 text-steel-900 transition-colors"
         >
           <span>{t('viewDetails')}</span>
-          <ArrowRight className="w-3.5 h-3.5 ms-0.5 rtl:rotate-180" aria-hidden="true" />
+          <ArrowRight className="w-3.5 h-3.5 ms-0.5" aria-hidden="true" />
         </Link>
 
         <a

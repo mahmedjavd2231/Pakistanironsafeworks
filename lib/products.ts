@@ -10,7 +10,6 @@ import { CATEGORIES_QUERY, GALLERY_QUERY, PRODUCTS_QUERY } from './sanity/querie
 export interface GalleryItem {
   id: string;
   title: string;
-  title_ur?: string;
   category: string;
   src: string;
   caption: string;
@@ -46,7 +45,6 @@ async function loadCategories(): Promise<Category[]> {
       const fallback = fallbackCategories.find((c) => c.slug === clean.slug);
       const result = CategorySchema.safeParse({
         ...clean,
-        name_ur: clean.name_ur ?? fallback?.name_ur ?? '',
         intro: clean.intro ?? fallback?.intro ?? '',
         image: clean.image ?? fallback?.image,
         order: typeof clean.order === 'number' ? clean.order : fallback?.order ?? 999,

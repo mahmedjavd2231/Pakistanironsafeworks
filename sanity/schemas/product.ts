@@ -28,7 +28,6 @@ export const product = defineType({
       group: 'main',
       validation: (rule) => rule.required(),
     }),
-    defineField({ name: 'name_ur', title: 'Product name (Urdu)', type: 'string', group: 'main' }),
     defineField({
       name: 'slug',
       title: 'Web address part',
@@ -54,21 +53,12 @@ export const product = defineType({
       group: 'main',
       validation: (rule) => rule.required().max(200),
     }),
-    defineField({ name: 'short_ur', title: 'One-line description (Urdu)', type: 'text', rows: 2, group: 'main' }),
 
     defineField({ name: 'description', title: 'Full description (English)', type: 'text', rows: 5, group: 'details' }),
-    defineField({ name: 'description_ur', title: 'Full description (Urdu)', type: 'text', rows: 5, group: 'details' }),
     defineField({
       name: 'features',
       title: 'Key features (English)',
       description: 'Add one point per line.',
-      type: 'array',
-      of: [defineArrayMember({ type: 'string' })],
-      group: 'details',
-    }),
-    defineField({
-      name: 'features_ur',
-      title: 'Key features (Urdu)',
       type: 'array',
       of: [defineArrayMember({ type: 'string' })],
       group: 'details',
@@ -117,7 +107,6 @@ export const product = defineType({
               description: 'Short description, e.g. "Heavy-duty iron safe, door open".',
               type: 'string',
             }),
-            defineField({ name: 'alt_ur', title: 'Photo description (Urdu)', type: 'string' }),
           ],
         }),
       ],

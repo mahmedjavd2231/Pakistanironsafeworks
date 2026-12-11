@@ -1,9 +1,7 @@
 export interface BlogPost {
   slug: string;
   title: string;
-  title_ur?: string;
   excerpt: string;
-  excerpt_ur?: string;
   date: string;
   readingTime: string;
   content: string[];
@@ -13,11 +11,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'how-to-choose-safe-karachi',
     title: 'How to Choose the Right Safe for Your Home or Shop in Karachi',
-    title_ur: 'کراچی میں اپنے گھر یا دکان کے لیے درست تجوری کا انتخاب کیسے کریں',
     excerpt:
       'A practical guide to selecting the right size, steel plate thickness, and locking mechanism for securing cash, jewelry, and documents.',
-    excerpt_ur:
-      'نقد رقم، زیورات اور دستاویزات کی حفاظت کے لیے تجوری کے سائز اور لاک کے درست انتخاب کا طریقہ۔',
     date: '2026-10-15',
     readingTime: '5 min read',
     content: [
@@ -31,11 +26,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'fire-resistant-vs-burglary-safes',
     title: 'Fire-Resistant vs. Burglary-Resistant Safes: What is the Difference?',
-    title_ur: 'فائر ریزسٹنٹ اور چور سے محفوظ تجوریوں میں کیا فرق ہے؟',
     excerpt:
       'Understanding the critical engineering differences between thermal insulation and plate steel physical resistance.',
-    excerpt_ur:
-      'آگ سے محفوظ الماریوں اور وزنی اسٹیل تجوریوں کی ساخت اور کام کرنے کے طریقے کا تقابلی جائزہ۔',
     date: '2026-10-10',
     readingTime: '4 min read',
     content: [
@@ -48,11 +40,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'staff-lockers-offices-schools-guide',
     title: 'Staff Lockers for Offices, Factories, and Schools: A Practical Guide',
-    title_ur: 'دفاتر، فیکٹریوں اور اسکولوں کے لیے اسٹاف لاکرز کی خریداری کا گائیڈ',
     excerpt:
       'How to plan multi-compartment steel staff lockers, ventilation, compartment counts, and master keying for commercial operations.',
-    excerpt_ur:
-      'کمرشل اور صنعتی استعمال کے لیے ملٹی ڈور اسٹیل لاکرز کی تیاری اور تعداد کی مناسب منصوبہ بندی۔',
     date: '2026-10-05',
     readingTime: '6 min read',
     content: [

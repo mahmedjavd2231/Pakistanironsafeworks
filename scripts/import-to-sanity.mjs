@@ -33,10 +33,8 @@ const categoryDocs = categories.map((c) => ({
   _id: `category-${c.slug}`,
   _type: 'category',
   name: c.name,
-  name_ur: c.name_ur,
   slug: { _type: 'slug', current: c.slug },
   intro: c.intro,
-  intro_ur: c.intro_ur,
   order: c.order,
 }));
 
@@ -44,15 +42,11 @@ const productDocs = products.map((p, index) => ({
   _id: `product-${p.slug}`,
   _type: 'product',
   name: p.name,
-  name_ur: p.name_ur,
   slug: { _type: 'slug', current: p.slug },
   category: { _type: 'reference', _ref: `category-${p.category}` },
   short: p.short,
-  short_ur: p.short_ur,
   description: p.description,
-  description_ur: p.description_ur,
   features: p.features ?? [],
-  features_ur: p.features_ur ?? [],
   tags: p.tags ?? [],
   specs: Object.entries(p.specs ?? {})
     .filter(([, value]) => value)

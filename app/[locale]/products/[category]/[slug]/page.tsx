@@ -69,12 +69,11 @@ export default async function ProductDetailPage({
     notFound();
   }
 
-  const isUrdu = locale === 'ur';
-  const name = isUrdu && product.name_ur ? product.name_ur : product.name;
-  const shortDesc = isUrdu && product.short_ur ? product.short_ur : product.short;
-  const fullDesc = isUrdu && product.description_ur ? product.description_ur : product.description;
-  const features = isUrdu && product.features_ur ? product.features_ur : product.features;
-  const catName = isUrdu && category.name_ur ? category.name_ur : category.name;
+  const name = product.name;
+  const shortDesc = product.short;
+  const fullDesc = product.description;
+  const features = product.features;
+  const catName = category.name;
 
   const imageSrc = product.images[0]?.src || '/placeholders/safe-placeholder.svg';
   const imageAlt = product.images[0]?.alt || product.name;
@@ -125,10 +124,10 @@ export default async function ProductDetailPage({
           <div className="bg-steel-100 p-4 rounded-md border border-steel-200 text-xs text-steel-700 flex items-center justify-between">
             <span className="font-semibold">Need custom dimensions or specific gauge?</span>
             <Link
-              href="/custom-safes"
+              href="/design"
               className="font-bold text-signal-600 hover:text-signal-700 underline"
             >
-              Open Size Customizer →
+              Design it yourself →
             </Link>
           </div>
         </div>
@@ -264,7 +263,7 @@ export default async function ProductDetailPage({
               className="text-xs sm:text-sm font-bold text-signal-600 hover:text-signal-700 inline-flex items-center gap-1"
             >
               <span>View Category</span>
-              <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 

@@ -3,9 +3,7 @@ import { z } from 'zod';
 export const CategorySchema = z.object({
   slug: z.string(),
   name: z.string(),
-  name_ur: z.string(),
   intro: z.string(),
-  intro_ur: z.string().optional(),
   image: z.string().optional(),
   order: z.number(),
 });
@@ -16,13 +14,9 @@ export const ProductSchema = z.object({
   slug: z.string(),
   category: z.string(),
   name: z.string(),
-  name_ur: z.string().optional(),
   short: z.string(),
-  short_ur: z.string().optional(),
   description: z.string().optional(),
-  description_ur: z.string().optional(),
   features: z.array(z.string()).default([]),
-  features_ur: z.array(z.string()).optional(),
   tags: z.array(z.string()).default([]),
   specs: z.record(z.string(), z.string().nullable()).default({}),
   images: z
@@ -30,7 +24,6 @@ export const ProductSchema = z.object({
       z.object({
         src: z.string(),
         alt: z.string(),
-        alt_ur: z.string().optional(),
       })
     )
     .default([]),

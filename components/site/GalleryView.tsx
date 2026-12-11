@@ -2,13 +2,11 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { useLocale } from 'next-intl';
 import { X, ZoomIn } from 'lucide-react';
 
 interface GalleryItem {
   id: string;
   title: string;
-  title_ur?: string;
   category: string;
   src: string;
   caption: string;
@@ -19,8 +17,6 @@ interface GalleryViewProps {
 }
 
 export function GalleryView({ items }: GalleryViewProps) {
-  const locale = useLocale();
-  const isUrdu = locale === 'ur';
 
   const [activeTab, setActiveTab] = useState<string>('all');
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
@@ -60,7 +56,7 @@ export function GalleryView({ items }: GalleryViewProps) {
       {/* Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredItems.map((item) => {
-          const title = isUrdu && item.title_ur ? item.title_ur : item.title;
+          const title = item.title;
 
           return (
             <div
@@ -128,7 +124,7 @@ export function GalleryView({ items }: GalleryViewProps) {
 
             <div className="p-6 bg-steel-900 text-white">
               <h2 className="text-xl font-display font-bold text-brass-300">
-                {isUrdu && selectedItem.title_ur ? selectedItem.title_ur : selectedItem.title}
+                {selectedItem.title}
               </h2>
               <p className="mt-1 text-sm text-steel-300">
                 {selectedItem.caption}

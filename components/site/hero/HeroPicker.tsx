@@ -12,7 +12,7 @@
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import {
   ArrowRight,
@@ -80,7 +80,7 @@ function themeStyle(theme: HeroTheme): React.CSSProperties {
 }
 
 /** Splits a name into two halves (the picture sits between them) and into animated units. */
-function splitName(name: string, script: 'en' | 'ur'): string[][] {
+function splitName(name: string): string[][] {
   const words = name.trim().split(/\s+/);
   // Cut at the word boundary that makes both halves closest in length.
   let cut = words.length;
@@ -94,8 +94,7 @@ function splitName(name: string, script: 'en' | 'ur'): string[][] {
   }
   const halves = [words.slice(0, cut), words.slice(cut)].filter((h) => h.length > 0);
   return halves.map((half) =>
-    // Urdu letters join, so they animate word by word; Latin names animate letter by letter.
-    script === 'ur' ? half.flatMap((w, k) => (k === 0 ? [w] : [' ', w])) : Array.from(half.join(' '))
+    Array.from(half.join(' '))
   );
 }
 
@@ -114,8 +113,6 @@ function sloganLines(title: string): string[] {
 
 export function HeroPicker({ items, themes, title, phoneTel }: HeroPickerProps) {
   const t = useTranslations('heroPicker');
-  const locale = useLocale();
-  const script: 'en' | 'ur' = locale === 'ur' ? 'ur' : 'en';
   const n = items.length;
   const inRange = useCallback((k: number) => k >= 0 && k < n, [n]);
 
@@ -504,7 +501,7 @@ export function HeroPicker({ items, themes, title, phoneTel }: HeroPickerProps) 
   if (n === 0) return null;
 
   const textItem = items[textIdx];
-  const giantHalves = splitName(items[giantIdx].name, script);
+  const giantHalves = splitName(items[giantIdx].name);
   const activeItem = items[active];
   // Two short facts are enough here; the product page has the full details.
   let letterKey = 0;
@@ -527,9 +524,7 @@ export function HeroPicker({ items, themes, title, phoneTel }: HeroPickerProps) 
             <span
               ref={giantRef}
               className="hp-giant-in"
-              data-script={script}
               data-halves={giantHalves.length}
-              dir={script === 'ur' ? 'rtl' : 'ltr'}
             >
               {giantHalves.map((units, h) => (
                 <React.Fragment key={`${giantIdx}-${h}`}>
@@ -648,7 +643,7 @@ export function HeroPicker({ items, themes, title, phoneTel }: HeroPickerProps) 
         </div>
 
         {/* Top centre: the slogan (page heading); on phones it is the first row */}
-        <div className="hp-desc hp-bc hp-px" dir={script === 'ur' ? 'rtl' : 'ltr'}>
+        <div className="hp-desc hp-bc hp-px">
           <div className="hp-intro" data-intro="fade" data-delay="1000">
             <h1 className="hp-h1">
               {sloganLines(title).map((line, i) => (

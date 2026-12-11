@@ -1,8 +1,6 @@
 import {
   Inter,
   Barlow_Condensed,
-  Noto_Nastaliq_Urdu,
-  Noto_Sans_Arabic,
   Oswald,
   Montserrat,
   Roboto_Slab,
@@ -31,23 +29,6 @@ export const fontBarlow = Barlow_Condensed({
   subsets: ['latin'],
   variable: '--font-barlow',
   display: 'swap',
-});
-
-export const fontUrdu = Noto_Nastaliq_Urdu({
-  weight: ['400', '600', '700'],
-  subsets: ['arabic'],
-  variable: '--font-urdu',
-  display: 'swap',
-  // Not preloaded: English pages must not download it. Urdu pages fetch it when text needs it.
-  preload: false,
-});
-
-export const fontArabicFallback = Noto_Sans_Arabic({
-  weight: ['400', '600', '700'],
-  subsets: ['arabic'],
-  variable: '--font-arabic',
-  display: 'swap',
-  preload: false,
 });
 
 /* --- Optional heading fonts --- */
@@ -80,8 +61,6 @@ const fontHero = Schibsted_Grotesk({
 export const fontVariables = [
   fontInter,
   fontBarlow,
-  fontUrdu,
-  fontArabicFallback,
   fontOswald,
   fontMontserrat,
   fontRobotoSlab,

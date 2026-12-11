@@ -11,7 +11,6 @@ export const category = defineType({
       type: 'string',
       validation: (rule) => rule.required(),
     }),
-    defineField({ name: 'name_ur', title: 'Name (Urdu)', type: 'string' }),
     defineField({
       name: 'slug',
       title: 'Web address part',
@@ -21,7 +20,6 @@ export const category = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({ name: 'intro', title: 'Short introduction (English)', type: 'text', rows: 3 }),
-    defineField({ name: 'intro_ur', title: 'Short introduction (Urdu)', type: 'text', rows: 3 }),
     defineField({
       name: 'image',
       title: 'Category photo',
@@ -37,6 +35,6 @@ export const category = defineType({
   ],
   orderings: [{ title: 'Position', name: 'orderAsc', by: [{ field: 'order', direction: 'asc' }] }],
   preview: {
-    select: { title: 'name', subtitle: 'name_ur', media: 'image' },
+    select: { title: 'name', media: 'image' },
   },
 });

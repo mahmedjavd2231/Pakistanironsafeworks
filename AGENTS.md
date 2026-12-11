@@ -8,7 +8,7 @@ Marketing + catalogue + lead-generation website for a Karachi safe manufacturer/
 2. Only confirmed real facts: name, tagline, address, phone 0333 3814911, Facebook /pisw747, Google rating 4.1 from 15 reviews, product categories listed in docs/01.
 3. Stack is fixed: Next.js (App Router) + TypeScript + Tailwind CSS + next-intl. No extra UI kits that change the look; shadcn/ui primitives allowed.
 4. Mobile-first. Test at 360px width first. Most visitors are on Android phones on mobile data.
-5. Bilingual: English (default, `/`) and Urdu (`/ur`, RTL). Every user-facing string lives in `messages/en.json` and `messages/ur.json`.
+5. English only (Urdu was removed on 2026-12-12 at the owner's request; old `/ur` links redirect to the English page). Every user-facing string lives in `messages/en.json`.
 6. Performance budget: LCP < 2.5s on mobile 4G, total JS per page < 150 KB gzip, all images via `next/image` with width/height, AVIF/WebP.
 7. Accessibility: WCAG 2.2 AA — contrast, focus rings, alt text, labels, keyboard operable, `prefers-reduced-motion` respected.
 8. Primary conversion actions on every page: WhatsApp, Call, Request Quote. Keep the sticky mobile action bar.
