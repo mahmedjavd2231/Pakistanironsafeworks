@@ -6,8 +6,47 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { QuoteInputSchema, type QuoteInput } from '@/lib/schema';
 import { useTranslations } from 'next-intl';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
-import { MessageSquare, CheckCircle, AlertCircle, Send } from 'lucide-react';
+import { MessageSquare, CheckCircle, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+
+/** Product choices: value is stored, label is shown and sent in the WhatsApp message. */
+const NEED_OPTIONS: ReadonlyArray<{ value: QuoteInput['need']; label: string }> = [
+  { value: 'home-safe', label: 'Home Iron Safe' },
+  { value: 'shop-safe', label: 'Shop Cash Safe' },
+  { value: 'fireproof-almirah', label: 'Fireproof Almirah' },
+  { value: 'vault', label: 'Burglary-Resistant Vault Door' },
+  { value: 'staff-lockers', label: 'Staff Lockers (Multi-Door)' },
+  { value: 'file-cabinets', label: 'File Cabinets' },
+  { value: 'office-tables', label: 'Steel Office Tables' },
+  { value: 'other', label: 'Other Custom Iron / Steel Fabrication' },
+];
+
+const LOCK_OPTIONS: ReadonlyArray<{ value: NonNullable<QuoteInput['lock']>; label: string }> = [
+  { value: 'unsure', label: 'Consult Workshop / Unsure' },
+  { value: 'key', label: 'Key Lock (Heavy-Duty Double Bit)' },
+  { value: 'digital', label: 'Digital Electronic Keypad' },
+  { value: 'combination', label: 'Mechanical Combination Dial' },
+];
+
+/** The WhatsApp message the shop receives: every field the customer filled in. */
+function buildQuoteMessage(lead: QuoteInput): string {
+  const need = NEED_OPTIONS.find((o) => o.value === lead.need)?.label ?? lead.need;
+  const lock = LOCK_OPTIONS.find((o) => o.value === lead.lock)?.label;
+  const s = lead.size;
+  const lines = [
+    'Assalam o Alaikum, I would like a quotation (sent from the website quote form):',
+    `- Name: ${lead.name}`,
+    `- Phone: ${lead.phone}`,
+    lead.email ? `- Email: ${lead.email}` : null,
+    lead.city ? `- City: ${lead.city}` : null,
+    `- Looking for: ${need}`,
+    `- Quantity: ${lead.quantity}`,
+    lock ? `- Lock: ${lock}` : null,
+    s?.h && s?.w && s?.d ? `- Size (H×W×D): ${s.h} × ${s.w} × ${s.d} ${s.unit}` : null,
+    lead.message?.trim() ? `- Notes: ${lead.message.trim()}` : null,
+  ];
+  return lines.filter((l): l is string => l !== null).join('\n');
+}
 
 interface QuoteFormProps {
   initialNeed?: string;
@@ -18,7 +57,7 @@ interface QuoteFormProps {
 export function QuoteForm({ initialNeed = 'home-safe', initialSize, initialLock = 'unsure' }: QuoteFormProps) {
   const t = useTranslations('quote');
   const [isSuccess, setIsSuccess] = useState(false);
-  const [submittedLead, setSubmittedLead] = useState<QuoteInput | null>(null);
+  const [waUrl, setWaUrl] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
@@ -39,37 +78,26 @@ export function QuoteForm({ initialNeed = 'home-safe', initialSize, initialLock 
     },
   });
 
-  const onSubmit = async (data: QuoteInput) => {
+  // Submitting opens WhatsApp to the shop with every detail filled in; the customer presses Send.
+  // A copy also goes to /api/quote (server log / email when configured), without making the customer wait.
+  const onSubmit = (data: QuoteInput) => {
     setServerError(null);
-    try {
-      const res = await fetch('/api/quote', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-
-      const json = await res.json();
-      if (!res.ok || !json.ok) {
-        throw new Error(json.message || 'Error submitting quote');
-      }
-
-      setSubmittedLead(data);
-      setIsSuccess(true);
-      reset();
-    } catch (err: any) {
-      setServerError(err.message || 'Failed to submit quote request. Please call or WhatsApp us.');
-    }
+    const url = getWhatsAppUrl(buildQuoteMessage(data));
+    void fetch('/api/quote', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+      keepalive: true,
+    }).catch(() => undefined);
+    setWaUrl(url);
+    setIsSuccess(true);
+    reset();
+    // New tab where allowed (desktop); otherwise go there directly (opens the WhatsApp app on phones).
+    const tab = window.open(url, '_blank', 'noopener');
+    if (!tab) window.location.href = url;
   };
 
-  if (isSuccess && submittedLead) {
-    const continuationText = `Assalam o Alaikum, I just submitted a quote on your website:
-- Name: ${submittedLead.name}
-- Product: ${submittedLead.need}
-- Quantity: ${submittedLead.quantity}
-- Phone: ${submittedLead.phone}
-Please confirm receipt and share pricing.`;
-    const waUrl = getWhatsAppUrl(continuationText);
-
+  if (isSuccess && waUrl) {
     return (
       <div className="bg-white border border-steel-200 rounded-lg p-8 sm:p-10 text-center shadow-elevated animate-fade-up">
         <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
@@ -97,7 +125,7 @@ Please confirm receipt and share pricing.`;
 
           <button
             type="button"
-            onClick={() => setIsSuccess(false)}
+            onClick={() => { setIsSuccess(false); setWaUrl(null); }}
             className="text-xs text-steel-600 hover:text-steel-900 underline"
           >
             Submit another inquiry
@@ -212,14 +240,9 @@ Please confirm receipt and share pricing.`;
             {...register('need')}
             className="w-full px-4 py-2.5 rounded border border-steel-300 text-sm text-steel-900 bg-white focus:outline-none focus:ring-2 focus:ring-brass-500"
           >
-            <option value="home-safe">Home Iron Safe</option>
-            <option value="shop-safe">Shop Cash Safe</option>
-            <option value="fireproof-almirah">Fireproof Almirah</option>
-            <option value="vault">Burglary-Resistant Vault Door</option>
-            <option value="staff-lockers">Staff Lockers (Multi-Door)</option>
-            <option value="file-cabinets">File Cabinets</option>
-            <option value="office-tables">Steel Office Tables</option>
-            <option value="other">Other Custom Iron / Steel Fabrication</option>
+            {NEED_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
           </select>
         </div>
 
@@ -249,10 +272,9 @@ Please confirm receipt and share pricing.`;
           {...register('lock')}
           className="w-full px-4 py-2.5 rounded border border-steel-300 text-sm text-steel-900 bg-white focus:outline-none focus:ring-2 focus:ring-brass-500"
         >
-          <option value="unsure">Consult Workshop / Unsure</option>
-          <option value="key">Key Lock (Heavy-Duty Double Bit)</option>
-          <option value="digital">Digital Electronic Keypad</option>
-          <option value="combination">Mechanical Combination Dial</option>
+          {LOCK_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>{o.label}</option>
+          ))}
         </select>
       </div>
 
@@ -294,7 +316,7 @@ Please confirm receipt and share pricing.`;
         isLoading={isSubmitting}
         className="w-full"
       >
-        <Send className="w-4 h-4 me-2" />
+        <MessageSquare className="w-4 h-4 me-2" />
         <span>{isSubmitting ? t('submitting') : t('submit')}</span>
       </Button>
 

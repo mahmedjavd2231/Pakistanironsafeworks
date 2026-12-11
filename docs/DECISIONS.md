@@ -63,3 +63,8 @@
 ### Tablet action bar and on-demand Urdu fonts
 - The sticky Call / WhatsApp / Quote bar now shows up to 1023px (`lg:hidden`), because the header only shows its own actions from 1024px. Before this, tablets (768–1023px) had no conversion buttons at all.
 - Noto Nastaliq Urdu and Noto Sans Arabic are no longer preloaded (`preload: false`). English pages no longer download ~400 KB of Urdu fonts; Urdu pages fetch them when text needs them. The "اردو" label in the language switcher uses the system font on English pages so it does not trigger the download.
+
+### Quote form submits to WhatsApp
+- No email service is configured on Vercel (`RESEND_API_KEY` / `QUOTE_TO_EMAIL` empty), so quote requests were only written to the server log and never reached the shop.
+- Submit now opens WhatsApp to the shop number (0300 2224060) with every field filled in; the customer presses Send. A copy is still posted to `/api/quote` in the background, so email delivery starts working as soon as those two settings are added.
+- Phone validation now ignores spaces and dashes ("0333 1234567" was rejected before, although it is the placeholder format).

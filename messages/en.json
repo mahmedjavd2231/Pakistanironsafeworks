@@ -160,11 +160,11 @@
     "dimensions": "Approximate Dimensions (H × W × D)",
     "message": "Specific requirements or notes",
     "consent": "I agree to be contacted via WhatsApp or phone regarding this enquiry.",
-    "submit": "Submit Quote Request",
-    "submitting": "Submitting Request...",
-    "successTitle": "Quotation Request Received!",
-    "successMessage": "Thank you! Our Karachi workshop team will review your specifications and contact you shortly.",
-    "continueWhatsApp": "Continue Conversation on WhatsApp Now",
+    "submit": "Send Request on WhatsApp",
+    "submitting": "Opening WhatsApp...",
+    "successTitle": "Almost done: press Send in WhatsApp",
+    "successMessage": "Your details are already written in the WhatsApp message to our Karachi workshop. Just press Send so we receive your request.",
+    "continueWhatsApp": "Open WhatsApp",
     "reassurance": "We respect your privacy. No spam. Direct communication with our Karachi workshop."
   },
   "contact": {

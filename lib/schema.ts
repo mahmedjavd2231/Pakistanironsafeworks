@@ -44,9 +44,10 @@ export type Product = z.infer<typeof ProductSchema>;
 
 export const QuoteInputSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters').max(80),
-  phone: z
-    .string()
-    .regex(/^(\+92|0)?3\d{2}-?\d{7}$/, 'Please enter a valid Pakistani phone number (e.g. 0333 1234567)'),
+  phone: z.preprocess(
+    (v) => (typeof v === 'string' ? v.replace(/[\s-]/g, '') : v),
+    z.string().regex(/^(\+92|0)?3\d{9}$/, 'Please enter a valid Pakistani phone number (e.g. 0333 1234567)'),
+  ),
   email: z.string().email('Invalid email address').optional().or(z.literal('')),
   city: z.string().max(60).default('Karachi'),
   need: z.enum([
