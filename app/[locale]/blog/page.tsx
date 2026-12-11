@@ -21,30 +21,27 @@ export default async function BlogPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const isUrdu = locale === 'ur';
   const posts = getBlogPosts();
 
   return (
     <div className="py-8 sm:py-16 max-w-container mx-auto px-4 sm:px-6 w-full space-y-12">
-      <Breadcrumbs items={[{ label: isUrdu ? 'مضامین' : 'Articles & Guides' }]} />
+      <Breadcrumbs items={[{ label: 'Articles & Guides' }]} />
 
       <div>
         <SectionHeading
           as="h1"
           eyebrow="SECURITY KNOWLEDGE BASE"
-          title={isUrdu ? 'سیکیورٹی گائیڈز اور مضامین' : 'Safe Buying Guides & Insights'}
+          title={'Safe Buying Guides & Insights'}
           lede={
-            isUrdu
-              ? 'تجوریاں، فائر پروف الماریاں اور اسٹاف لاکرز خریدنے کے حوالے سے معلوماتی اور مفید گائیڈز۔'
-              : 'Practical advice on sizing, steel gauges, fire resistance, and lock types from our Karachi workshop craftsmen.'
+            'Practical advice on sizing, steel gauges, fire resistance, and lock types from our Karachi workshop craftsmen.'
           }
         />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {posts.map((post) => {
-          const title = isUrdu && post.title_ur ? post.title_ur : post.title;
-          const excerpt = isUrdu && post.excerpt_ur ? post.excerpt_ur : post.excerpt;
+          const title = post.title;
+          const excerpt = post.excerpt;
 
           return (
             <article
@@ -74,7 +71,7 @@ export default async function BlogPage({
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-signal-600 hover:text-signal-700"
                 >
                   <span>Read Full Guide</span>
-                  <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </article>

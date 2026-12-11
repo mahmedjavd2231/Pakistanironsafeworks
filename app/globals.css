@@ -65,21 +65,6 @@
     overflow-x: hidden;
   }
 
-  /* Urdu language specific styling for Nastaliq readability */
-  [lang="ur"] {
-    font-family: var(--font-urdu), var(--font-arabic), serif;
-    line-height: 2.1 !important;
-  }
-
-  [lang="ur"] h1,
-  [lang="ur"] h2,
-  [lang="ur"] h3,
-  [lang="ur"] h4 {
-    line-height: 1.8 !important;
-    text-transform: none !important;
-    letter-spacing: normal !important;
-  }
-
   /* Focus ring tokens */
   :focus-visible {
     outline: 2px solid rgb(var(--brass-500));

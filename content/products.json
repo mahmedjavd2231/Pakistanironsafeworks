@@ -3,22 +3,13 @@
     "slug": "heavy-duty-iron-safe",
     "category": "safes",
     "name": "Heavy-Duty Iron Safe",
-    "name_ur": "بھاری لوہے کی تجوری",
     "short": "Heavy-duty iron safe for home or shop, made to your size.",
-    "short_ur": "گھر یا دکان کے لیے بھاری لوہے کی تجوری، آپ کے سائز کے مطابق۔",
     "description": "Our signature heavy-duty iron safe built using high-grade structural steel and precision locking mechanisms. Perfect for securing cash, jewelry, and critical records.",
-    "description_ur": "ہماری روایتی اور پائیدار بھاری لوہے کی تجوری، جو اعلیٰ معیار کے اسٹیل اور مضبوط لاکنگ سسٹم سے تیار کی گئی ہے۔ نقد رقم اور قیمتی اشیاء کے لیے محفوظ ترین حل۔",
     "features": [
       "Built to your required dimensions",
       "Manufactured with high-grade structural metal",
       "Multiple locking options available (Key, Digital, Combination)",
       "Reinforced heavy hinges and anti-pry door frame"
-    ],
-    "features_ur": [
-      "آپ کی درکار پیمائش کے مطابق تیاری",
-      "اعلیٰ درجے کے مضبوط لوہے اور اسٹیل کا استعمال",
-      "مختلف تالے لگانے کی سہولت (چابی، ڈیجیٹل، کمبینیشن)",
-      "مضبوط قبضے اور چوری سے محفوظ فریم"
     ],
     "tags": ["heavy-duty", "custom-size", "burglary-resistant"],
     "specs": {
@@ -31,8 +22,7 @@
     "images": [
       {
         "src": "/placeholders/safe-placeholder.svg",
-        "alt": "Heavy-Duty Iron Safe front view",
-        "alt_ur": "بھاری لوہے کی تجوری سامنے کا منظر"
+        "alt": "Heavy-Duty Iron Safe front view"
       }
     ],
     "featured": true,
@@ -44,22 +34,13 @@
     "slug": "home-iron-safe",
     "category": "safes",
     "name": "Home Iron Safe",
-    "name_ur": "گھریلو تجوری",
     "short": "Compact iron safe for jewellery, cash and documents.",
-    "short_ur": "زیورات، نقد رقم اور دستاویزات کے لیے موزوں گھریلو تجوری۔",
     "description": "Designed specifically for modern residential use, fitting neatly into wardrobes or room alcoves while offering uncompromised steel protection.",
-    "description_ur": "گھروں کے لیے خصوصی طور پر ڈیزائن کردہ تجوری، جو الماری یا کمرے کے کونے میں آسانی سے رکھی جا سکتی ہے اور بہترین سیکیورٹی فراہم کرتی ہے۔",
     "features": [
       "Compact footprint suited for domestic spaces",
       "Solid double-bitted key lock or digital keypad",
       "Anchor bolt points for solid floor or wall mounting",
       "Velvet-lined internal shelf option"
-    ],
-    "features_ur": [
-      "گھریلو جگہوں کے لیے مناسب سائز",
-      "مضبوط ڈبل بٹ چابی یا ڈیجیٹل کی پیڈ",
-      "فرش یا دیوار میں فکس کرنے کی سہولت",
-      "اندرونی خانوں کی ترتیب"
     ],
     "tags": ["custom-size", "key-lock", "digital-lock"],
     "specs": {
@@ -70,8 +51,7 @@
     "images": [
       {
         "src": "/placeholders/safe-placeholder.svg",
-        "alt": "Home Iron Safe",
-        "alt_ur": "گھریلو تجوری"
+        "alt": "Home Iron Safe"
       }
     ],
     "featured": true,
@@ -83,20 +63,12 @@
     "slug": "shop-cash-safe",
     "category": "safes",
     "name": "Shop Cash Safe",
-    "name_ur": "دکان کے لیے کیش سیف",
     "short": "Strong cash safe for shops, merchants and traders.",
-    "short_ur": "دکانداروں اور تاجروں کے لیے مضبوط کیش سیف۔",
     "description": "Engineered for retail counters and commercial wholesale shops that handle daily cash turnover and require rapid secure deposit capability.",
-    "description_ur": "دکانوں اور کاروباری مراکز کے لیے موزوں، جہاں روزانہ کی کیش ٹرانزیکشنز کو محفوظ رکھنا اولین ترجیح ہو۔",
     "features": [
       "Heavy base design to deter unauthorized movement",
       "Separate internal lockable deposit locker",
       "Tested pry-resistant jambs"
-    ],
-    "features_ur": [
-      "بھاری بنیاد تاکہ آسانی سے ہلایا نہ جا سکے",
-      "اندر علیحدہ لاک ایبل دراز یا خانہ",
-      "مضبوط اور محفوظ باڈی"
     ],
     "tags": ["heavy-duty", "burglary-resistant", "custom-size"],
     "specs": {
@@ -106,8 +78,7 @@
     "images": [
       {
         "src": "/placeholders/safe-placeholder.svg",
-        "alt": "Shop Cash Safe",
-        "alt_ur": "دکان کے لیے کیش سیف"
+        "alt": "Shop Cash Safe"
       }
     ],
     "featured": false,
@@ -119,20 +90,12 @@
     "slug": "fireproof-almirah",
     "category": "fireproof-almirahs",
     "name": "Fireproof Almirah",
-    "name_ur": "فائر پروف الماری",
     "short": "Fire-resistant almirah for documents and valuables.",
-    "short_ur": "کاغذات اور قیمتی سامان کے لیے آگ سے محفوظ الماری۔",
     "description": "Double-walled steel construction packed with specialized insulating thermal material, ensuring paper records and certificates survive high ambient heat.",
-    "description_ur": "ڈبل وال اسٹیل اسٹرکچر اور خصوصی انسولیٹنگ میٹریل کے ساتھ تیار کردہ الماری، جو اندرونی کاغذات کو گرمی اور آگ سے بچاتی ہے۔",
     "features": [
       "Double-wall insulated body and door design",
       "Multi-point tongue and groove door rebate",
       "Adjustable steel shelving system"
-    ],
-    "features_ur": [
-      "ڈبل وال انسولیٹڈ باڈی اور دروازہ",
-      "دھوئیں اور حرارت کو روکنے والی بناوٹ",
-      "ضرورت کے مطابق ایڈجسٹ ہونے والے خانے"
     ],
     "tags": ["fire-resistant", "custom-size"],
     "specs": {
@@ -142,8 +105,7 @@
     "images": [
       {
         "src": "/placeholders/almirah-placeholder.svg",
-        "alt": "Fireproof Steel Almirah",
-        "alt_ur": "فائر پروف اسٹیل الماری"
+        "alt": "Fireproof Steel Almirah"
       }
     ],
     "featured": true,
@@ -155,20 +117,12 @@
     "slug": "fire-resistant-document-cabinet",
     "category": "fireproof-almirahs",
     "name": "Fire-Resistant Document Cabinet",
-    "name_ur": "فائر ریزسٹنٹ ڈاکومنٹ کیبنٹ",
     "short": "Fire-resistant storage for important corporate records.",
-    "short_ur": "اہم دفتری و کارپوریٹ ریکارڈز کے لیے آگ سے محفوظ کیبنٹ۔",
     "description": "Heavy gauge insulated steel cabinet built to protect vital business contracts, ledgers, and property registry documents.",
-    "description_ur": "کاروباری معاہدات، لیجرز اور جائیداد کے اہم کاغذات کو آگ اور گرمی سے محفوظ رکھنے کے لیے خصوصی کیبنٹ۔",
     "features": [
       "Reinforced interlocking door edges",
       "High thermal endurance steel plate",
       "Standard and custom height configurations"
-    ],
-    "features_ur": [
-      "انٹرلاکنگ ڈور سسٹم",
-      "حرارت برداشت کرنے والی اسٹیل شیٹ",
-      "مختلف سائزز میں دستیابی"
     ],
     "tags": ["fire-resistant", "custom-size"],
     "specs": {
@@ -177,8 +131,7 @@
     "images": [
       {
         "src": "/placeholders/almirah-placeholder.svg",
-        "alt": "Fire-Resistant Document Cabinet",
-        "alt_ur": "فائر ریزسٹنٹ ڈاکومنٹ کیبنٹ"
+        "alt": "Fire-Resistant Document Cabinet"
       }
     ],
     "featured": false,
@@ -190,20 +143,12 @@
     "slug": "burglary-resistant-vault",
     "category": "vaults",
     "name": "Burglary-Resistant Vault",
-    "name_ur": "چور سے محفوظ والٹ",
     "short": "Custom-built vault for higher-security commercial requirements.",
-    "short_ur": "اعلیٰ سیکیورٹی کی ضروریات کے لیے مخصوص ناپ پر تیار کردہ والٹ۔",
     "description": "Heavy-duty reinforced vault room doors and high-security standalone vault boxes custom fabricated to client architectural specifications.",
-    "description_ur": "زیورات کی دکانوں، بینکوں اور مالیاتی اداروں کے لیے کسٹم تیار کردہ انتہائی مضبوط والٹ ڈور اور کیبن۔",
     "features": [
       "Solid multi-directional locking bolts",
       "Heavy steel hinge blocks with thrust bearings",
       "Emergency re-locking device in door mechanism"
-    ],
-    "features_ur": [
-      "چاروں طرف لاک ہونے والے وزنی بولٹس",
-      "ہیوی اسٹیل قبضے اور بیرنگز",
-      "ایمرجنسی ریلانگ پروٹیکشن"
     ],
     "tags": ["burglary-resistant", "heavy-duty", "custom-size"],
     "specs": {
@@ -213,8 +158,7 @@
     "images": [
       {
         "src": "/placeholders/vault-placeholder.svg",
-        "alt": "Burglary-Resistant Vault",
-        "alt_ur": "چور سے محفوظ والٹ"
+        "alt": "Burglary-Resistant Vault"
       }
     ],
     "featured": true,
@@ -226,20 +170,12 @@
     "slug": "custom-size-safe",
     "category": "vaults",
     "name": "Custom-Size Safe",
-    "name_ur": "اپنی ناپ کی تجوری",
     "short": "Tell us the size and lock type — we build it to measure.",
-    "short_ur": "ہمیں ناپ اور لاک بتائیں — ہم آپ کے آرڈر پر تیار کریں گے۔",
     "description": "Have an odd-sized closet, under-stair cavity, or custom office counter? We fabricate custom-dimension iron safes to exact millimeter specifications.",
-    "description_ur": "اگر آپ کے پاس مخصوص جگہ ہے تو ہم آپ کی دی گئی پیمائش کے عین مطابق تجوری تیار کر سکتے ہیں۔",
     "features": [
       "Zero compromise on metal gauge regardless of dimensions",
       "Choice of handle styling and lock mechanism",
       "Custom internal partitioning and drawer layout"
-    ],
-    "features_ur": [
-      "کسی بھی سائز پر مکمل مضبوطی کی ضمانت",
-      "اپنی پسند کا ہینڈل اور لاک سسٹم",
-      "اندرونی درازوں اور خانوں کی کسٹم سیٹنگ"
     ],
     "tags": ["custom-size", "heavy-duty"],
     "specs": {
@@ -249,8 +185,7 @@
     "images": [
       {
         "src": "/placeholders/vault-placeholder.svg",
-        "alt": "Custom Size Safe",
-        "alt_ur": "اپنی ناپ کی تجوری"
+        "alt": "Custom Size Safe"
       }
     ],
     "featured": false,
@@ -262,20 +197,12 @@
     "slug": "staff-locker-4-door",
     "category": "lockers",
     "name": "Staff Locker — Multi-Compartment",
-    "name_ur": "اسٹاف لاکر — کئی خانے",
     "short": "Customised staff lockers with the compartments you need.",
-    "short_ur": "دفاتر اور فیکٹریوں کے عملے کے لیے کسٹمائزڈ لاکرز۔",
     "description": "Heavy steel lockers designed for factory workers, hospital staff, corporate offices, and gym facilities. Available in 2, 4, 6, 8, 12, or 18 compartment layouts.",
-    "description_ur": "فیکٹریوں، اسپتالوں، اسکولوں اور دفاتر کے عملے کے ذاتی سامان کو محفوظ رکھنے کے لیے بہترین اسٹیل لاکرز۔",
     "features": [
       "Ventilation louvers on each compartment door",
       "Individual cam locks or padlock hasps",
       "Durable powder-coated or industrial enamel paint finish"
-    ],
-    "features_ur": [
-      "ہر دروازے پر وینٹیلیشن کٹس",
-      "ہر خانے کا انفرادی تالا یا کنڈی",
-      "زنگ سے محفوظ معیاری پینٹ"
     ],
     "tags": ["custom-size", "bulk-orders", "key-lock"],
     "specs": {
@@ -285,8 +212,7 @@
     "images": [
       {
         "src": "/placeholders/locker-placeholder.svg",
-        "alt": "Staff Locker Multi-Compartment",
-        "alt_ur": "اسٹاف لاکر کئی خانے"
+        "alt": "Staff Locker Multi-Compartment"
       }
     ],
     "featured": true,
@@ -298,20 +224,12 @@
     "slug": "school-institution-locker",
     "category": "lockers",
     "name": "Institution Locker Unit",
-    "name_ur": "ادارہ جاتی لاکر یونٹ",
     "short": "High-capacity compartment storage for institutions and schools.",
-    "short_ur": "اسکولوں اور تعلیمی اداروں کے لیے زیادہ گنجائش والے لاکرز۔",
     "description": "Rugged steel lockers designed for rigorous daily usage in schools, universities, sports clubs, and training centres.",
-    "description_ur": "اسکولوں اور یونیورسٹیوں کے روزمرہ سخت استعمال کو برداشت کرنے والے پائیدار اسٹیل لاکرز۔",
     "features": [
       "Reinforced door corners to prevent bending",
       "Numbered nameplate badge holders on each door",
       "Bulk institutional order pricing available"
-    ],
-    "features_ur": [
-      "دروازوں کے کونوں میں اضافی مضبوطی",
-      "ہر دروازے پر نمبر پلیٹ کا خانہ",
-      "بلک آرڈرز کے لیے خصوصی رعایت"
     ],
     "tags": ["bulk-orders", "custom-size"],
     "specs": {
@@ -320,8 +238,7 @@
     "images": [
       {
         "src": "/placeholders/locker-placeholder.svg",
-        "alt": "Institution Locker Unit",
-        "alt_ur": "ادارہ جاتی لاکر یونٹ"
+        "alt": "Institution Locker Unit"
       }
     ],
     "featured": false,
@@ -333,20 +250,12 @@
     "slug": "steel-file-cabinet",
     "category": "file-cabinets",
     "name": "Steel File Cabinet (4-Drawer)",
-    "name_ur": "اسٹیل فائل کیبنٹ (4 دراز)",
     "short": "Heavy gauge steel file cabinet for office records.",
-    "short_ur": "دفتری ریکارڈ کی حفاظت کے لیے مضبوط 4 درازوں والی کیبنٹ۔",
     "description": "Standard four-drawer vertical file cabinet engineered to store legal and letter files smoothly on heavy-duty drawer slides.",
-    "description_ur": "دفتری فائلوں اور کاغذات کے لیے پائیدار کیبنٹ، جس میں ہموار چلنے والی درازیں اور سینٹرل لاک سسٹم شامل ہے۔",
     "features": [
       "Central gang-locking mechanism with master keys",
       "Smooth ball-bearing telescopic drawer sliders",
       "Label card holders on every drawer front"
-    ],
-    "features_ur": [
-      "تمام درازوں کو ایک ساتھ لاک کرنے والا سسٹم",
-      "ہموار اور پائیدار سلائیڈرز",
-      "ہر دراز پر لیبل کارڈ لگانے کی جگہ"
     ],
     "tags": ["custom-size", "key-lock"],
     "specs": {
@@ -356,8 +265,7 @@
     "images": [
       {
         "src": "/placeholders/cabinet-placeholder.svg",
-        "alt": "Steel File Cabinet",
-        "alt_ur": "اسٹیل فائل کیبنٹ"
+        "alt": "Steel File Cabinet"
       }
     ],
     "featured": false,
@@ -369,20 +277,12 @@
     "slug": "steel-cupboard-file-almirah",
     "category": "file-cabinets",
     "name": "Steel Office Cupboard",
-    "name_ur": "اسٹیل آفس الماری",
     "short": "Steel office cupboard with adjustable shelves and secret safe drawer.",
-    "short_ur": "ایڈجسٹ ہونے والے خانوں اور خفیہ دراز کے ساتھ دفتری الماری۔",
     "description": "Versatile all-steel office cupboard suitable for binder files, stationeries, office supplies, and sensitive documents.",
-    "description_ur": "تمام دفاتر کے لیے بہترین کثیر المقاصد اسٹیل الماری جس میں ایڈجسٹ ہونے والے شیلوف اور مضبوط لاکنگ شامل ہے۔",
     "features": [
       "3 to 4 adjustable heavy-capacity shelves",
       "Built-in lockable interior secret safe compartment",
       "Three-way shoot bolt door locking mechanism"
-    ],
-    "features_ur": [
-      "3 سے 4 ایڈجسٹ ہونے والے خانے",
-      "اندر لاک ایبل خفیہ دراز",
-      "تین رخا مضبوط لاکنگ سسٹم"
     ],
     "tags": ["custom-size", "key-lock"],
     "specs": {
@@ -391,8 +291,7 @@
     "images": [
       {
         "src": "/placeholders/cabinet-placeholder.svg",
-        "alt": "Steel Office Cupboard",
-        "alt_ur": "اسٹیل آفس الماری"
+        "alt": "Steel Office Cupboard"
       }
     ],
     "featured": false,
@@ -404,20 +303,12 @@
     "slug": "steel-office-table",
     "category": "office-tables",
     "name": "Steel Office Table",
-    "name_ur": "اسٹیل آفس ٹیبل",
     "short": "Durable iron and steel office table with lockable drawer pedestal.",
-    "short_ur": "درازوں کے پیڈسٹل اور پائیدار فریم والی اسٹیل دفتری میز۔",
     "description": "Long-lasting steel work desk with laminated top and heavy iron leg construction, ideal for administration desks, cash counters, and factory management.",
-    "description_ur": "مضبوط لوہے کے فریم اور لیمینیٹڈ ٹاپ کے ساتھ آفس ٹیبل، جو دفتری اور کاروباری استعمال کے لیے پائیدار ہے۔",
     "features": [
       "Heavy gauge tubular steel frame and modesty panel",
       "Side pedestal with 3 lockable storage drawers",
       "Scratch-resistant durable top surface"
-    ],
-    "features_ur": [
-      "مضبوط لوہے کا فریم",
-      "سائیڈ پر 3 لاک ایبل درازیں",
-      "اسکریچ پروف معیاری ٹاپ"
     ],
     "tags": ["bulk-orders", "custom-size"],
     "specs": {
@@ -427,8 +318,7 @@
     "images": [
       {
         "src": "/placeholders/table-placeholder.svg",
-        "alt": "Steel Office Table",
-        "alt_ur": "اسٹیل آفس ٹیبل"
+        "alt": "Steel Office Table"
       }
     ],
     "featured": false,

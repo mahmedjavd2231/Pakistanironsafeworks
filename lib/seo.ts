@@ -18,14 +18,14 @@ export function getLocalBusinessJsonLd() {
         telephone: siteConfig.phoneTel,
         contactType: 'customer service',
         areaServed: 'PK',
-        availableLanguage: ['en', 'ur'],
+        availableLanguage: ['en'],
       },
       {
         '@type': 'ContactPoint',
         telephone: siteConfig.whatsappTel,
         contactType: 'sales',
         areaServed: 'PK',
-        availableLanguage: ['en', 'ur'],
+        availableLanguage: ['en'],
       },
     ],
     logo: `${siteUrl}/brand/icon.svg`,
@@ -59,12 +59,11 @@ export function getLocalBusinessJsonLd() {
 }
 
 export function getProductJsonLd(product: Product, locale: string = 'en') {
-  const isUrdu = locale === 'ur';
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: isUrdu && product.name_ur ? product.name_ur : product.name,
-    description: isUrdu && product.description_ur ? product.description_ur : product.description || product.short,
+    name: product.name,
+    description: product.description || product.short,
     image: product.images[0]?.src ? `${siteUrl}${product.images[0].src}` : `${siteUrl}/placeholders/safe-placeholder.svg`,
     category: product.category,
     brand: {
@@ -82,17 +81,16 @@ export function getProductJsonLd(product: Product, locale: string = 'en') {
   };
 }
 
-export function getFaqJsonLd(faqs: Array<{ q: string; a: string; q_ur?: string; a_ur?: string }>, locale: string = 'en') {
-  const isUrdu = locale === 'ur';
+export function getFaqJsonLd(faqs: Array<{ q: string; a: string }>, locale: string = 'en') {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
-      name: isUrdu && f.q_ur ? f.q_ur : f.q,
+      name: f.q,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: isUrdu && f.a_ur ? f.a_ur : f.a,
+        text: f.a,
       },
     })),
   };

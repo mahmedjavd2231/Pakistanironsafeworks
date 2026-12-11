@@ -23,21 +23,18 @@ export default async function ContactPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const isUrdu = locale === 'ur';
 
   return (
     <div className="py-8 sm:py-16 max-w-container mx-auto px-4 sm:px-6 w-full space-y-12">
-      <Breadcrumbs items={[{ label: isUrdu ? 'رابطہ' : 'Contact Us' }]} />
+      <Breadcrumbs items={[{ label: 'Contact Us' }]} />
 
       <div>
         <SectionHeading
           as="h1"
           eyebrow="GET IN TOUCH"
-          title={isUrdu ? 'رابطہ اور شو روم کی تفصیلات' : 'Visit or Contact Us'}
+          title={'Visit or Contact Us'}
           lede={
-            isUrdu
-              ? 'آرام باغ کراچی میں ہمارے شو روم تشریف لائیں یا فون / واٹس ایپ پر فوری رابطہ کریں۔'
-              : 'Walk in to our Aram Bagh showroom in Karachi or reach out via phone / WhatsApp for immediate consultations and quotations.'
+            'Walk in to our Aram Bagh showroom in Karachi or reach out via phone / WhatsApp for immediate consultations and quotations.'
           }
         />
       </div>

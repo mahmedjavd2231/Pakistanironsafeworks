@@ -24,23 +24,20 @@ export default async function AboutPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const isUrdu = locale === 'ur';
   const siteSettings = await getSiteSettings();
 
   return (
     <div className="py-8 sm:py-16 max-w-container mx-auto px-4 sm:px-6 w-full space-y-16">
-      <Breadcrumbs items={[{ label: isUrdu ? 'ہمارے بارے میں' : 'About Us' }]} />
+      <Breadcrumbs items={[{ label: 'About Us' }]} />
 
       {/* Header */}
       <div>
         <SectionHeading
           as="h1"
           eyebrow="ESTABLISHED KARACHI MANUFACTURER"
-          title={isUrdu ? 'پاکستان آئرن سیف ورکس کے بارے میں' : 'About Pakistan Iron Safe Works'}
+          title={'About Pakistan Iron Safe Works'}
           lede={
-            isUrdu
-              ? 'پاکستان آئرن سیف ورکس اعلیٰ معیار کے سکیورٹی آلات کا ایک ممتاز مینوفیکچرر اور ڈیزائنر ہے۔ درستگی پر مبنی انجینئرنگ، پائیداری اور اعتماد کی بنیاد پر ہم کاروباری اداروں، اداروں اور گھریلو صارفین کے لیے محفوظ لوہے کی تجوریاں اور کمرشل اسٹوریج حل تیار کرتے ہیں۔'
-              : 'Pakistan Iron Safe Works is a premier manufacturer and designer of high-grade security equipment. Built on a foundation of precision engineering, durability and trust, we specialise in high-security iron safes and commercial storage solutions for businesses, institutions and residential clients.'
+            'Pakistan Iron Safe Works is a premier manufacturer and designer of high-grade security equipment. Built on a foundation of precision engineering, durability and trust, we specialise in high-security iron safes and commercial storage solutions for businesses, institutions and residential clients.'
           }
         />
       </div>
@@ -59,7 +56,7 @@ export default async function AboutPage({
 
         <div className="lg:col-span-6 space-y-4 text-steel-700 leading-relaxed text-sm sm:text-base">
           <h2 className="text-2xl font-display font-bold text-steel-900">
-            {isUrdu ? 'ہماری کہانی اور کاریگری' : 'Our Story & Karachi Craftsmanship'}
+            {'Our Story & Karachi Craftsmanship'}
           </h2>
           <p>
             Operating out of the historic Furniture Market in Aram Bagh, Karachi, our workshop has dedicated itself to solid metal fabrication. We reject hollow thin-gauge alternatives in favor of genuine plate steel and structural integrity.

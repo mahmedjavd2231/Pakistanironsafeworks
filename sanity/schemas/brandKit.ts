@@ -109,7 +109,7 @@ export const brandKit = defineType({
     defineField({
       name: 'bodyFont',
       title: 'Text font',
-      description: 'Used for paragraphs, menus and buttons. Urdu pages always use Noto Nastaliq Urdu.',
+      description: 'Used for paragraphs, menus and buttons.',
       type: 'string',
       group: 'type',
       initialValue: DEFAULT_BODY_FONT,

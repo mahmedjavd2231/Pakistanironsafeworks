@@ -336,14 +336,6 @@ export function DesignerPreview(props: { document: { displayed: DesignerDoc } })
             </div>
             <div style={{ fontSize: 15 }}>The quick brown fox jumps over the lazy dog. 0123456789</div>
           </div>
-          <div style={{ border: '1px solid #e3e3e3', borderRadius: 8, padding: 14 }}>
-            <div style={{ fontSize: 11, color: '#666', fontFamily: 'system-ui, sans-serif', marginBottom: 6 }}>
-              Urdu — Noto Nastaliq Urdu (fixed)
-            </div>
-            <div dir="rtl" lang="ur" style={{ fontFamily: 'var(--font-urdu), serif', fontSize: 18, lineHeight: 2 }}>
-              پاکستان آئرن سیف ورکس
-            </div>
-          </div>
         </div>
 
         <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', alignItems: 'flex-end', fontFamily: 'system-ui, sans-serif', fontSize: 12, color: '#555' }}>

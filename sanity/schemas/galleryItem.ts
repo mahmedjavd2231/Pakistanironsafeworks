@@ -18,7 +18,6 @@ export const galleryItem = defineType({
       type: 'string',
       validation: (rule) => rule.required(),
     }),
-    defineField({ name: 'title_ur', title: 'Title (Urdu)', type: 'string' }),
     defineField({
       name: 'category',
       title: 'Group',

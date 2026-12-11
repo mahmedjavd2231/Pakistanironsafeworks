@@ -2,54 +2,42 @@
   {
     "slug": "safes",
     "name": "Heavy-Duty Safes",
-    "name_ur": "بھاری تجوریاں",
     "intro": "Heavy-duty iron and steel safes for homes, shops and offices. Choose a size and lock type that suits what you need to protect, or have one made to your exact dimensions.",
-    "intro_ur": "گھروں، دکانوں اور دفاتر کے لیے مضبوط لوہے اور اسٹیل کی تجوریاں۔ اپنی ضرورت کے مطابق سائز اور لاک منتخب کریں، یا اپنی مرضی کے ناپ پر تیار کروائیں۔",
     "image": "/placeholders/safe-placeholder.svg",
     "order": 1
   },
   {
     "slug": "fireproof-almirahs",
     "name": "Fireproof Almirahs",
-    "name_ur": "فائر پروف الماریاں",
     "intro": "Fire-resistant almirahs for documents, jewellery and valuables. Protection level depends on the model — ask us for the specification of the one you choose.",
-    "intro_ur": "کاغذات، زیورات اور قیمتی سامان کے لیے آگ سے محفوظ الماریاں۔ منتخب کردہ ماڈل کی مکمل تفصیلات کے لیے ہم سے رابطہ کریں۔",
     "image": "/placeholders/almirah-placeholder.svg",
     "order": 2
   },
   {
     "slug": "vaults",
     "name": "Vaults & Burglary-Resistant Safes",
-    "name_ur": "والٹس اور چور سے محفوظ تجوریاں",
     "intro": "Built to custom specification for higher-security needs such as shops, traders and institutions.",
-    "intro_ur": "دکانوں، تاجروں اور اداروں کی اعلیٰ سیکیورٹی ضروریات کے لیے مخصوص ناپ اور مضبوطی کے ساتھ تیار کردہ والٹس۔",
     "image": "/placeholders/vault-placeholder.svg",
     "order": 3
   },
   {
     "slug": "lockers",
     "name": "Staff Lockers",
-    "name_ur": "اسٹاف لاکرز",
     "intro": "Customised steel staff lockers with the compartment count and size you need, for offices, factories, schools and institutions.",
-    "intro_ur": "دفاتر، فیکٹریوں، اسکولوں اور اداروں کے لیے درکار خانوں اور سائز کے مطابق کسٹمائزڈ اسٹیل اسٹاف لاکرز۔",
     "image": "/placeholders/locker-placeholder.svg",
     "order": 4
   },
   {
     "slug": "file-cabinets",
     "name": "File Cabinets",
-    "name_ur": "فائل کیبنٹ",
     "intro": "Steel file cabinets for office record keeping, in drawer and cupboard layouts.",
-    "intro_ur": "دفتری ریکارڈ کی حفاظت کے لیے مضبوط اسٹیل فائل کیبنٹ، درازوں اور الماریوں کے ڈیزائن میں۔",
     "image": "/placeholders/cabinet-placeholder.svg",
     "order": 5
   },
   {
     "slug": "office-tables",
     "name": "Office Tables",
-    "name_ur": "آفس ٹیبلز",
     "intro": "Durable iron and steel office tables and related furniture, including bulk orders.",
-    "intro_ur": "پائیدار لوہے اور اسٹیل کی دفتری میزیں اور متعلقہ فرنیچر، انفرادی اور بلک آرڈرز کے لیے۔",
     "image": "/placeholders/table-placeholder.svg",
     "order": 6
   }

@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Link, usePathname } from '@/i18n/routing';
 import { useTranslations } from 'next-intl';
-import { LangSwitch } from './LangSwitch';
 import { Menu, X, Phone, MessageSquare } from 'lucide-react';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 import siteConfig from '@/content/site.json';
@@ -49,7 +48,7 @@ export function Header({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
   const navLinks = [
     { href: '/', label: t('home') },
     { href: '/products', label: t('products') },
-    { href: '/custom-safes', label: t('customSafes') },
+    { href: '/design', label: t('design') },
     { href: '/about', label: t('about') },
     { href: '/gallery', label: t('gallery') },
     { href: '/faq', label: t('faq') },
@@ -107,10 +106,7 @@ export function Header({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
           })}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
-          <LangSwitch />
-
-          <a
+        <div className="hidden lg:flex items-center gap-3 shrink-0">          <a
             href={`tel:${siteConfig.phoneTel}`}
             className="hidden xl:flex items-center gap-1.5 min-h-11 text-sm font-medium text-steel-800 hover:text-steel-950 px-2 transition-colors"
           >
@@ -126,10 +122,7 @@ export function Header({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
           </Link>
         </div>
 
-        <div className="flex items-center gap-1 sm:gap-2 shrink-0 lg:hidden">
-          <LangSwitch compact />
-
-          <button
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0 lg:hidden">          <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="flex h-11 w-11 items-center justify-center rounded text-steel-800 hover:text-steel-950 hover:bg-steel-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brass-500"

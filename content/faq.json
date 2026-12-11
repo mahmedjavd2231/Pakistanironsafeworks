@@ -1,50 +1,34 @@
 [
   {
     "q": "Do you make safes to custom sizes?",
-    "q_ur": "کیا آپ کسٹم سائز کی تجوریاں بناتے ہیں؟",
-    "a": "Yes. Every safe and locker can be designed and manufactured strictly according to your required dimensions and specifications. Share your measurements on WhatsApp or via our quote form.",
-    "a_ur": "جی ہاں۔ ہر پروڈکٹ کلائنٹ کی ناپ اور ضرورت کے مطابق ڈیزائن اور تیار کی جاتی ہے۔ اپنا سائز واٹس ایپ یا کوٹیشن فارم پر بھیجیں۔"
+    "a": "Yes. Every safe and locker can be designed and manufactured strictly according to your required dimensions and specifications. Share your measurements on WhatsApp or via our quote form."
   },
   {
     "q": "Are your safes fire-resistant and burglary-resistant?",
-    "q_ur": "کیا آپ کی تجوریاں آگ اور چوری سے محفوظ ہیں؟",
-    "a": "We manufacture both fire-resistant and burglary-resistant safes. Protection features depend on the specific model, steel gauge, and locking system chosen. Contact our workshop for precise model details.",
-    "a_ur": "ہم فائر ریزسٹنٹ اور چوری سے محفوظ تجوریاں بناتے ہیں۔ حفاظت کی سطح ماڈل، اسٹیل کی موٹائی اور لاک سسٹم پر منحصر ہے۔ تفصیلات کے لیے رابطہ کریں۔"
+    "a": "We manufacture both fire-resistant and burglary-resistant safes. Protection features depend on the specific model, steel gauge, and locking system chosen. Contact our workshop for precise model details."
   },
   {
     "q": "How much does a safe cost?",
-    "q_ur": "تجوری کی قیمت کیا ہے؟",
-    "a": "Pricing depends on your chosen dimensions, steel plate thickness, lock mechanism, and internal compartments. Send us your requirements for an immediate free quotation.",
-    "a_ur": "قیمت سائز، اسٹیل کی موٹائی، لاک اور فنش پر منحصر ہے۔ کوٹیشن کے لیے اپنی ضرورت واٹس ایپ پر بھیجیں۔"
+    "a": "Pricing depends on your chosen dimensions, steel plate thickness, lock mechanism, and internal compartments. Send us your requirements for an immediate free quotation."
   },
   {
     "q": "Do you supply lockers and furniture for offices and institutions?",
-    "q_ur": "کیا آپ دفاتر اور اداروں کے لیے لاکرز اور فرنیچر فراہم کرتے ہیں؟",
-    "a": "Yes. We supply steel staff lockers, heavy-duty file cabinets, office tables, and institutional storage solutions, including large bulk orders.",
-    "a_ur": "جی ہاں — اسٹاف لاکرز، فائل کیبنٹ، آفس ٹیبل اور دیگر لوہے/اسٹیل کا فرنیچر، بلک آرڈر سمیت تیار کیا جاتا ہے۔"
+    "a": "Yes. We supply steel staff lockers, heavy-duty file cabinets, office tables, and institutional storage solutions, including large bulk orders."
   },
   {
     "q": "Where is your showroom located in Karachi?",
-    "q_ur": "آپ کا شو روم کراچی میں کہاں واقع ہے؟",
-    "a": "Our showroom is located at Furniture Market, Panjrapur Road, Arambagh Road, Aram Bagh, Karachi. You are welcome to visit and inspect build quality in person.",
-    "a_ur": "ہمارا شو روم فرنیچر مارکیٹ، پنجرہ پور روڈ، آرام باغ روڈ، آرام باغ، کراچی میں واقع ہے۔"
+    "a": "Our showroom is located at Furniture Market, Panjrapur Road, Arambagh Road, Aram Bagh, Karachi. You are welcome to visit and inspect build quality in person."
   },
   {
     "q": "What are your showroom opening hours?",
-    "q_ur": "شو روم کے اوقات کار کیا ہیں؟",
-    "a": "We are open Monday to Saturday, 11:00 AM to 8:00 PM. We are closed on Sunday.",
-    "a_ur": "ہم پیر تا ہفتہ صبح 11:00 بجے سے رات 8:00 بجے تک کھلے ہیں۔ اتوار کو چھٹی ہوتی ہے۔"
+    "a": "We are open Monday to Saturday, 11:00 AM to 8:00 PM. We are closed on Sunday."
   },
   {
     "q": "Do you deliver outside Karachi?",
-    "q_ur": "کیا آپ کراچی سے باہر ڈلیوری کرتے ہیں؟",
-    "a": "Contact us with your city and delivery requirements, and we will confirm logistics arrangements and charges.",
-    "a_ur": "اپنا شہر اور ضرورت بتائیں، ہم کارگو اور ترسیل کے اختیارات کی تصدیق کریں گے۔"
+    "a": "Contact us with your city and delivery requirements, and we will confirm logistics arrangements and charges."
   },
   {
     "q": "How long does a custom safe order take to build?",
-    "q_ur": "کسٹم تجوری کی تیاری میں کتنا وقت لگتا ہے؟",
-    "a": "Lead time depends on dimensions, customization complexity, and current workshop schedule. We confirm exact delivery dates upon receiving your specifications.",
-    "a_ur": "تیاری کا وقت سائز اور ڈیمانڈ پر منحصر ہوتا ہے؛ آرڈر کی تصدیق کے وقت حتمی وقت بتا دیا جاتا ہے۔"
+    "a": "Lead time depends on dimensions, customization complexity, and current workshop schedule. We confirm exact delivery dates upon receiving your specifications."
   }
 ]

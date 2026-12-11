@@ -4,7 +4,7 @@ import React, { useState, useMemo } from 'react';
 import Fuse from 'fuse.js';
 import type { Product, Category } from '@/lib/schema';
 import { ProductCard } from '@/components/site/ProductCard';
-import { useTranslations, useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Search, X, MessageSquare, SlidersHorizontal } from 'lucide-react';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 
@@ -15,8 +15,6 @@ interface ProductCatalogueProps {
 
 export function ProductCatalogue({ products, categories }: ProductCatalogueProps) {
   const t = useTranslations('products');
-  const locale = useLocale();
-  const isUrdu = locale === 'ur';
 
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedTag, setSelectedTag] = useState<string>('all');
@@ -35,7 +33,7 @@ export function ProductCatalogue({ products, categories }: ProductCatalogueProps
   // Configure Fuse.js search
   const fuse = useMemo(() => {
     return new Fuse(products, {
-      keys: ['name', 'name_ur', 'short', 'short_ur', 'tags', 'category'],
+      keys: ['name', 'short', 'tags', 'category'],
       threshold: 0.35,
     });
   }, [products]);
@@ -65,18 +63,18 @@ export function ProductCatalogue({ products, categories }: ProductCatalogueProps
       <div className="bg-white border border-steel-200 rounded-lg p-4 sm:p-6 shadow-sm space-y-4">
         {/* Search input */}
         <div className="relative">
-          <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-steel-600 rtl:left-auto rtl:right-3.5" />
+          <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-steel-600" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('searchPlaceholder')}
-            className="w-full ps-11 pe-10 py-3 rounded border border-steel-300 text-sm text-steel-900 focus:outline-none focus:ring-2 focus:ring-brass-500 rtl:ps-4 rtl:pe-11"
+            className="w-full ps-11 pe-10 py-3 rounded border border-steel-300 text-sm text-steel-900 focus:outline-none focus:ring-2 focus:ring-brass-500"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-steel-600 hover:text-steel-600 rtl:right-auto rtl:left-3"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-steel-600 hover:text-steel-600"
             >
               <X className="w-4 h-4" />
             </button>
@@ -111,7 +109,7 @@ export function ProductCatalogue({ products, categories }: ProductCatalogueProps
                     : 'bg-steel-100 text-steel-700 hover:bg-steel-200'
                 }`}
               >
-                {isUrdu && cat.name_ur ? cat.name_ur : cat.name}
+                {cat.name}
               </button>
             ))}
           </div>
