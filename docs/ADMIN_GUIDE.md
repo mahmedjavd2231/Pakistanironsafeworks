@@ -51,6 +51,13 @@ Open **/studio** → **Client logos**.
 - Logos are shown in grey and turn to full colour when you point at them. If there are no logos, the strip is not shown at all.
 - Only add real clients who are happy for their logo to appear on your website.
 
+## 7b. About page (photos & story)
+Open **About page (photos & story)**. Everything is optional; an empty part is simply hidden on the website.
+- **Top of page:** main photo (shop front or showroom) and the year the business started (shows "Since 19xx").
+- **Workshop photos:** add real photos with **+ Add item**. The first photo is shown largest. Drag to reorder. Up to 9.
+- **Owner's message:** 2–3 true sentences, your name, role and (optional) photo.
+Press **Publish**. Changes appear on the website within about a minute.
+
 ## 8. Things that are NOT in the admin panel (yet)
 The main picture is in **Site settings**. The logo is in **Designer** (if empty, the logo in Site settings is used). Phone number, WhatsApp number, address and opening hours are still stored in the website file `content/site.json`, and the category links in the footer are fixed. Ask your developer or Claude to change those.
 
