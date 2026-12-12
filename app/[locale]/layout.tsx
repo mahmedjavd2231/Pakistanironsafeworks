@@ -12,7 +12,6 @@ import { StickyActionBar } from '@/components/site/StickyActionBar';
 import { getLocalBusinessJsonLd } from '@/lib/seo';
 import { getSiteSettings } from '@/lib/settings';
 import { getBrandKit } from '@/lib/theme/server';
-import { themeToCss, themeToDataAttributes } from '@/lib/theme/resolve';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -84,19 +83,17 @@ export default async function LocaleLayout({
   const localBusinessJsonLd = getLocalBusinessJsonLd();
   const [siteSettings, brand] = await Promise.all([getSiteSettings(), getBrandKit()]);
   const logoSrc = brand.logo || siteSettings.logo;
-  const themeAttributes = brand.theme ? themeToDataAttributes(brand.theme) : {};
 
   return (
     <html
       lang={locale}
       className={fontVariables}
-      {...themeAttributes}
     >
       <head>
-        {brand.theme && (
-          // Colours, fonts and shape chosen in the admin Designer page (overrides app/globals.css defaults).
-          <style id="brand-theme" dangerouslySetInnerHTML={{ __html: themeToCss(brand.theme) }} />
-        )}
+        {/* Colours, fonts and shape from the admin Designer page. One shared, briefly cached
+            stylesheet, so a change shows on every page at once (not only on recently rebuilt ones). */}
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/theme.css" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}

@@ -117,32 +117,11 @@
   opacity: 0.6;
 }
 
-/* ---------------------------------------------------------------------------
- * Switches from the admin Designer page (data attributes on <html>).
- * ------------------------------------------------------------------------- */
-
-/* Headings in normal case instead of CAPITAL LETTERS */
-[data-heading-case='normal'] .font-display {
-  text-transform: none;
-  letter-spacing: normal;
-}
-
-/* Brushed-metal texture off: keep the plain dark colour */
-[data-texture='off'] .bg-brushed-steel {
-  background-image: none;
-}
+/* Switches from the admin Designer page (heading case, texture, rivets, gold line)
+ * are written into /theme.css by lib/theme/resolve.ts. */
 
 /* White cards and inputs follow --surface (white unless dark mode is on) */
 html .bg-white {
   background-color: rgb(var(--surface));
 }
 
-/* Gold rivet dots off */
-[data-rivets='off'] .rivet-dot {
-  display: none;
-}
-
-/* Gold line above section headings off */
-[data-accent-rule='off'] .brass-rule {
-  display: none;
-}
