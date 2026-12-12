@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { Model3dInput } from '../components/Model3dInput';
 
 const TAG_OPTIONS = [
   { title: 'Fire-resistant', value: 'fire-resistant' },
@@ -18,6 +19,7 @@ export const product = defineType({
     { name: 'main', title: 'Main', default: true },
     { name: 'details', title: 'Details' },
     { name: 'photos', title: 'Photos' },
+    { name: 'model3d', title: '3D model' },
     { name: 'settings', title: 'Settings' },
   ],
   fields: [
@@ -112,6 +114,26 @@ export const product = defineType({
       ],
     }),
 
+    defineField({
+      name: 'model3d',
+      title: '3D model on the product page',
+      description:
+        'Use the 3D editor below exactly like Design Your Own. Every change is saved here and written into Specs automatically. Remember to Publish.',
+      type: 'object',
+      group: 'model3d',
+      options: { collapsible: false },
+      components: { input: Model3dInput },
+      fields: [
+        defineField({ name: 'enabled', title: 'Show the 3D model on the website', type: 'boolean', initialValue: true }),
+        defineField({ name: 'type', title: 'Model', type: 'string', readOnly: true }),
+        defineField({ name: 'h', title: 'Height (inches)', type: 'number', readOnly: true }),
+        defineField({ name: 'w', title: 'Width (inches)', type: 'number', readOnly: true }),
+        defineField({ name: 'd', title: 'Depth (inches)', type: 'number', readOnly: true }),
+        defineField({ name: 'lock', title: 'Main lock', type: 'string', readOnly: true }),
+        defineField({ name: 'colour', title: 'Colour', type: 'string', readOnly: true }),
+        defineField({ name: 'design', title: 'Saved design', type: 'text', readOnly: true, hidden: true }),
+      ],
+    }),
     defineField({
       name: 'featured',
       title: 'Show on the home page',

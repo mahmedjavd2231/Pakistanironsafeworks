@@ -11,6 +11,7 @@ import { Link } from '@/i18n/routing';
 import { getProductWhatsAppUrl } from '@/lib/whatsapp';
 import { getProductJsonLd } from '@/lib/seo';
 import siteConfig from '@/content/site.json';
+import { productPreset } from '@/lib/product3d';
 import {
   MessageSquare,
   Phone,
@@ -19,6 +20,7 @@ import {
   Ruler,
   Check,
   ArrowRight,
+  Box,
 } from 'lucide-react';
 
 export async function generateStaticParams() {
@@ -79,6 +81,7 @@ export default async function ProductDetailPage({
   const imageAlt = product.images[0]?.alt || product.name;
 
   const relatedProducts = await getRelatedProducts(product.slug, product.category, 3);
+  const preset = productPreset(product);
   const productJsonLd = getProductJsonLd(product, locale);
 
   const currentUrl = `https://pakistanironsafeworks.com/products/${product.category}/${product.slug}`;
@@ -121,15 +124,27 @@ export default async function ProductDetailPage({
             )}
           </div>
 
-          <div className="bg-steel-100 p-4 rounded-md border border-steel-200 text-xs text-steel-700 flex items-center justify-between">
-            <span className="font-semibold">Need custom dimensions or specific gauge?</span>
+          {preset ? (
             <Link
-              href="/design"
-              className="font-bold text-signal-600 hover:text-signal-700 underline"
+              href={`/design?product=${product.slug}`}
+              className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-steel-900 px-4 text-sm font-bold text-white hover:bg-steel-800"
             >
-              Design it yourself →
+              <Box className="h-4 w-4" aria-hidden="true" />
+              View in 3D
             </Link>
-          </div>
+          ) : product.model3d?.enabled === false ? (
+            // 3D switched off in the admin panel for this product.
+            <div className="bg-steel-100 p-4 rounded-md border border-steel-200 text-xs text-steel-700">
+              <span className="font-semibold">This is an imported product, and it does not have a 3D view.</span>
+            </div>
+          ) : (
+            <div className="bg-steel-100 p-4 rounded-md border border-steel-200 text-xs text-steel-700 flex items-center justify-between">
+              <span className="font-semibold">Need custom dimensions or specific gauge?</span>
+              <Link href="/design" className="font-bold text-signal-600 hover:text-signal-700 underline">
+                Design it yourself →
+              </Link>
+            </div>
+          )}
         </div>
 
         {/* Right Column: Information & CTA Stack (6 cols) */}

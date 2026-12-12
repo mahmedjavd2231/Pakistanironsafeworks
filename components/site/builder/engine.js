@@ -827,8 +827,10 @@ export function mountBuilder(root, cfg) {
     $('chipType').textContent = T.label;
     $('chipLock').textContent = state.type === 'safe' ? Object.values(state.o.slots).filter(isLock).map((v) => KIND[v].name).concat('Lever').join(' + ') : LOCK_NAMES[state.lock];
     $('chipDims').textContent = `${state.h}″ × ${state.w}″ × ${state.d}″`;
-    $('details').innerHTML = describe().map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    const list = describe();
+    $('details').innerHTML = list.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
     schedulePreview();
+    cfg.onChange?.({ type: state.type, h: state.h, w: state.w, d: state.d, lock: state.lock, colour: state.colour[0], o: state.o }, list);
   }
 
   // ---------------- design drawing (PNG sent with the quote request) ----------------
@@ -1034,7 +1036,7 @@ export function mountBuilder(root, cfg) {
       previewURL = URL.createObjectURL(blob); $('specImg').src = previewURL;
     }, 'image/png'), 300);
   }
-  const designText = () => 'Assalam o Alaikum, I designed this on your website (custom builder). Drawing of my design is attached.\n\n' + describe().map(([k, v]) => `${k}: ${v}`).join('\n');
+  const designText = () => `Assalam o Alaikum, I designed this on your website (${cfg.productName ? 'based on ' + cfg.productName : 'custom builder'}). Drawing of my design is attached.\n\n` + describe().map(([k, v]) => `${k}: ${v}`).join('\n');
   const designFile = () => new Promise((res) => drawSpec().toBlob((b) => res(new File([b], `pisw-${state.type}-design.png`, { type: 'image/png' })), 'image/png'));
   function saveFile(file) {
     const a = el('a', '', document.body); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); a.remove();
@@ -1097,7 +1099,45 @@ export function mountBuilder(root, cfg) {
   stageEl.addEventListener('pointerup', endRot); stageEl.addEventListener('pointercancel', endRot);
   let rz; const onResize = () => { clearTimeout(rz); rz = setTimeout(build, 150); }; addEventListener('resize', onResize);
 
-  selectType('safe');
+  // A product page passes a preset: start from that product's type, size, lock and drawers.
+  const P = cfg.preset;
+  if (P && TYPES[P.type]) {
+    const T = TYPES[P.type];
+    for (const k of ['h', 'w', 'd']) {
+      const v = P[k];
+      if (!v) continue;
+      T.size[k] = [Math.min(T.size[k][0], v), Math.max(T.size[k][1], v), v];
+    }
+    if (P.lock && T.locks.includes(P.lock)) T.lock = P.lock;
+    if (P.type === 'safe' && (P.lock === 'digital' || P.lock === 'dial')) {
+      const base = T.opt;
+      T.opt = () => ({ ...base(), slots: { top: P.lock, middle: 'lever', bottom: 'key' } });
+    }
+    if (P.drawers && P.type === 'cabinet') {
+      const base = T.opt, n = Math.max(1, Math.min(7, P.drawers));
+      T.opt = () => ({ ...base(), cols: { main: fill(n, 'drawer', true) } });
+    }
+    selectType(P.type);
+  } else {
+    selectType('safe');
+  }
+
+  // A saved design (from the admin panel) restores every choice: size, locks, layout, colour.
+  const I = cfg.initial;
+  if (I && TYPES[I.type]) {
+    const T = TYPES[I.type];
+    for (const k of ['h', 'w', 'd']) {
+      const v = I[k];
+      if (v) T.size[k] = [Math.min(T.size[k][0], v), Math.max(T.size[k][1], v), T.size[k][2]];
+    }
+    if (state.type !== I.type) selectType(I.type);
+    state.h = I.h || state.h; state.w = I.w || state.w; state.d = I.d || state.d;
+    if (I.lock && T.locks.includes(I.lock)) state.lock = I.lock;
+    state.colour = colour(I.colour) || state.colour;
+    if (I.o) state.o = { ...T.opt(), ...I.o };
+    state.active = columns()[0].key;
+    refresh();
+  }
 
 
   return () => { removeEventListener('resize', onResize); clearTimeout(rz); clearTimeout(previewT); if (previewURL) URL.revokeObjectURL(previewURL); };

@@ -6,15 +6,15 @@
   --b-wa: rgb(var(--whatsapp)); --b-font: var(--font-body);
   color: var(--b-ink); font-family: var(--b-font);
 }
-.bld h1 { font-family: var(--font-heading); text-transform: uppercase; letter-spacing: 0; }
+.bld h1, .bld .bld-title { font-family: var(--font-heading); text-transform: uppercase; letter-spacing: 0; }
 .bld button, .bld input, .bld select { font: inherit; color: inherit; }
 
 .bld button, .bld input, .bld select { font: inherit; color: inherit; }
 
 
 .bld .wrap { max-width: 1280px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(340px, 1fr); gap: 20px; }
-.bld h1 { margin: 6px 0 4px; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.05; letter-spacing: -.01em; }
-.bld h1 span { color: var(--b-red); }
+.bld h1, .bld .bld-title { margin: 6px 0 4px; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.05; letter-spacing: -.01em; }
+.bld h1 span, .bld .bld-title span { color: var(--b-red); }
 .bld .lede { margin: 0 0 14px; color: var(--b-muted); }
 
 .bld /* ---------- 3D stage ---------- */
@@ -259,3 +259,9 @@
 .bld .ph kbd { padding: 1px 7px; border: 1px solid var(--b-line); border-bottom-width: 3px; border-radius: 6px; font: 700 13px var(--b-font); background: #fff; }
 .bld .ph-btn { width: 100%; min-height: 48px; border-radius: 12px; border: 0; background: var(--b-green); color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
 .bld .ph-btn.ghost { background: #fff; color: var(--b-green); border: 1.5px solid var(--b-green); margin-bottom: 8px; }
+
+/* Narrow host (admin panel form): one column and a fixed-height stage. */
+.bld.narrow .wrap { grid-template-columns: 1fr; padding: 12px; max-width: none; }
+.bld.narrow .stage-card { position: relative; top: 0; }
+.bld.narrow .stage { height: 420px; min-height: 0; }
+.bld.narrow .row { grid-template-columns: 1fr; gap: 6px; }
