@@ -10,11 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: '#F8FAF7',
     theme_color: '#01411C',
     icons: [
-      {
-        src: '/brand/icon.svg',
-        sizes: 'any',
-        type: 'image/svg+xml',
-      },
+      { src: '/brand/pisw-logo-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/brand/pisw-logo.png', sizes: '512x512', type: 'image/png' },
     ],
   };
 }

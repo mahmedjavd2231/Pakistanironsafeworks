@@ -11,7 +11,7 @@ export interface SiteSettings {
 }
 
 const FALLBACK: SiteSettings = {
-  logo: '/brand/icon.svg',
+  logo: '/brand/pisw-logo.png',
   heroImage: '/placeholders/hero-placeholder.svg',
 };
 

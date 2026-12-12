@@ -28,8 +28,8 @@ export function getLocalBusinessJsonLd() {
         availableLanguage: ['en'],
       },
     ],
-    logo: `${siteUrl}/brand/icon.svg`,
-    image: `${siteUrl}/brand/og-default.svg`,
+    logo: `${siteUrl}/brand/pisw-logo.png`,
+    image: `${siteUrl}/brand/pisw-logo.png`,
     priceRange: 'PKR',
     address: {
       '@type': 'PostalAddress',
