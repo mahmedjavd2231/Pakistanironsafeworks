@@ -2,13 +2,27 @@
 
 import React, { useEffect, useRef } from 'react';
 import type { BuilderContact } from './engine';
+import { SANITY_DATASET, SANITY_PROJECT_ID } from '@/lib/sanity/config';
 import './builder.css';
 
 /**
  * "Design your own" builder: CSS-3D model + drag-and-drop layout board + WhatsApp drawing.
  * React renders the static shell once; the engine (engine.js) fills and drives it.
  */
-export function DesignBuilder({ contact }: { contact: BuilderContact }) {
+export function DesignBuilder({
+  contact,
+  embedded = false,
+  narrow = false,
+  pickType = false,
+}: {
+  contact: BuilderContact;
+  /** One column, for narrow hosts such as the admin panel form. */
+  narrow?: boolean;
+  /** Show the item picker even when embedded (admin panel). */
+  pickType?: boolean;
+  /** On a product page: h2 heading and no item picker (the product sets the item). */
+  embedded?: boolean;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const mounted = useRef(false);
 
@@ -17,8 +31,13 @@ export function DesignBuilder({ contact }: { contact: BuilderContact }) {
     if (!root || mounted.current) return;
     mounted.current = true;
     let cleanup: (() => void) | undefined;
-    import('./engine').then(({ mountBuilder }) => {
-      cleanup = mountBuilder(root, contact);
+    // /design?product=<slug> ("View in 3D" on a product page) starts from that product.
+    const slug = contact.preset ? null : new URLSearchParams(window.location.search).get('product');
+    const start = slug
+      ? import('@/lib/product3d').then(({ loadProduct3d }) => loadProduct3d(slug, SANITY_PROJECT_ID, SANITY_DATASET))
+      : Promise.resolve(null);
+    Promise.all([import('./engine'), start]).then(([{ mountBuilder }, product]) => {
+      cleanup = mountBuilder(root, product ? { ...contact, ...product } : contact);
     });
     return () => cleanup?.();
     // The builder mounts once; contact details are fixed site settings.
@@ -26,15 +45,23 @@ export function DesignBuilder({ contact }: { contact: BuilderContact }) {
   }, []);
 
   return (
-    <div className="bld" ref={rootRef}>
+    <div className={narrow ? 'bld narrow' : 'bld'} ref={rootRef}>
       <div className="wrap">
         <section>
-          <h1>
-            Design it. <span>We build it.</span>
-          </h1>
+          {embedded ? (
+            <h2 className="bld-title">
+              See it in 3D. <span>Make it yours.</span>
+            </h2>
+          ) : (
+            <h1>
+              Design it. <span>We build it.</span>
+            </h1>
+          )}
           <p className="lede">
-            Pick an item and size, then drag drawers, lockers, shelves, hidden compartments and locks exactly where
-            you want them. Drag the model to turn it.
+            {embedded
+              ? 'This model starts at this product\'s size. Change the size, or drag drawers, lockers, shelves, hidden compartments and locks where you want them.'
+              : 'Pick an item and size, then drag drawers, lockers, shelves, hidden compartments and locks exactly where you want them.'}{' '}
+            Drag the model to turn it.
           </p>
           <div className="stage-card">
             <div className="stage" id="stage" role="img" aria-label="3D preview of your design. Drag to turn it.">
@@ -65,7 +92,7 @@ export function DesignBuilder({ contact }: { contact: BuilderContact }) {
         </section>
 
         <section className="panel">
-          <div className="card">
+          <div className="card" hidden={embedded && !pickType}>
             <h2>
               <b>1</b> Item
             </h2>

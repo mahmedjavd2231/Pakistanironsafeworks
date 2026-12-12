@@ -31,6 +31,21 @@ export const ProductSchema = z.object({
   customSize: z.boolean().default(true),
   priceNote: z.string().default('Price on request'),
   status: z.enum(['draft', 'published']).default('published'),
+  /** 3D model settings from the admin panel. Empty values are worked out from category and specs. */
+  model3d: z
+    .object({
+      enabled: z.boolean().optional(),
+      type: z.enum(['safe', 'almirah', 'cabinet', 'lockers', 'table']).optional(),
+      h: z.number().optional(),
+      w: z.number().optional(),
+      d: z.number().optional(),
+      lock: z.enum(['key', 'dial', 'digital', 'hasp']).optional(),
+      drawers: z.number().optional(),
+      colour: z.string().optional(),
+      /** Full builder design (JSON) saved from the admin 3D editor. */
+      design: z.string().optional(),
+    })
+    .optional(),
 });
 
 export type Product = z.infer<typeof ProductSchema>;

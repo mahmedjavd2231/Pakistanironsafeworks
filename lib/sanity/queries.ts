@@ -21,7 +21,8 @@ export const PRODUCTS_QUERY = `*[_type == "product" && defined(slug.current) && 
   featured,
   customSize,
   priceNote,
-  status
+  status,
+  model3d
 }`;
 
 /** Single "Site settings" document: logo and main (hero) picture. */
