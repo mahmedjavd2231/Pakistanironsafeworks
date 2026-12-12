@@ -69,3 +69,18 @@ export const CLIENT_LOGOS_QUERY = `*[_type == "clientLogo" && defined(logo.asset
   "width": logo.asset->metadata.dimensions.width,
   "height": logo.asset->metadata.dimensions.height
 }`;
+
+/** Single "About page" document: photos, start year and the owner's message. */
+export const ABOUT_QUERY = `*[_id == "aboutPage"][0]{
+  "heroPhoto": heroPhoto.asset->url,
+  "heroAlt": heroPhoto.alt,
+  establishedYear,
+  "workshopPhotos": workshopPhotos[defined(asset)]{
+    "src": asset->url,
+    "caption": caption
+  },
+  ownerQuote,
+  ownerName,
+  ownerRole,
+  "ownerPhoto": ownerPhoto.asset->url
+}`;
