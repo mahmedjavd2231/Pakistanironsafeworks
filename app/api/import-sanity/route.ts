@@ -3,14 +3,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import { revalidateTag } from 'next/cache';
 import categoriesData from '@/content/categories.json';
 import productsData from '@/content/products.json';
-import galleryData from '@/content/gallery.json';
 import { CategorySchema, ProductSchema } from '@/lib/schema';
 import { SANITY_API_VERSION, SANITY_DATASET, SANITY_PROJECT_ID } from '@/lib/sanity/config';
 import { SANITY_CACHE_TAG } from '@/lib/sanity/fetch';
 
 /**
  * ONE-TIME IMPORT. Copies everything that is currently on the website into the admin panel:
- * categories, products, gallery photos, all pictures, the logo and the main picture.
+ * categories, products, all pictures, the logo and the main picture.
  *
  * How to use (see docs/ADMIN_GUIDE.md):
  *   1. Add SANITY_WRITE_TOKEN (Editor token) in Vercel -> Environment Variables, and Redeploy.
@@ -36,14 +35,6 @@ interface ExistingDoc {
   _id: string;
   _type: string;
   slug?: string | null;
-}
-
-interface GalleryRow {
-  id: string;
-  title: string;
-  category: string;
-  src: string;
-  caption?: string;
 }
 
 function secretsMatch(provided: string, expected: string): boolean {
@@ -109,12 +100,11 @@ export async function GET(request: NextRequest) {
     const origin = request.nextUrl.origin;
     const categories = categoriesData.map((c) => CategorySchema.parse(c));
     const products = productsData.map((p) => ProductSchema.parse(p));
-    const gallery = galleryData as GalleryRow[];
 
     /* 1. What already exists in the admin panel (so nothing is duplicated). */
     const existing = await sanityJson<{ result: ExistingDoc[] }>(
       `${API}/data/query/${SANITY_DATASET}?perspective=raw&query=${encodeURIComponent(
-        '*[_type in ["category","product","galleryItem","siteSettings"]]{_id,_type,"slug":slug.current}'
+        '*[_type in ["category","product","siteSettings"]]{_id,_type,"slug":slug.current}'
       )}`,
       { method: 'GET' },
       token
@@ -132,7 +122,6 @@ export async function GET(request: NextRequest) {
     const paths = new Set<string>(['/brand/pisw-logo.png', '/placeholders/hero-placeholder.svg']);
     for (const c of categories) if (isLocalPath(c.image)) paths.add(c.image);
     for (const p of products) for (const img of p.images) if (isLocalPath(img.src)) paths.add(img.src);
-    for (const g of gallery) if (isLocalPath(g.src)) paths.add(g.src);
 
     const assetIds = new Map<string, string>();
     const warnings: string[] = [];
@@ -206,20 +195,6 @@ export async function GET(request: NextRequest) {
         customSize: p.customSize !== false,
         priceNote: p.priceNote ?? 'Price on request',
         status: p.status ?? 'published',
-        sortOrder: index + 1,
-      });
-    });
-
-    gallery.forEach((g, index) => {
-      const image = imageRef(g.src);
-      if (!image) return;
-      docs.push({
-        _id: `gallery-${g.id}`,
-        _type: 'galleryItem',
-        image,
-        title: g.title,
-        category: g.category,
-        caption: g.caption ?? '',
         sortOrder: index + 1,
       });
     });

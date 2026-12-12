@@ -4,9 +4,12 @@
     "products": "Products",
     "design": "Design Your Own",
     "about": "About",
-    "gallery": "Gallery",
     "faq": "FAQ",
     "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "privacyShort": "Privacy",
+    "termsShort": "Terms",
     "getQuote": "Get Quote",
     "phone": "0333 3814911",
     "callShop": "Call Shop"

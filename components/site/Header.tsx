@@ -45,14 +45,16 @@ export function Header({ logoSrc = '/brand/pisw-logo.png' }: { logoSrc?: string 
     };
   }, [mobileMenuOpen]);
 
-  const navLinks = [
+  /** `short` is used in the desktop bar, where space is tight; the mobile menu shows `label`. */
+  const navLinks: { href: string; label: string; short?: string }[] = [
     { href: '/', label: t('home') },
     { href: '/products', label: t('products') },
     { href: '/design', label: t('design') },
     { href: '/about', label: t('about') },
-    { href: '/gallery', label: t('gallery') },
     { href: '/faq', label: t('faq') },
     { href: '/contact', label: t('contact') },
+    { href: '/privacy', label: t('privacy'), short: t('privacyShort') },
+    { href: '/terms', label: t('terms'), short: t('termsShort') },
   ];
 
   const isHome = pathname === '/';
@@ -100,7 +102,7 @@ export function Header({ logoSrc = '/brand/pisw-logo.png' }: { logoSrc?: string 
                   isActive ? 'text-steel-900 font-semibold border-brass-500' : 'text-steel-700 border-transparent'
                 }`}
               >
-                {link.label}
+                {link.short ?? link.label}
               </Link>
             );
           })}
@@ -135,10 +137,12 @@ export function Header({ logoSrc = '/brand/pisw-logo.png' }: { logoSrc?: string 
         </div>
       </div>
 
+      {/* The header's backdrop blur makes it the containing block for this fixed panel,
+          so `bottom-0` would stop at the header's edge. An explicit height fills the screen. */}
       {mobileMenuOpen && (
         <div
           id="mobile-navigation"
-          className="lg:hidden fixed inset-x-0 top-14 sm:top-[72px] bottom-0 z-40 flex flex-col bg-paper border-t border-steel-100 px-4 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] overflow-y-auto"
+          className="lg:hidden fixed inset-x-0 top-14 sm:top-[72px] h-[calc(100dvh-3.5rem)] sm:h-[calc(100dvh-72px)] z-40 flex flex-col bg-paper border-t border-steel-100 px-4 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
