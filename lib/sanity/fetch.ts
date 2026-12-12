@@ -13,7 +13,7 @@ export const SANITY_CACHE_TAG = 'sanity';
  * - Only PUBLISHED documents are returned (perspective=published).
  * - Results are cached for 60 seconds and cleared instantly by the revalidate webhook.
  */
-export async function sanityFetch<T>(query: string): Promise<T> {
+export async function sanityFetch<T>(query: string, options: { revalidate?: number } = {}): Promise<T> {
   const host = SANITY_READ_TOKEN
     ? `${SANITY_PROJECT_ID}.api.sanity.io`
     : `${SANITY_PROJECT_ID}.apicdn.sanity.io`;
@@ -29,7 +29,7 @@ export async function sanityFetch<T>(query: string): Promise<T> {
 
   const res = await fetch(url.toString(), {
     headers,
-    next: { revalidate: 60, tags: [SANITY_CACHE_TAG] },
+    next: { revalidate: options.revalidate ?? 60, tags: [SANITY_CACHE_TAG] },
   });
 
   if (!res.ok) {

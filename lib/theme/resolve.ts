@@ -238,32 +238,38 @@ const block = (vars: Record<string, string>) =>
 const COLOUR_KEYS = (k: string) =>
   k.startsWith('--steel-') || ['--paper', '--surface', '--brass-600', '--signal-600', '--signal-700'].includes(k);
 
+/**
+ * `html:root` outranks the `:root` defaults in app/globals.css, whatever order the
+ * stylesheets load in.
+ */
+const ROOT = 'html:root';
+
+/** On/off switches from the Designer page (heading case, texture, rivets, gold line). */
+function switchesToCss(theme: ResolvedTheme): string {
+  let css = '';
+  if (theme.headingCase === 'normal') css += `${ROOT} .font-display{text-transform:none;letter-spacing:normal}`;
+  if (!theme.texture) css += `${ROOT} .bg-brushed-steel{background-image:none}`;
+  if (!theme.rivets) css += `${ROOT} .rivet-dot{display:none}`;
+  if (!theme.accentRule) css += `${ROOT} .brass-rule{display:none}`;
+  return css;
+}
+
+/**
+ * The whole Designer theme as one stylesheet, served at /theme.css to every page.
+ * Self-contained: it needs no attributes on <html>, so pages cached before a change
+ * still show the new colours, fonts and switches.
+ */
 export function themeToCss(theme: ResolvedTheme): string {
   const light = themeToCssVars(theme);
-  let css = `:root{${block(light)}}`;
+  let css = `${ROOT}{${block(light)}}${switchesToCss(theme)}`;
   if (theme.mode === 'light') return css;
 
   const dark = `${block(themeToDarkCssVars(theme))};color-scheme:dark`;
   const keepLight = Object.fromEntries(Object.entries(light).filter(([k]) => COLOUR_KEYS(k)));
-  const keep = `:is(${DARK_KEEP_SELECTOR}){${block(keepLight)}}`;
+  const darkRules = `${ROOT}{${dark}}${ROOT} :is(${DARK_KEEP_SELECTOR}){${block(keepLight)}}`;
 
-  if (theme.mode === 'dark') {
-    css += `html[data-mode="dark"]{${dark}}html[data-mode="dark"] ${keep}`;
-  } else {
-    css += `@media (prefers-color-scheme: dark){html[data-mode="auto"]{${dark}}html[data-mode="auto"] ${keep}}`;
-  }
+  css += theme.mode === 'dark' ? darkRules : `@media (prefers-color-scheme: dark){${darkRules}}`;
   return css;
-}
-
-/** Attributes for <html>; app/globals.css switches decorations on/off with them. */
-export function themeToDataAttributes(theme: ResolvedTheme): Record<string, string> {
-  return {
-    'data-heading-case': theme.headingCase,
-    'data-texture': theme.texture ? 'on' : 'off',
-    'data-rivets': theme.rivets ? 'on' : 'off',
-    'data-accent-rule': theme.accentRule ? 'on' : 'off',
-    'data-mode': theme.mode,
-  };
 }
 
 /* ----------------------------------------------------------------------------

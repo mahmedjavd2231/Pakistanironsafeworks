@@ -20,10 +20,10 @@ type BrandKitDoc = BrandKitInput & {
   shareImage?: string | null;
 };
 
-async function loadBrandKit(): Promise<BrandKit> {
+async function loadBrandKit(revalidate?: number): Promise<BrandKit> {
   if (!isSanityConfigured()) return EMPTY;
   try {
-    const doc = await sanityFetch<BrandKitDoc | null>(BRAND_KIT_QUERY);
+    const doc = await sanityFetch<BrandKitDoc | null>(BRAND_KIT_QUERY, { revalidate });
     if (!doc) return EMPTY;
     return {
       theme: resolveTheme(doc),
@@ -38,4 +38,7 @@ async function loadBrandKit(): Promise<BrandKit> {
 }
 
 /** Published "Designer" settings from the admin panel (cached per request). */
-export const getBrandKit = cache(loadBrandKit);
+export const getBrandKit = cache(() => loadBrandKit());
+
+/** Uncached read, used by /theme.css so a Designer change reaches every page within seconds. */
+export const getBrandKitFresh = () => loadBrandKit(0);
