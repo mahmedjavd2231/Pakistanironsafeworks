@@ -1,19 +1,10 @@
 import { cache } from 'react';
 import categoriesData from '@/content/categories.json';
 import productsData from '@/content/products.json';
-import galleryData from '@/content/gallery.json';
 import { CategorySchema, ProductSchema, type Category, type Product } from './schema';
 import { isSanityConfigured } from './sanity/config';
 import { sanityFetch } from './sanity/fetch';
-import { CATEGORIES_QUERY, GALLERY_QUERY, PRODUCTS_QUERY } from './sanity/queries';
-
-export interface GalleryItem {
-  id: string;
-  title: string;
-  category: string;
-  src: string;
-  caption: string;
-}
+import { CATEGORIES_QUERY, PRODUCTS_QUERY } from './sanity/queries';
 
 /* ------------------------------------------------------------------ */
 /* Fallback content (the JSON files in /content).                      */
@@ -21,7 +12,6 @@ export interface GalleryItem {
 /* ------------------------------------------------------------------ */
 const fallbackCategories: Category[] = categoriesData.map((c) => CategorySchema.parse(c));
 const fallbackProducts: Product[] = productsData.map((p) => ProductSchema.parse(p));
-const fallbackGallery: GalleryItem[] = galleryData as GalleryItem[];
 
 /** Sanity returns `null` for empty fields; our schemas expect them to be missing. */
 function stripNulls<T>(value: T): T {
@@ -93,23 +83,9 @@ async function loadProducts(): Promise<Product[]> {
   }
 }
 
-async function loadGallery(): Promise<GalleryItem[]> {
-  if (!isSanityConfigured()) return fallbackGallery;
-
-  try {
-    const raw = await sanityFetch<GalleryItem[]>(GALLERY_QUERY);
-    const items = (raw ?? []).map((item) => stripNulls(item));
-    return items.length > 0 ? items : fallbackGallery;
-  } catch (error) {
-    console.error('[sanity] gallery failed, using fallback JSON:', error);
-    return fallbackGallery;
-  }
-}
-
 /** `cache` makes sure each request reads from Sanity only once, even if many components ask. */
 const getAllCategories = cache(loadCategories);
 const getAllProducts = cache(loadProducts);
-export const getGallery = cache(loadGallery);
 
 export async function getCategories(): Promise<Category[]> {
   const categories = await getAllCategories();

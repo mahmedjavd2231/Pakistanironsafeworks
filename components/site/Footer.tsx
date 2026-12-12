@@ -23,12 +23,11 @@ export function Footer({ logoSrc = '/brand/pisw-logo.png' }: { logoSrc?: string 
   const companyLinks = [
     { href: '/design', label: tNav('design') },
     { href: '/about', label: tNav('about') },
-    { href: '/gallery', label: tNav('gallery') },
     { href: '/faq', label: tNav('faq') },
     { href: '/contact', label: tNav('contact') },
     { href: '/quote', label: tNav('getQuote') },
-    { href: '/privacy', label: 'Privacy Policy' },
-    { href: '/terms', label: 'Terms & Conditions' },
+    { href: '/privacy', label: tNav('privacy') },
+    { href: '/terms', label: tNav('terms') },
   ];
 
   return (

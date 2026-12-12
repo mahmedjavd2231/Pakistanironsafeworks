@@ -23,7 +23,7 @@ Open the product → **Photos** tab → click the old photo → **Remove**, then
 - **Delete it**: open the product → click the **⋯** menu → **Delete**.
 
 ## 4. Gallery photos
-**Gallery photo** → **+** → upload the photo, add a title, choose the group (Showroom / Workshop / ...) → **Publish**.
+The Gallery page was removed (December 2026). Put real product photos on each **Product** instead.
 
 ## 5. Categories
 **Category** lets you change names, the short introduction and the category photo. Do not change the "web address part" after the site is live.
@@ -88,13 +88,13 @@ Sanity → **API → Webhooks → Create webhook**
 Without this, changes still appear, after at most about one minute.
 
 ### D. Import everything that is on the website into the admin panel (once, no computer needed)
-This copies all categories, products, gallery photos, pictures, the logo and the main picture into /studio so you can edit them.
+This copies all categories, products, pictures, the logo and the main picture into /studio so you can edit them.
 1. Sanity -> **API -> Tokens -> Add API token** -> name `import`, role **Editor** -> copy the token.
 2. Vercel -> **Settings -> Environment Variables** -> add `SANITY_WRITE_TOKEN` = the token. Then **Redeploy**.
 3. When the new deployment is Ready, open this address in your browser (use your own secret text from step B):
    `https://pakistanironsafeworks.com/api/import-sanity?secret=YOUR_SECRET`
 4. You should see `"ok": true` and numbers for pictures and documents created.
-5. Open `/studio`: **Product**, **Category**, **Gallery photo** and **Site settings** are now filled.
+5. Open `/studio`: **Product**, **Category** and **Site settings** are now filled.
 6. **Important:** delete `SANITY_WRITE_TOKEN` in Vercel (this switches the import page off) and delete the `import` token in Sanity.
 
 Running it twice is safe: nothing is duplicated and nothing you edited is overwritten.
