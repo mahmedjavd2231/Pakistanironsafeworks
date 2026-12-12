@@ -37,6 +37,11 @@ export default defineConfig({
               .title('Site settings (logo & main picture)')
               .id('siteSettings')
               .child(S.document().schemaType('siteSettings').documentId('siteSettings')),
+            // "About page" is a single document: its photos, start year and the owner's message.
+            S.listItem()
+              .title('About page (photos & story)')
+              .id('aboutPage')
+              .child(S.document().schemaType('aboutPage').documentId('aboutPage').title('About page')),
             // Client logos: the strip under the home page hero. "+" adds a logo, ⋯ → Delete removes it.
             S.listItem()
               .title('Client logos')
@@ -48,7 +53,7 @@ export default defineConfig({
               ),
             S.divider(),
             ...S.documentTypeListItems().filter(
-              (item) => !['siteSettings', 'brandKit', 'clientLogo'].includes(item.getId() ?? '')
+              (item) => !['siteSettings', 'brandKit', 'clientLogo', 'aboutPage'].includes(item.getId() ?? '')
             ),
           ]),
     }),
