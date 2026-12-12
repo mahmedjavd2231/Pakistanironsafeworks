@@ -129,7 +129,7 @@ export async function GET(request: NextRequest) {
     }
 
     /* 2. Upload every picture used on the website (each file only once). */
-    const paths = new Set<string>(['/brand/icon.svg', '/placeholders/hero-placeholder.svg']);
+    const paths = new Set<string>(['/brand/pisw-logo.png', '/placeholders/hero-placeholder.svg']);
     for (const c of categories) if (isLocalPath(c.image)) paths.add(c.image);
     for (const p of products) for (const img of p.images) if (isLocalPath(img.src)) paths.add(img.src);
     for (const g of gallery) if (isLocalPath(g.src)) paths.add(g.src);
@@ -228,7 +228,7 @@ export async function GET(request: NextRequest) {
       docs.push({
         _id: 'siteSettings',
         _type: 'siteSettings',
-        logo: imageRef('/brand/icon.svg'),
+        logo: imageRef('/brand/pisw-logo.png'),
         heroImage: imageRef('/placeholders/hero-placeholder.svg'),
       });
     }

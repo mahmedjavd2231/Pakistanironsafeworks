@@ -6,7 +6,7 @@ import siteConfig from '@/content/site.json';
 import { Phone, MapPin, Clock, MessageSquare, ExternalLink } from 'lucide-react';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 
-export function Footer({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
+export function Footer({ logoSrc = '/brand/pisw-logo.png' }: { logoSrc?: string }) {
   const t = useTranslations('footer');
   const tNav = useTranslations('nav');
   const currentYear = new Date().getFullYear();

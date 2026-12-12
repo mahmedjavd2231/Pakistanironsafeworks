@@ -8,7 +8,7 @@ import { Menu, X, Phone, MessageSquare } from 'lucide-react';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 import siteConfig from '@/content/site.json';
 
-export function Header({ logoSrc = '/brand/icon.svg' }: { logoSrc?: string }) {
+export function Header({ logoSrc = '/brand/pisw-logo.png' }: { logoSrc?: string }) {
   const t = useTranslations('nav');
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);

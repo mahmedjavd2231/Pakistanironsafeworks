@@ -24,8 +24,11 @@ const BASE_METADATA: Metadata = {
     'Karachi manufacturer and shop of heavy-duty iron safes, fire-resistant almirahs, staff lockers and steel office furniture in Aram Bagh, Karachi. Made to your size.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://pakistanironsafeworks.com'),
   icons: {
-    icon: '/brand/favicon.svg',
-    apple: '/brand/icon.svg',
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/brand/pisw-logo.png', type: 'image/png', sizes: '512x512' },
+    ],
+    apple: '/brand/apple-touch-icon.png',
   },
   openGraph: {
     title: 'Pakistan Iron Safe Works | Karachi Safe Manufacturer & Shop',
@@ -34,9 +37,9 @@ const BASE_METADATA: Metadata = {
     siteName: 'Pakistan Iron Safe Works',
     images: [
       {
-        url: '/brand/og-default.svg',
-        width: 1200,
-        height: 630,
+        url: '/brand/pisw-logo.png',
+        width: 512,
+        height: 512,
         alt: 'Pakistan Iron Safe Works Karachi',
       },
     ],
