@@ -1,11 +1,11 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { getProducts, getProduct, getCategory, getRelatedProducts } from '@/lib/products';
 import { routing } from '@/i18n/routing';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
+import { ProductGallery } from '@/components/site/ProductGallery';
 import { ProductCard } from '@/components/site/ProductCard';
 import { Link } from '@/i18n/routing';
 import { getProductWhatsAppUrl } from '@/lib/whatsapp';
@@ -77,8 +77,9 @@ export default async function ProductDetailPage({
   const features = product.features;
   const catName = category.name;
 
-  const imageSrc = product.images[0]?.src || '/placeholders/safe-placeholder.svg';
-  const imageAlt = product.images[0]?.alt || product.name;
+  const images = product.images.length
+    ? product.images
+    : [{ src: '/placeholders/safe-placeholder.svg', alt: product.name }];
 
   const relatedProducts = await getRelatedProducts(product.slug, product.category, 3);
   const preset = productPreset(product);
@@ -107,22 +108,14 @@ export default async function ProductDetailPage({
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left Column: Image Gallery (6 cols) */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="relative aspect-[4/3] rounded-lg overflow-hidden border-2 border-steel-200 shadow-card bg-steel-50">
-            <Image
-              src={imageSrc}
-              alt={imageAlt}
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
+          <ProductGallery images={images}>
             {product.customSize && (
               <div className="absolute top-3 start-3 bg-white/95 backdrop-blur-sm text-steel-900 border border-steel-200 px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-subtle">
                 <ShieldCheck className="w-3.5 h-3.5 text-brass-600" aria-hidden="true" />
                 <span>Custom Size Available</span>
               </div>
             )}
-          </div>
+          </ProductGallery>
 
           {preset ? (
             <Link

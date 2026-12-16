@@ -95,8 +95,9 @@ export const product = defineType({
     defineField({
       name: 'images',
       title: 'Photos',
-      description: 'The first photo is the main one. Drag photos to change the order.',
+      description: 'Add as many photos as you like: drop several files here at once. The first photo is the main one; visitors slide to see the rest. Drag photos to change the order.',
       type: 'array',
+      options: { layout: 'grid' },
       group: 'photos',
       of: [
         defineArrayMember({
