@@ -1,11 +1,11 @@
 'use client';
 
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { useTranslations } from 'next-intl';
 import type { Product } from '@/lib/schema';
-import { MessageSquare, ArrowRight, ShieldCheck } from 'lucide-react';
+import { MessageSquare, ArrowRight, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getProductWhatsAppUrl } from '@/lib/whatsapp';
 
 interface ProductCardProps {
@@ -19,8 +19,26 @@ export function ProductCard({ product, headingLevel: Heading = 'h3' }: ProductCa
 
   const name = product.name;
   const shortDesc = product.short;
-  const imageSrc = product.images[0]?.src || '/placeholders/safe-placeholder.svg';
-  const imageAlt = product.images[0]?.alt || product.name;
+  const images = product.images.length
+    ? product.images
+    : [{ src: '/placeholders/safe-placeholder.svg', alt: product.name }];
+  const many = images.length > 1;
+  const href = `/products/${product.category}/${product.slug}`;
+
+  // Swipeable photos (native scroll-snap). Arrows show only when the photo is hovered.
+  const track = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const goTo = (i: number) => {
+    const el = track.current;
+    if (!el) return;
+    const next = (i + images.length) % images.length;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollTo({ left: next * el.clientWidth, behavior: still ? 'auto' : 'smooth' });
+  };
+  const onScroll = () => {
+    const el = track.current;
+    if (el && el.clientWidth) setIndex(Math.round(el.scrollLeft / el.clientWidth));
+  };
 
   return (
     <div className="group relative bg-white border border-steel-100 rounded-md shadow-card overflow-hidden transition-all duration-300 hover:shadow-elevated hover:border-steel-300 flex flex-col justify-between">
@@ -29,24 +47,57 @@ export function ProductCard({ product, headingLevel: Heading = 'h3' }: ProductCa
       <span aria-hidden="true" className="rivet-dot absolute top-2.5 right-2.5 z-10 opacity-40 group-hover:opacity-80 transition-opacity" />
 
       <div>
-        {/* Product Image Frame (4:3) */}
-        <Link
-          href={`/products/${product.category}/${product.slug}`}
-          className="block relative aspect-[4/3] w-full bg-steel-50 overflow-hidden border-b border-steel-100"
-          // Same destination as the product name link below: hide this duplicate from keyboard/screen readers.
-          tabIndex={-1}
-          aria-hidden="true"
-        >
-          <Image
-            src={imageSrc}
-            alt={imageAlt}
-            fill
-            className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          />
+        {/* Product Image Frame (4:3): swipe between photos; arrows appear on hover */}
+        <div className="group/photo relative aspect-[4/3] w-full bg-steel-50 overflow-hidden border-b border-steel-100">
+          <div
+            ref={track}
+            onScroll={onScroll}
+            className="flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {images.map((img, i) => (
+              <Link
+                key={`${img.src}-${i}`}
+                href={href}
+                // Same destination as the product name link below: hide these duplicates from keyboard/screen readers.
+                tabIndex={-1}
+                aria-hidden="true"
+                className="relative h-full w-full flex-none snap-center snap-always"
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  priority={i === 0}
+                  className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+              </Link>
+            ))}
+          </div>
+
+          {many && (
+            <>
+              <button
+                type="button"
+                onClick={() => goTo(index - 1)}
+                aria-label={t('previousPhoto')}
+                className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-steel-200 bg-white/95 text-steel-900 shadow-subtle opacity-0 transition-opacity group-hover/photo:opacity-100 focus-visible:opacity-100"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => goTo(index + 1)}
+                aria-label={t('nextPhoto')}
+                className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-steel-200 bg-white/95 text-steel-900 shadow-subtle opacity-0 transition-opacity group-hover/photo:opacity-100 focus-visible:opacity-100"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </>
+          )}
 
           {/* Badges / Chips */}
-          <div className="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap gap-1.5 z-10">
+          <div className="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap gap-1.5 z-10">
             {product.customSize && (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-white/95 text-steel-900 backdrop-blur-sm border border-steel-200 shadow-subtle">
                 <ShieldCheck className="w-3 h-3 text-brass-600" />
@@ -54,7 +105,7 @@ export function ProductCard({ product, headingLevel: Heading = 'h3' }: ProductCa
               </span>
             )}
           </div>
-        </Link>
+        </div>
 
         {/* Card Content */}
         <div className="p-4 sm:p-5">
