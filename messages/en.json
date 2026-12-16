@@ -116,6 +116,10 @@
     "specsHeading": "Specifications",
     "featuresHeading": "Key Features",
     "relatedHeading": "Related Products",
+    "photosLabel": "Product photos",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "showPhoto": "Show photo {number}",
     "customNeedCallout": "Need a different size or custom lock?",
     "customNeedLink": "Customize this model to your exact measurements"
   },
