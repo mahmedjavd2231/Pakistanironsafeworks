@@ -73,7 +73,7 @@ export function mountBuilder(root, cfg) {
       palette: ['lock', 'shelf', 'rod', 'drawer', 'drawers2', 'locker', 'lockers2', 'hidden'],
       opt: () => ({ doors: 2, hinge: 'left', partition: true, handle: 'lever', handlePos: 'middle', mirror: false,
         // Default: a small drawer on the left half and a small locker on the right half.
-        cols: { left: [{ ...B('drawer'), h: 4 }], right: [{ ...B('locker'), h: 8 }], main: [B('locker'), B('shelf'), B('drawers2'), B('shelf')] } }),
+        cols: { left: [B('shelf'), { ...B('drawer'), h: 4 }], right: [B('shelf'), { ...B('locker'), h: 8 }], main: [B('locker'), B('shelf'), B('drawers2'), B('shelf')] } }),
     },
     cabinet: {
       label: 'File Cabinet', note: 'Pull-out drawers', size: { h: [8, 80, 52], w: [4, 50, 18], d: [6, 40, 24] }, wall: .8, plinth: 2,
