@@ -16,6 +16,8 @@ import faqData from '@/content/faq.json';
 import siteConfig from '@/content/site.json';
 import heroThemes from '@/content/hero-themes.json';
 import heroSnapshot from '@/content/hero-items.json';
+import { sanityFetch } from '@/lib/sanity/fetch';
+import { HERO_SLIDES_QUERY } from '@/lib/sanity/queries';
 import type { Category, Product } from '@/lib/schema';
 import {
   MessageSquare,
@@ -36,11 +38,48 @@ const HERO_MAX_ITEMS = 12;
  * Home hero slides come from content/hero-items.json (a fixed copy). Admin edits do not change
  * the hero; to change a slide, edit that file. The middle slide is the category.
  */
-const heroItems: HeroPickerItem[] = heroSnapshot.map((item) => ({
+const snapshotHeroItems: HeroPickerItem[] = heroSnapshot.map((item) => ({
   ...item,
   cutout: item.cutout ?? undefined,
   whatsappUrl: getProductWhatsAppUrl(item.name, `${siteConfig.url}${item.href}`),
 }));
+
+interface RawHeroSlide {
+  name: string;
+  category?: string;
+  short?: string;
+  href: string;
+  src?: string;
+  alt?: string;
+  cutout?: string;
+}
+
+/**
+ * Hero slides from the admin page "Home hero slides". If the admin has not added any slide yet,
+ * the fixed copy in content/hero-items.json is used.
+ */
+async function getHeroItems(): Promise<HeroPickerItem[]> {
+  let slides: RawHeroSlide[] = [];
+  try {
+    const raw = await sanityFetch<{ slides?: RawHeroSlide[] } | null>(HERO_SLIDES_QUERY);
+    slides = (raw?.slides ?? []).filter((x) => x.src && x.href && x.name);
+  } catch {
+    slides = [];
+  }
+  if (slides.length === 0) return snapshotHeroItems;
+  return slides.map((x, i): HeroPickerItem => ({
+    slug: `slide-${i}`,
+    href: x.href,
+    name: x.name,
+    category: x.category ?? '',
+    short: x.short ?? '',
+    features: [],
+    image: { src: x.src ?? '', alt: x.alt ?? x.name },
+    cutout: x.cutout ?? undefined,
+    featured: false,
+    whatsappUrl: getProductWhatsAppUrl(x.name, `${siteConfig.url}${x.href}`),
+  }));
+}
 
 export default async function HomePage({
   params,
@@ -49,6 +88,7 @@ export default async function HomePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const heroItems = await getHeroItems();
 
   const t = await getTranslations('home');
   const tHero = await getTranslations('hero');

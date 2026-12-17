@@ -64,6 +64,16 @@ export const CLIENT_LOGOS_QUERY = `*[_type == "clientLogo" && defined(logo.asset
 }`;
 
 /** Single "About page" document: photos, start year and the owner's message. */
+/** Home hero slides (one document). Empty until the admin adds slides. */
+export const HERO_SLIDES_QUERY = `*[_id == "heroSlides"][0]{
+  "slides": slides[]{
+    name, category, short, href,
+    "src": photo.asset->url,
+    "alt": coalesce(photo.alt, name),
+    "cutout": cutout.asset->url
+  }
+}`;
+
 export const ABOUT_QUERY = `*[_id == "aboutPage"][0]{
   "heroPhoto": heroPhoto.asset->url,
   "heroAlt": heroPhoto.alt,

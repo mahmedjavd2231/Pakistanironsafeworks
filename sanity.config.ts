@@ -42,6 +42,11 @@ export default defineConfig({
               .title('About page (photos & story)')
               .id('aboutPage')
               .child(S.document().schemaType('aboutPage').documentId('aboutPage').title('About page')),
+            // Home hero slides: the big product picker on the home page. Add, remove or reorder slides here.
+            S.listItem()
+              .title('Home hero slides (photos)')
+              .id('heroSlides')
+              .child(S.document().schemaType('heroSlides').documentId('heroSlides').title('Home hero slides')),
             // Client logos: the strip under the home page hero. "+" adds a logo, ⋯ → Delete removes it.
             S.listItem()
               .title('Client logos')
@@ -53,7 +58,7 @@ export default defineConfig({
               ),
             S.divider(),
             ...S.documentTypeListItems().filter(
-              (item) => !['siteSettings', 'brandKit', 'clientLogo', 'aboutPage'].includes(item.getId() ?? '')
+              (item) => !['siteSettings', 'brandKit', 'clientLogo', 'aboutPage', 'heroSlides'].includes(item.getId() ?? '')
             ),
           ]),
     }),
