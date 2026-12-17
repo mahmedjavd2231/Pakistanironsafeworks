@@ -93,7 +93,7 @@ export function mountBuilder(root, cfg) {
       label: 'Office Table', note: 'Steel desk', size: { h: [18, 50, 30], w: [18, 120, 54], d: [12, 60, 30] },
       locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey', weights: { drawer: 1, deep: 1.8, hidden: .55 },
       sizes: { drawer: [4, 6, 8], deep: [10, 12, 14], cubby: [6, 8, 10], hidden: [2, 3, 4] },
-      palette: ['lock', 'drawer', 'locker', 'deep', 'cubby', 'hidden', 'keyboard'],
+      palette: ['lock', 'drawer', 'locker', 'deep', 'cubby', 'shelf', 'hidden', 'keyboard'],
       opt: () => ({ cols: { left: [], centre: [B('hidden')], right: [B('drawer', true), B('drawer'), B('deep')] }, legs: 'panel', top: 'wood', modesty: true, cable: true }),
     },
   };
@@ -110,7 +110,7 @@ export function mountBuilder(root, cfg) {
       case 'table': {
         const ped = ['drawer', 'locker', 'deep', 'cubby', 'hidden'];
         return [col('left', 'Left pedestal', { accepts: ped, max: 4, empty: 'Empty = legs' }),
-          col('centre', 'Under top', { accepts: ['drawer', 'hidden', 'keyboard'], max: 2, empty: 'Plain rail', noSize: true }),
+          col('centre', 'Under top', { accepts: ['drawer', 'shelf', 'hidden', 'keyboard'], max: 2, empty: 'Plain rail', noSize: true }),
           col('right', 'Right pedestal', { accepts: ped, max: 4, empty: 'Empty = legs' })];
       }
       case 'cabinet': return [col('main', 'Drawers', { max: 7 })];
