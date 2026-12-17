@@ -94,7 +94,7 @@ export function mountBuilder(root, cfg) {
       locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey', weights: { drawer: 1, deep: 1.8, hidden: .55 },
       sizes: { drawer: [4, 6, 8], deep: [10, 12, 14], cubby: [6, 8, 10], hidden: [2, 3, 4] },
       palette: ['lock', 'drawer', 'locker', 'deep', 'cubby', 'shelf', 'hidden', 'keyboard'],
-      opt: () => ({ cols: { left: [], centre: [B('hidden')], right: [B('drawer', true), B('drawer'), B('deep'), B('shelf')] }, legs: 'panel', top: 'wood', modesty: true, cable: true }),
+      opt: () => ({ cols: { left: [], centre: [B('shelf')], right: [B('drawer', true), B('drawer'), B('deep'), B('shelf')] }, legs: 'panel', top: 'wood', modesty: true, cable: true }),
     },
   };
   const wt = (k) => (TYPES[state.type].weights || {})[k] ?? KIND[k].w;
@@ -298,16 +298,19 @@ export function mountBuilder(root, cfg) {
     const split = !isSafe && o.partition;
     if (split) box(model, 0, (I.y0 + I.y1) / 2, zc, .7, ih, id - .2, { c: ic, cls: 'inner' });
     // "No, one space" + kit: a small drawer (left half) and a small locker (right half) fill the bottom band.
-    const kh = !split && o.lowerKit ? 12 : 0;
+    // Kit (one space): a drawer on the left half and a locker on the right half, placed right above the first 2-drawers row.
+    const kitAt = !split && o.lowerKit ? o.cols.main.findIndex((b) => b.k === 'drawers2') : -1;
     for (const [key, x0, x1] of split ? [['left', I.x0, -.35], ['right', .35, I.x1]] : [['main', I.x0, I.x1]]) {
-      stack(o.cols[key], key, I.y0 + kh, I.y1,
-        (b, y0, y1, part) => cupboardPart(b, x0, x1, y0 + .45, y1 - .45, I, part, c, ic),
+      stack(o.cols[key], key, I.y0, I.y1,
+        (b, y0, y1, part, i) => {
+          if (i === kitAt) {
+            const kt = y0 - 7;
+            cupboardPart({ k: 'drawer', lock: false, secret: false }, I.x0, -.35, kt + .45, y0 - .45, I, 'kit-drawer', c, ic);
+            cupboardPart({ k: 'locker', lock: true, secret: false }, .35, I.x1, kt + .45, y0 - .45, I, 'kit-locker', c, ic);
+          }
+          cupboardPart(b, x0, x1, y0 + .45, y1 - .45, I, part, c, ic);
+        },
         (y, part) => box(model, (x0 + x1) / 2, y, zc - .3, x1 - x0 - .1, .6, id - .8, { c: ic, cls: 'inner', part }));
-    }
-    if (kh) {
-      cupboardPart({ k: 'drawer', lock: false, secret: false }, I.x0, -.35, I.y0 + .45, I.y0 + kh - .45, I, 'kit-drawer', c, ic);
-      cupboardPart({ k: 'locker', lock: false, secret: false }, .35, I.x1, I.y0 + .45, I.y0 + kh - .45, I, 'kit-locker', c, ic);
-      box(model, 0, I.y0 + kh, zc - .3, iw - .1, .6, id - .8, { c: ic, cls: 'inner', part: 'kit-plate' });
     }
     if (o.tray) box(model, 0, I.y1 - 1, zc, iw * .6, 1.6, id * .6, { c: '#7d1f2a', cls: 'inner', part: 'tray' });
     if (o.falseBack) box(model, 0, (I.y0 + I.y1) / 2, I.z0 + .9, iw * .7, ih * .35, 1.2, { c: ic, cls: 'secret', part: 'falseBack' });
