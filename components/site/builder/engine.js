@@ -72,8 +72,8 @@ export function mountBuilder(root, cfg) {
       locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey',
       palette: ['lock', 'shelf', 'rod', 'drawer', 'drawers2', 'locker', 'lockers2', 'hidden'],
       opt: () => ({ doors: 2, hinge: 'left', partition: true, handle: 'lever', handlePos: 'middle', mirror: false,
-        // Default: a small drawer and a small locker on the left half; the right half is left empty.
-        cols: { left: [{ ...B('drawer'), h: 4 }, { ...B('locker'), h: 8 }], right: [], main: [B('locker'), B('shelf'), B('drawers2'), B('shelf')] } }),
+        // Default: a small drawer on the left half and a small locker on the right half.
+        cols: { left: [{ ...B('drawer'), h: 4 }], right: [{ ...B('locker'), h: 8 }], main: [B('locker'), B('shelf'), B('drawers2'), B('shelf')] } }),
     },
     cabinet: {
       label: 'File Cabinet', note: 'Pull-out drawers', size: { h: [8, 80, 52], w: [4, 50, 18], d: [6, 40, 24] }, wall: .8, plinth: 2,
@@ -94,7 +94,7 @@ export function mountBuilder(root, cfg) {
       locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey', weights: { drawer: 1, deep: 1.8, hidden: .55 },
       sizes: { drawer: [4, 6, 8], deep: [10, 12, 14], cubby: [6, 8, 10], hidden: [2, 3, 4] },
       palette: ['lock', 'drawer', 'locker', 'deep', 'cubby', 'shelf', 'hidden', 'keyboard'],
-      opt: () => ({ cols: { left: [], centre: [B('hidden')], right: [B('drawer', true), B('drawer'), B('deep')] }, legs: 'panel', top: 'wood', modesty: true, cable: true }),
+      opt: () => ({ cols: { left: [], centre: [B('hidden')], right: [B('drawer', true), B('drawer'), B('deep'), B('shelf')] }, legs: 'panel', top: 'wood', modesty: true, cable: true }),
     },
   };
   const wt = (k) => (TYPES[state.type].weights || {})[k] ?? KIND[k].w;
@@ -433,6 +433,7 @@ export function mountBuilder(root, cfg) {
       stack(o.cols[s], s, y0, y0 + ph, (b, a, z, part) => {
         const dh = z - a, cy = (a + z) / 2;
         if (b.k === 'cubby') { box(model, px, z - .3, -1, pw - .6, .5, D - 4, { c: ic, cls: 'inner', part }); return; }
+        if (b.k === 'shelf') { box(model, px, z - .4, -1, pw - .6, .8, D - 4, { c, cls: 'skin', part }); return; }
         if (b.k === 'hidden') { secretDrawer(model, px, cy, D / 2 - 1.3, pw - .4, dh - .3, D - 6, c, ic, part); return; }
         drawer(model, px, cy, D / 2 - 1.3, pw - .4, dh - .3, D - 5, c, ic, (D - 5) * .65, part, drawerFront(b.lock, b.k === 'deep'));
       });
@@ -448,7 +449,7 @@ export function mountBuilder(root, cfg) {
       box(model, leftEdge + (span - sw) / 4, ry, zr, (span - sw) / 2, railH, .6, { c, cls: 'skin' });
       box(model, rightEdge - (span - sw) / 4, ry, zr, (span - sw) / 2, railH, .6, { c, cls: 'skin' });
       if (rail.k === 'hidden') secretDrawer(model, mid, ry, zr, sw, railH, D * .55, c, ic, part);
-      else drawer(model, mid, ry, zr, sw, railH, D * .55, c, ic, D * .4, part, drawerFront(rail.lock));
+      else if (rail.k === 'shelf') box(model, mid, yTop + topT + .5, zr, sw, .8, D * .55, { c: ic, cls: 'inner', part }); else drawer(model, mid, ry, zr, sw, railH, D * .55, c, ic, D * .4, part, drawerFront(rail.lock));
     } else box(model, mid, ry, zr, span, railH, .6, { c, cls: 'skin' });
     const ki = list.findIndex((b) => b.k === 'keyboard');
     if (ki >= 0) drawer(model, mid, yTop + topT + railH + 1.2, D / 2 - 1.6, Math.min(26, span * .7), 1.2, D * .5, '#2b2f2d', ic, D * .4, `sec-centre-${ki}`, null);
@@ -739,6 +740,11 @@ export function mountBuilder(root, cfg) {
     if (state.type === 'almirah') {
       const c = card('Doors & handle');
       if (!o.partition) seg(c, 'Doors', o.doors, [[1, 'Single'], [2, 'Double']], pick('doors'));
+      if (!o.partition) check(c, 'Small drawer + small locker', 'Added to the lower half, inside', !!o.lowerKit, (v) => {
+        const isKit = (b) => (b.k === 'drawer' && b.h === 4) || (b.k === 'locker' && b.h === 8);
+        o.lowerKit = v; o.cols.main = o.cols.main.filter((b) => !isKit(b)).concat(v ? [{ ...B('drawer'), h: 4 }, { ...B('locker'), h: 8 }] : []);
+        state.sel = null; refresh('cards');
+      });
       if (o.doors === 1) seg(c, 'Hinges on', o.hinge, [['left', 'Left'], ['right', 'Right']], pick('hinge'));
       seg(c, 'Handle', o.handle, [['lever', 'Lever'], ['bar', 'Bar'], ['recessed', 'Recessed']], pick('handle'));
       seg(c, 'Handle height', o.handlePos, [['upper', 'Upper'], ['middle', 'Middle'], ['lower', 'Lower']], pick('handlePos'));
