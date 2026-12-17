@@ -300,17 +300,17 @@ export function mountBuilder(root, cfg) {
     // Kit ("No, one space" only): a separate bottom band with two small drawers stacked on the left half and a small locker on the right half.
     const kh = !split && o.lowerKit ? 9.2 : 0;
     for (const [key, x0, x1] of split ? [['left', I.x0, -.35], ['right', .35, I.x1]] : [['main', I.x0, I.x1]]) {
-      stack(o.cols[key], key, I.y0, I.y1 - kh,
+      stack(o.cols[key], key, I.y0 + kh, I.y1,
         (b, y0, y1, part) => cupboardPart(b, x0, x1, y0 + .45, y1 - .45, I, part, c, ic),
         (y, part) => box(model, (x0 + x1) / 2, y, zc - .3, x1 - x0 - .1, .6, id - .8, { c: ic, cls: 'inner', part }));
     }
     if (kh) {
-      const kb = I.y1 - kh;
-      box(model, 0, I.y1 - .6, zc - .3, iw - .1, .6, id - .8, { c: ic, cls: 'inner', part: 'kit-base' });
+      // Placed at the top of the inside, above the other parts.
+      const kb = I.y0;
       cupboardPart({ k: 'drawer', lock: false, secret: false }, I.x0, -.35, kb + .45, kb + 3.9, I, 'kit-drawer-1', c, ic);
       cupboardPart({ k: 'drawer', lock: false, secret: false }, I.x0, -.35, kb + 4.1, kb + 7.8, I, 'kit-drawer-2', c, ic);
       cupboardPart({ k: 'locker', lock: true, secret: false }, .35, I.x1, kb + .45, kb + 7.8, I, 'kit-locker', c, ic);
-      box(model, 0, kb, zc - .3, iw - .1, .6, id - .8, { c: ic, cls: 'inner', part: 'kit-plate' });
+      box(model, 0, kb + kh, zc - .3, iw - .1, .6, id - .8, { c: ic, cls: 'inner', part: 'kit-plate' });
     }
     if (o.tray) box(model, 0, I.y1 - 1, zc, iw * .6, 1.6, id * .6, { c: '#7d1f2a', cls: 'inner', part: 'tray' });
     if (o.falseBack) box(model, 0, (I.y0 + I.y1) / 2, I.z0 + .9, iw * .7, ih * .35, 1.2, { c: ic, cls: 'secret', part: 'falseBack' });
