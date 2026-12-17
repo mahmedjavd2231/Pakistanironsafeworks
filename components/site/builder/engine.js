@@ -297,10 +297,17 @@ export function mountBuilder(root, cfg) {
     box(model, 0, (I.y0 + I.y1) / 2, I.z0 + .15, iw, ih, .3, { c: ic, cls: 'inner' });
     const split = !isSafe && o.partition;
     if (split) box(model, 0, (I.y0 + I.y1) / 2, zc, .7, ih, id - .2, { c: ic, cls: 'inner' });
+    // "No, one space" + kit: a small drawer (left half) and a small locker (right half) fill the bottom band.
+    const kh = !split && o.lowerKit ? 12 : 0;
     for (const [key, x0, x1] of split ? [['left', I.x0, -.35], ['right', .35, I.x1]] : [['main', I.x0, I.x1]]) {
-      stack(o.cols[key], key, I.y0, I.y1,
+      stack(o.cols[key], key, I.y0 + kh, I.y1,
         (b, y0, y1, part) => cupboardPart(b, x0, x1, y0 + .45, y1 - .45, I, part, c, ic),
         (y, part) => box(model, (x0 + x1) / 2, y, zc - .3, x1 - x0 - .1, .6, id - .8, { c: ic, cls: 'inner', part }));
+    }
+    if (kh) {
+      cupboardPart({ k: 'drawer', lock: false, secret: false }, I.x0, -.35, I.y0 + .45, I.y0 + kh - .45, I, 'kit-drawer', c, ic);
+      cupboardPart({ k: 'locker', lock: false, secret: false }, .35, I.x1, I.y0 + .45, I.y0 + kh - .45, I, 'kit-locker', c, ic);
+      box(model, 0, I.y0 + kh, zc - .3, iw - .1, .6, id - .8, { c: ic, cls: 'inner', part: 'kit-plate' });
     }
     if (o.tray) box(model, 0, I.y1 - 1, zc, iw * .6, 1.6, id * .6, { c: '#7d1f2a', cls: 'inner', part: 'tray' });
     if (o.falseBack) box(model, 0, (I.y0 + I.y1) / 2, I.z0 + .9, iw * .7, ih * .35, 1.2, { c: ic, cls: 'secret', part: 'falseBack' });
@@ -740,10 +747,8 @@ export function mountBuilder(root, cfg) {
     if (state.type === 'almirah') {
       const c = card('Doors & handle');
       if (!o.partition) seg(c, 'Doors', o.doors, [[1, 'Single'], [2, 'Double']], pick('doors'));
-      if (!o.partition) check(c, 'Small drawer + small locker', 'Added to the lower half, inside', !!o.lowerKit, (v) => {
-        const isKit = (b) => (b.k === 'drawer' && b.h === 4) || (b.k === 'locker' && b.h === 8);
-        o.lowerKit = v; o.cols.main = o.cols.main.filter((b) => !isKit(b)).concat(v ? [{ ...B('drawer'), h: 4 }, { ...B('locker'), h: 8 }] : []);
-        state.sel = null; refresh('cards');
+      if (!o.partition) check(c, 'Small drawer + small locker', 'Drawer on left half, locker on right half, at the bottom', !!o.lowerKit, (v) => {
+        o.lowerKit = v; state.sel = null; refresh('cards');
       });
       if (o.doors === 1) seg(c, 'Hinges on', o.hinge, [['left', 'Left'], ['right', 'Right']], pick('hinge'));
       seg(c, 'Handle', o.handle, [['lever', 'Lever'], ['bar', 'Bar'], ['recessed', 'Recessed']], pick('handle'));
