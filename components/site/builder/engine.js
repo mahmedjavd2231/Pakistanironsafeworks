@@ -293,7 +293,7 @@ export function mountBuilder(root, cfg) {
         const ld = id * .8, lz = I.z0 + ld / 2 + .4;
         box(model, x, cy, lz, cw, h, ld, { c: ic, skip: ['front'], cls: 'inner', part });
         if (b.secret) { const sh = Math.min(3, h * .28); secretDrawer(model, x, cy + h / 2 - sh / 2 - .15, lz + ld / 2 - .2, cw - .5, sh, ld - .6, ic, ic, part); }
-        door(model, x - cw / 2, cy, lz + ld / 2, cw, h, .6, 'left', part, 100, { c, front: (f) => { put(f, 'handle', { right: '8%', top: '38%', width: '5%', minWidth: '3px', height: '24%' }); if (b.lock) lockAt(f, smallLock(), 70, 50, 12); } });
+        { const dg = door(model, x - cw / 2, cy, lz + ld / 2, cw, h, .6, 'left', part, 100, { c, front: (f) => { put(f, 'handle', { right: '8%', top: '38%', width: '5%', minWidth: '3px', height: '24%' }); if (b.lock) lockAt(f, smallLock(), 70, 50, 12); } }); if (b.door) dg.dataset.door = b.door; }
       }
     }
   }
@@ -390,7 +390,7 @@ export function mountBuilder(root, cfg) {
           put(f, 'handle', { right: '9%', top: big ? '36%' : '40%', width: '6%', minWidth: '3px', height: big ? '12%' : '18%' });
           if (b.lock) lockAt(f, smallLock(), 70, big ? 47 : 52, state.lock === 'key' ? 16 : 14);
         } });
-        g.dataset.openIdx = String(idx++); g.dataset.big = b.secret || big ? '1' : '';
+        g.dataset.openIdx = String(idx++); g.dataset.big = b.secret || big ? '1' : ''; if (b.door) g.dataset.door = b.door;
       }, (y, part) => box(model, cx, y, zc, cw - .2, .5, id, { c, cls: 'inner', part }));
     }
   }
@@ -486,6 +486,7 @@ export function mountBuilder(root, cfg) {
     model.querySelectorAll('.door-grp').forEach((g) => {
       let o = open;
       if (open && g.dataset.openIdx !== undefined && !g.dataset.big) o = (+g.dataset.openIdx % 2) === 0;
+      if (g.dataset.door) o = g.dataset.door === 'open';
       g.style.transform = g.dataset.base + ` rotateY(${o ? g.dataset.open : 0}deg)`;
     });
     model.querySelectorAll('.slide-grp').forEach((g) => {
@@ -657,6 +658,7 @@ export function mountBuilder(root, cfg) {
       if (hs.scaled) el('p', 'warn', box).textContent = 'The sizes you chose do not add up to the inside height, so they were adjusted to fit. Set one part to Auto to fill the gap exactly.';
     }
     if (kd.lockable) seg(box, 'Lock', b.lock ? 'yes' : 'no', [['no', 'No lock'], ['yes', `With ${LOCK_NAMES[state.lock].toLowerCase()}`]], (v) => { b.lock = v === 'yes'; refresh('cards'); });
+    if (kd.lock && !kd.tool && b.k !== 'kit') seg(box, 'Door', b.door || 'auto', [['auto', 'Follows Open / Closed'], ['open', 'Always open'], ['closed', 'Always closed']], (v) => { b.door = v === 'auto' ? undefined : v; refresh('cards'); });
     if (kd.secretable) check(box, 'Hidden compartment in the bottom', 'A secret tray under the locker floor. Glows gold in X-ray.', b.secret, (v) => { b.secret = v; if (v) state.view = 'xray'; refresh('cards'); });
     const acts = el('div', 'insp-acts', box);
     const mv = (j) => { [list[sel.i], list[j]] = [list[j], list[sel.i]]; state.sel = { col: sel.col, i: j }; refresh('cards'); };
