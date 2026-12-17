@@ -280,7 +280,7 @@ export function mountBuilder(root, cfg) {
       const mx = (x0 + x1) / 2, ym = (y0 + y1) / 2;
       cupboardPart({ k: 'drawer', lock: false }, x0, mx, y0, ym - .2, I, part, c, ic);
       cupboardPart({ k: 'drawer', lock: false }, x0, mx, ym + .2, y1, I, part, c, ic);
-      cupboardPart({ k: 'locker', lock: true }, mx, x1, y0, y1, I, part, c, ic);
+      cupboardPart({ k: 'locker', lock: true, door: b.door }, mx, x1, y0, y1, I, part, c, ic);
       return;
     }
     if (b.k === 'rod') { box(model, (x0 + x1) / 2, y0 + 1.6, zc, w - .3, .8, .8, { c: '#a4acaa', part }); return; }
@@ -658,7 +658,7 @@ export function mountBuilder(root, cfg) {
       if (hs.scaled) el('p', 'warn', box).textContent = 'The sizes you chose do not add up to the inside height, so they were adjusted to fit. Set one part to Auto to fill the gap exactly.';
     }
     if (kd.lockable) seg(box, 'Lock', b.lock ? 'yes' : 'no', [['no', 'No lock'], ['yes', `With ${LOCK_NAMES[state.lock].toLowerCase()}`]], (v) => { b.lock = v === 'yes'; refresh('cards'); });
-    if (kd.lock && !kd.tool && b.k !== 'kit') seg(box, 'Door', b.door || 'auto', [['auto', 'Follows Open / Closed'], ['open', 'Always open'], ['closed', 'Always closed']], (v) => { b.door = v === 'auto' ? undefined : v; refresh('cards'); });
+    if ((kd.lock && !kd.tool) || b.k === 'kit') seg(box, 'Door', b.door || 'auto', [['auto', 'Follows Open / Closed'], ['open', 'Always open'], ['closed', 'Always closed']], (v) => { b.door = v === 'auto' ? undefined : v; refresh('cards'); });
     if (kd.secretable) check(box, 'Hidden compartment in the bottom', 'A secret tray under the locker floor. Glows gold in X-ray.', b.secret, (v) => { b.secret = v; if (v) state.view = 'xray'; refresh('cards'); });
     const acts = el('div', 'insp-acts', box);
     const mv = (j) => { [list[sel.i], list[j]] = [list[j], list[sel.i]]; state.sel = { col: sel.col, i: j }; refresh('cards'); };
