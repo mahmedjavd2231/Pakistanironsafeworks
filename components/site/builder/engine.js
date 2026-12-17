@@ -79,7 +79,7 @@ export function mountBuilder(root, cfg) {
       label: 'File Cabinet', note: 'Pull-out drawers', size: { h: [16, 60, 52], w: [8, 36, 18], d: [10, 28, 24] }, wall: .8, plinth: 2,
       locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey', weights: { hidden: .45 },
       sizes: { drawer: [8, 11, 14], deep: [14, 17, 20], shallow: [4, 6, 8], hidden: [2, 3, 4] },
-      palette: ['lock', 'drawer', 'deep', 'shallow', 'hidden'],
+      palette: ['lock', 'drawer', 'locker', 'deep', 'shallow', 'hidden'],
       opt: () => ({ cols: { main: fill(4, 'drawer', true) }, handle: 'oval', central: false, lockPlace: 'above', keys: true, labels: true }),
     },
     lockers: {
@@ -93,7 +93,7 @@ export function mountBuilder(root, cfg) {
       label: 'Office Table', note: 'Steel desk', size: { h: [28, 34, 30], w: [36, 84, 54], d: [22, 40, 30] },
       locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey', weights: { drawer: 1, deep: 1.8, hidden: .55 },
       sizes: { drawer: [4, 6, 8], deep: [10, 12, 14], cubby: [6, 8, 10], hidden: [2, 3, 4] },
-      palette: ['lock', 'drawer', 'deep', 'cubby', 'hidden', 'keyboard'],
+      palette: ['lock', 'drawer', 'locker', 'deep', 'cubby', 'hidden', 'keyboard'],
       opt: () => ({ cols: { left: [], centre: [B('hidden')], right: [B('drawer', true), B('drawer'), B('deep')] }, legs: 'panel', top: 'wood', modesty: true, cable: true }),
     },
   };
@@ -108,7 +108,7 @@ export function mountBuilder(root, cfg) {
       case 'almirah': return o.partition ? [col('left', 'Left side'), col('right', 'Right side')] : [col('main', 'Inside')];
       case 'lockers': return Array.from({ length: o.ncols }, (_, i) => col('c' + i, 'Column ' + (i + 1)));
       case 'table': {
-        const ped = ['drawer', 'deep', 'cubby', 'hidden'];
+        const ped = ['drawer', 'locker', 'deep', 'cubby', 'hidden'];
         return [col('left', 'Left pedestal', { accepts: ped, max: 4, empty: 'Empty = legs' }),
           col('centre', 'Under top', { accepts: ['drawer', 'hidden', 'keyboard'], max: 2, empty: 'Plain rail', noSize: true }),
           col('right', 'Right pedestal', { accepts: ped, max: 4, empty: 'Empty = legs' })];
