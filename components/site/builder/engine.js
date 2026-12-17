@@ -60,7 +60,7 @@ export function mountBuilder(root, cfg) {
 
   const TYPES = {
     safe: {
-      label: 'Iron Safe', note: 'Lever + locks', size: { h: [14, 60, 36], w: [12, 40, 24], d: [12, 30, 20] }, wall: 2.2, door: 3.2, plinth: 2,
+      label: 'Iron Safe', note: 'Lever + locks', size: { h: [6, 100, 36], w: [6, 60, 24], d: [6, 50, 20] }, wall: 2.2, door: 3.2, plinth: 2,
       locks: ['key', 'dial', 'digital'], lock: 'key', colour: 'Classic beige',
       sizes: { drawer: [3, 4, 6], drawers2: [3, 4, 6], locker: [6, 9, 12], lockers2: [6, 9, 12], shelf: [5, 8, 12], hidden: [2, 3, 4] },
       palette: ['key', 'dial', 'digital', 'lever', 'shelf', 'drawer', 'drawers2', 'locker', 'lockers2', 'hidden'],
@@ -68,7 +68,7 @@ export function mountBuilder(root, cfg) {
         cols: { main: [B('locker'), B('shelf'), B('drawer'), B('shelf')] }, tray: false, falseBack: false }),
     },
     almirah: {
-      label: 'Almirah', note: 'Tall cupboard', size: { h: [60, 84, 78], w: [24, 54, 36], d: [18, 26, 20] }, wall: .9, door: 1.1, plinth: 3,
+      label: 'Almirah', note: 'Tall cupboard', size: { h: [30, 120, 78], w: [12, 72, 36], d: [10, 40, 20] }, wall: .9, door: 1.1, plinth: 3,
       locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey',
       palette: ['lock', 'shelf', 'rod', 'drawer', 'drawers2', 'locker', 'lockers2', 'hidden'],
       opt: () => ({ doors: 2, hinge: 'left', partition: true, handle: 'lever', handlePos: 'middle', mirror: false,
@@ -76,21 +76,21 @@ export function mountBuilder(root, cfg) {
         cols: { left: [{ ...B('drawer'), h: 4 }, { ...B('locker'), h: 8 }], right: [], main: [B('locker'), B('shelf'), B('drawers2'), B('shelf')] } }),
     },
     cabinet: {
-      label: 'File Cabinet', note: 'Pull-out drawers', size: { h: [16, 60, 52], w: [8, 36, 18], d: [10, 28, 24] }, wall: .8, plinth: 2,
+      label: 'File Cabinet', note: 'Pull-out drawers', size: { h: [8, 80, 52], w: [4, 50, 18], d: [6, 40, 24] }, wall: .8, plinth: 2,
       locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey', weights: { hidden: .45 },
       sizes: { drawer: [8, 11, 14], deep: [14, 17, 20], shallow: [4, 6, 8], hidden: [2, 3, 4] },
       palette: ['lock', 'drawer', 'locker', 'deep', 'shallow', 'hidden'],
       opt: () => ({ cols: { main: fill(4, 'drawer', true) }, handle: 'oval', central: false, lockPlace: 'above', keys: true, labels: true }),
     },
     lockers: {
-      label: 'Staff Lockers', note: 'Multi-door unit', size: { h: [48, 78, 72], w: [12, 72, 36], d: [15, 22, 18] }, wall: .8, plinth: 3,
+      label: 'Staff Lockers', note: 'Multi-door unit', size: { h: [24, 120, 72], w: [6, 96, 36], d: [8, 36, 18] }, wall: .8, plinth: 3,
       locks: ['key', 'digital', 'dial', 'hasp'], lock: 'key', colour: 'Steel grey', weights: { locker: 1, drawer: .5, hidden: .45 },
       sizes: { locker: [12, 16, 20], big: [24, 30, 36], drawer: [5, 7, 9], hidden: [3, 4, 6] },
       palette: ['lock', 'locker', 'big', 'drawer', 'hidden'],
       opt: () => ({ ncols: 3, cols: { c0: fill(4, 'locker'), c1: fill(4, 'locker'), c2: fill(4, 'locker') }, shelfInside: true, vents: true, plates: true }),
     },
     table: {
-      label: 'Office Table', note: 'Steel desk', size: { h: [28, 34, 30], w: [36, 84, 54], d: [22, 40, 30] },
+      label: 'Office Table', note: 'Steel desk', size: { h: [18, 50, 30], w: [18, 120, 54], d: [12, 60, 30] },
       locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey', weights: { drawer: 1, deep: 1.8, hidden: .55 },
       sizes: { drawer: [4, 6, 8], deep: [10, 12, 14], cubby: [6, 8, 10], hidden: [2, 3, 4] },
       palette: ['lock', 'drawer', 'locker', 'deep', 'cubby', 'hidden', 'keyboard'],
