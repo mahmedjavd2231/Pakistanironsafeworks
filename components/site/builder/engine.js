@@ -108,7 +108,7 @@ export function mountBuilder(root, cfg) {
       case 'almirah': return o.partition ? [col('left', 'Left side'), col('right', 'Right side')] : [col('main', 'Inside')];
       case 'lockers': return Array.from({ length: o.ncols }, (_, i) => col('c' + i, 'Column ' + (i + 1)));
       case 'table': {
-        const ped = ['drawer', 'locker', 'deep', 'cubby', 'hidden'];
+        const ped = ['drawer', 'locker', 'deep', 'cubby', 'shelf', 'hidden'];
         return [col('left', 'Left pedestal', { accepts: ped, max: 4, empty: 'Empty = legs' }),
           col('centre', 'Under top', { accepts: ['drawer', 'shelf', 'hidden', 'keyboard'], max: 2, empty: 'Plain rail', noSize: true }),
           col('right', 'Right pedestal', { accepts: ped, max: 4, empty: 'Empty = legs' })];
