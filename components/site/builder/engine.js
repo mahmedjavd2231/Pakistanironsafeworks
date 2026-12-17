@@ -275,7 +275,14 @@ export function mountBuilder(root, cfg) {
   function cupboardPart(b, x0, x1, y0, y1, I, part, c, ic) {
     const w = x1 - x0, h = y1 - y0, cy = (y0 + y1) / 2, id = I.z1 - I.z0, zc = (I.z0 + I.z1) / 2;
     if (b.k === 'shelf') return;
-    if (b.k === 'kit') { const mx = (x0 + x1) / 2; cupboardPart({ k: 'drawer', lock: false }, x0, mx, y0, y1, I, part, c, ic); cupboardPart({ k: 'locker', lock: true }, mx, x1, y0, y1, I, part, c, ic); return; }
+    if (b.k === 'kit') {
+      // Left half: two drawers stacked. Right half: one locker.
+      const mx = (x0 + x1) / 2, ym = (y0 + y1) / 2;
+      cupboardPart({ k: 'drawer', lock: false }, x0, mx, y0, ym - .2, I, part, c, ic);
+      cupboardPart({ k: 'drawer', lock: false }, x0, mx, ym + .2, y1, I, part, c, ic);
+      cupboardPart({ k: 'locker', lock: true }, mx, x1, y0, y1, I, part, c, ic);
+      return;
+    }
     if (b.k === 'rod') { box(model, (x0 + x1) / 2, y0 + 1.6, zc, w - .3, .8, .8, { c: '#a4acaa', part }); return; }
     if (b.k === 'hidden') { secretDrawer(model, (x0 + x1) / 2, cy, I.z1 - .4, w - .3, h, id - .8, ic, ic, part); return; }
     const n = b.k.endsWith('2') ? 2 : 1, gap = .35, cw = (w - gap * (n + 1)) / n;
