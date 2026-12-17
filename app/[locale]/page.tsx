@@ -15,7 +15,7 @@ import { HeroPicker, type HeroPickerItem, type HeroTheme } from '@/components/si
 import faqData from '@/content/faq.json';
 import siteConfig from '@/content/site.json';
 import heroThemes from '@/content/hero-themes.json';
-import heroPickerConfig from '@/content/hero-picker.json';
+import heroSnapshot from '@/content/hero-items.json';
 import type { Category, Product } from '@/lib/schema';
 import {
   MessageSquare,
@@ -32,67 +32,15 @@ import {
 
 const HERO_MAX_ITEMS = 12;
 
-/** Transparent product image for the hero, if one exists (content/hero-picker.json `cutouts`). */
-function cutoutFor(slug: string): string | undefined {
-  return (heroPickerConfig.cutouts as Record<string, string>)[slug];
-}
-
 /**
- * Products for the home page hero: ones with a real photo (featured first), up to 12.
- * Products listed in content/hero-picker.json `excludeProducts` are left out, and the
- * `middleCategory` (if set) is added as one slide in the middle, linking to its category page.
- * Falls back to all products (placeholder drawings) if fewer than 3 have photos.
+ * Home hero slides come from content/hero-items.json (a fixed copy). Admin edits do not change
+ * the hero; to change a slide, edit that file. The middle slide is the category.
  */
-function buildHeroItems(products: Product[], categories: Category[]): HeroPickerItem[] {
-  const excluded = new Set<string>(heroPickerConfig.excludeProducts);
-  // Only products listed in includeProducts appear, so new products stay out of the hero.
-  const included = new Set<string>(heroPickerConfig.includeProducts);
-  const hasPhoto = (p: Product) => Boolean(p.images[0]) && !p.images[0].src.startsWith('/placeholders/');
-  // Products from the middle category are represented by its single category slide.
-  const candidates = products.filter(
-    (p) => included.has(p.slug) && !excluded.has(p.slug) && p.category !== heroPickerConfig.middleCategory
-  );
-  const withPhoto = candidates.filter(hasPhoto);
-  const pool = withPhoto.length >= 3 ? withPhoto : candidates;
-  const ordered = [...pool.filter((p) => p.featured), ...pool.filter((p) => !p.featured)].slice(0, HERO_MAX_ITEMS - 1);
-
-  const items = ordered.map((p): HeroPickerItem => {
-    const cat = categories.find((c) => c.slug === p.category);
-    const href = `/products/${p.category}/${p.slug}`;
-    const image = p.images[0] ?? { src: '/placeholders/safe-placeholder.svg', alt: p.name };
-    return {
-      slug: p.slug,
-      href,
-      name: p.name,
-      category: cat?.name ?? '',
-      short: p.short,
-      features: p.features,
-      image: { src: image.src, alt: image.alt },
-      cutout: cutoutFor(p.slug),
-      featured: p.featured,
-      whatsappUrl: getProductWhatsAppUrl(p.name, `${siteConfig.url}${href}`),
-    };
-  });
-
-  const middle = categories.find((c) => c.slug === heroPickerConfig.middleCategory);
-  if (middle?.image) {
-    const href = `/products/${middle.slug}`;
-    const name = middle.name;
-    items.splice(Math.floor(items.length / 2), 0, {
-      slug: `category-${middle.slug}`,
-      href,
-      name,
-      category: name,
-      short: middle.intro,
-      features: [],
-      image: { src: middle.image, alt: name },
-      cutout: cutoutFor(middle.slug),
-      featured: false,
-      whatsappUrl: getProductWhatsAppUrl(middle.name, `${siteConfig.url}${href}`),
-    });
-  }
-  return items;
-}
+const heroItems: HeroPickerItem[] = heroSnapshot.map((item) => ({
+  ...item,
+  cutout: item.cutout ?? undefined,
+  whatsappUrl: getProductWhatsAppUrl(item.name, `${siteConfig.url}${item.href}`),
+}));
 
 export default async function HomePage({
   params,
@@ -108,7 +56,6 @@ export default async function HomePage({
   const categories = await getCategories();
   const featuredProducts = await getFeaturedProducts(4);
   const clientLogos = await getClientLogos();
-  const heroItems = buildHeroItems(await getProducts(), categories);
   const previewFaqs = faqData.slice(0, 5);
 
   return (
