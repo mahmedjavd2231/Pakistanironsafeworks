@@ -2,8 +2,37 @@ import { NextResponse } from 'next/server';
 import { QuoteInputSchema } from '@/lib/schema';
 import { Resend } from 'resend';
 
+// Basic per-IP limit for the quote form. Each serverless instance keeps its own count,
+// so this slows down bursts from one source; it is not a full firewall.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const MAX_BODY_BYTES = 20_000;
+const hits = new Map<string, number[]>();
+
+function overLimit(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  if (hits.size > 5000) hits.clear();
+  hits.set(ip, recent);
+  return recent.length > MAX_PER_WINDOW;
+}
+
 export async function POST(request: Request) {
   try {
+    const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
+    if (overLimit(ip)) {
+      return NextResponse.json(
+        { ok: false, message: 'Too many requests. Please try again later.' },
+        { status: 429 }
+      );
+    }
+
+    const declared = Number(request.headers.get('content-length') ?? 0);
+    if (declared > MAX_BODY_BYTES) {
+      return NextResponse.json({ ok: false, message: 'Request too large.' }, { status: 413 });
+    }
+
     const json = await request.json();
 
     // Check honeypot field
