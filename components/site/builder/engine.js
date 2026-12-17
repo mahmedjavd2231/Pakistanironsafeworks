@@ -95,7 +95,7 @@ export function mountBuilder(root, cfg) {
       locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey', weights: { drawer: 1, deep: 1.8, hidden: .55 },
       sizes: { drawer: [4, 6, 8], deep: [10, 12, 14], cubby: [6, 8, 10], hidden: [2, 3, 4] },
       palette: ['lock', 'drawer', 'locker', 'deep', 'cubby', 'shelf', 'hidden', 'keyboard'],
-      opt: () => ({ cols: { left: [], centre: [B('hidden')], right: [B('drawer', true), B('drawer'), B('deep')] }, legs: 'panel', top: 'wood', modesty: true, cable: true }),
+      opt: () => ({ cols: { left: [], centre: [], right: [B('drawer', true), B('drawer'), B('deep')] }, legs: 'panel', top: 'wood', modesty: true, cable: true }),
     },
   };
   const wt = (k) => (TYPES[state.type].weights || {})[k] ?? KIND[k].w;
