@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "heavy-duty-iron-safe",
+    "href": "/products/safes/heavy-duty-iron-safe",
+    "name": "Heavy Duty Iron Safe",
+    "category": "Heavy-Duty Safes",
+    "short": "Heavy-duty iron safe for home or shop, made to your size.",
+    "features": [
+      "Built to your required dimensions",
+      "Manufactured with high-grade structural metal",
+      "Multiple locking options available (Key, Digital, Combination)",
+      "Reinforced heavy hinges and anti-pry door frame"
+    ],
+    "image": {
+      "src": "https://cdn.sanity.io/images/td56ez4q/production/df394f61cc45199f012ab8732cfe8c46b86bfb0a-2400x1792.jpg",
+      "alt": "Heavy-Duty Iron Safe front view"
+    },
+    "cutout": "/images/hero-cutouts/heavy-duty-iron-safe.webp",
+    "featured": true
+  },
+  {
+    "slug": "home-iron-safe",
+    "href": "/products/safes/home-iron-safe",
+    "name": "Home Iron Safe",
+    "category": "Heavy-Duty Safes",
+    "short": "Compact iron safe for jewellery, cash and documents.",
+    "features": [
+      "Built to your required dimensions",
+      "Manufactured with high-grade structural metal",
+      "Multiple locking options available (Key, Digital, Combination)",
+      "Reinforced heavy hinges and anti-pry door frame"
+    ],
+    "image": {
+      "src": "https://cdn.sanity.io/images/td56ez4q/production/d1b0c17ac61403e654aac81f9c287f60dbcc9d30-2400x1792.jpg",
+      "alt": "Home Iron Safe front view"
+    },
+    "cutout": "/images/hero-cutouts/home-iron-safe.webp",
+    "featured": false
+  },
+  {
+    "slug": "shop-safe",
+    "href": "/products/safes/shop-safe",
+    "name": "Shop Safe",
+    "category": "Heavy-Duty Safes",
+    "short": "Strong cash safe for shops, merchants and traders.",
+    "features": [],
+    "image": {
+      "src": "https://cdn.sanity.io/images/td56ez4q/production/92eab6ad3535acb0ae583307ae3565c1b3ed2ab4-2400x1792.jpg",
+      "alt": "Shop Cash Safe"
+    },
+    "cutout": "/images/hero-cutouts/shop-safe.webp",
+    "featured": false
+  },
+  {
+    "slug": "category-digital-imported-safes",
+    "href": "/products/digital-imported-safes",
+    "name": "Digital Imported Safes",
+    "category": "Digital Imported Safes",
+    "short": "Protect your cash, jewelry, and vital documents with our premium Digital Imported Safes. Built with heavy-duty steel and advanced digital locking technology, they deliver reliable, round-the-clock security for your home or office.",
+    "features": [],
+    "image": {
+      "src": "https://cdn.sanity.io/images/td56ez4q/production/001e5f4962b129b2c4826e2003eb6fe72386b921-1200x896.jpg",
+      "alt": "Digital Imported Safes"
+    },
+    "cutout": "/images/hero-cutouts/digital-imported-safes.webp",
+    "featured": false
+  },
+  {
+    "slug": "office-almirah",
+    "href": "/products/almirahs/office-almirah",
+    "name": "Office Almirah",
+    "category": "Almirahs",
+    "short": "almirah for documents and valuables.",
+    "features": [
+      "3 to 4 heavy-capacity shelves",
+      "Built-in lockable interior secret safe compartment",
+      "Three-way shoot bolt door locking mechanism"
+    ],
+    "image": {
+      "src": "https://cdn.sanity.io/images/td56ez4q/production/7cd32d94b6c6d30deef2ad38f2959e70d85b0821-2400x1792.jpg",
+      "alt": "Office Almirah"
+    },
+    "cutout": "/images/hero-cutouts/office-almirah.webp",
+    "featured": true
+  },
+  {
+    "slug": "school-institution-locker",
+    "href": "/products/lockers/school-institution-locker",
+    "name": "Institution Locker Unit",
+    "category": "Lockers",
+    "short": "High-capacity compartment storage for institutions and schools.",
+    "features": [
+      "Reinforced door corners to prevent bending",
+      "Numbered nameplate badge holders on each door",
+      "Bulk institutional order pricing available"
+    ],
+    "image": {
+      "src": "https://cdn.sanity.io/images/td56ez4q/production/e3046b9aa69a5d16ff61bbb38cb62775253b21a0-1200x896.jpg",
+      "alt": "Institution Locker Unit"
+    },
+    "cutout": "/images/hero-cutouts/school-institution-locker.webp",
+    "featured": true
+  },
+  {
+    "slug": "staff-locker-12-door",
+    "href": "/products/lockers/staff-locker-12-door",
+    "name": "Staff Locker",
+    "category": "Lockers",
+    "short": "Customised staff lockers with the compartments you need.",
+    "features": [
+      "Ventilation louvers on each compartment door",
+      "Individual cam locks or padlock hasps",
+      "Durable industrial enamel paint finish"
+    ],
+    "image": {
+      "src": "https://cdn.sanity.io/images/td56ez4q/production/b05d1961bfefbcbd147adcecbe83ea4e21f541ae-2400x1792.jpg",
+      "alt": "Staff Locker "
+    },
+    "cutout": "/images/hero-cutouts/staff-locker-12-door.webp",
+    "featured": true
+  }
+]
