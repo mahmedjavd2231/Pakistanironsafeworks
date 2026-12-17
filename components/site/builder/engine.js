@@ -780,7 +780,7 @@ export function mountBuilder(root, cfg) {
     }
     if (state.type === 'table') {
       const c = card('Top, legs & extras');
-      seg(c, 'Table top', o.top, [['wood', 'Wood finish'], ['steel', 'Same as body'], ['shelf', 'Shelf']], pick('top'));
+      seg(c, 'Table top', o.top, [['wood', 'Wood finish'], ['steel', 'Same as body'], ['shelf', 'Raxene']], pick('top'));
       seg(c, 'Legs', o.legs, [['panel', 'Steel panels'], ['metal', 'Square legs']], pick('legs'));
       lockSeg(c);
       check(c, 'Front modesty panel', 'Hides legs from the visitor side', o.modesty, tick('modesty'));
