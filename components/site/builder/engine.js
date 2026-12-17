@@ -95,7 +95,7 @@ export function mountBuilder(root, cfg) {
       locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey', weights: { drawer: 1, deep: 1.8, hidden: .55 },
       sizes: { drawer: [4, 6, 8], deep: [10, 12, 14], cubby: [6, 8, 10], hidden: [2, 3, 4] },
       palette: ['lock', 'drawer', 'locker', 'deep', 'cubby', 'shelf', 'hidden', 'keyboard'],
-      opt: () => ({ cols: { left: [], centre: [B('shelf')], right: [B('drawer', true), B('drawer'), B('deep'), B('shelf')] }, legs: 'panel', top: 'wood', modesty: true, cable: true }),
+      opt: () => ({ cols: { left: [], centre: [B('hidden')], right: [B('drawer', true), B('drawer'), B('deep')] }, legs: 'panel', top: 'wood', modesty: true, cable: true }),
     },
   };
   const wt = (k) => (TYPES[state.type].weights || {})[k] ?? KIND[k].w;
@@ -463,7 +463,8 @@ export function mountBuilder(root, cfg) {
       box(model, rightEdge - (span - sw) / 4, ry, zr, (span - sw) / 2, railH, .6, { c, cls: 'skin' });
       if (rail.k === 'hidden') secretDrawer(model, mid, ry, zr, sw, railH, D * .55, c, ic, part);
       else if (rail.k === 'shelf') box(model, mid, yTop + topT + .5, zr, sw, .8, D * .55, { c: shelfC, cls: 'skin', part }); else drawer(model, mid, ry, zr, sw, railH, D * .55, c, ic, D * .4, part, drawerFront(rail.lock));
-    } else box(model, mid, ry, zr, span, railH, .6, { c, cls: 'skin' });
+    } else if (o.top === 'shelf') box(model, mid, yTop + topT + railH - .4, 0, span, 1.2, D - 3, { c: shelfC, cls: 'skin' });
+    else box(model, mid, ry, zr, span, railH, .6, { c, cls: 'skin' });
     const ki = list.findIndex((b) => b.k === 'keyboard');
     if (ki >= 0) drawer(model, mid, yTop + topT + railH + 1.2, D / 2 - 1.6, Math.min(26, span * .7), 1.2, D * .5, '#2b2f2d', ic, D * .4, `sec-centre-${ki}`, null);
   }
@@ -779,7 +780,7 @@ export function mountBuilder(root, cfg) {
     }
     if (state.type === 'table') {
       const c = card('Top, legs & extras');
-      seg(c, 'Table top', o.top, [['wood', 'Wood finish'], ['steel', 'Same as body'], ['black', 'Black']], pick('top'));
+      seg(c, 'Table top', o.top, [['wood', 'Wood finish'], ['steel', 'Same as body'], ['shelf', 'Shelf']], pick('top'));
       seg(c, 'Legs', o.legs, [['panel', 'Steel panels'], ['metal', 'Square legs']], pick('legs'));
       lockSeg(c);
       check(c, 'Front modesty panel', 'Hides legs from the visitor side', o.modesty, tick('modesty'));
