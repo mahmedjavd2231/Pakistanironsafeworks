@@ -45,9 +45,13 @@ function cutoutFor(slug: string): string | undefined {
  */
 function buildHeroItems(products: Product[], categories: Category[]): HeroPickerItem[] {
   const excluded = new Set<string>(heroPickerConfig.excludeProducts);
+  // Only products listed in includeProducts appear, so new products stay out of the hero.
+  const included = new Set<string>(heroPickerConfig.includeProducts);
   const hasPhoto = (p: Product) => Boolean(p.images[0]) && !p.images[0].src.startsWith('/placeholders/');
   // Products from the middle category are represented by its single category slide.
-  const candidates = products.filter((p) => !excluded.has(p.slug) && p.category !== heroPickerConfig.middleCategory);
+  const candidates = products.filter(
+    (p) => included.has(p.slug) && !excluded.has(p.slug) && p.category !== heroPickerConfig.middleCategory
+  );
   const withPhoto = candidates.filter(hasPhoto);
   const pool = withPhoto.length >= 3 ? withPhoto : candidates;
   const ordered = [...pool.filter((p) => p.featured), ...pool.filter((p) => !p.featured)].slice(0, HERO_MAX_ITEMS - 1);
