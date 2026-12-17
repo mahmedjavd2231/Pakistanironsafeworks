@@ -22,7 +22,7 @@ export function mountBuilder(root, cfg) {
 
   /** Every part that can be dragged onto the board. w = share of free space when size is "Auto". */
   const KIND = {
-    shelf: { name: 'Shelf space', w: 2.2 }, rod: { name: 'Hanging rod', w: 4.2 },
+    shelf: { name: 'Shelf space', w: 2.2 }, rod: { name: 'Hanging rod', w: 4.2 }, kit: { name: 'Drawer + locker', w: 2 },
     drawer: { name: 'Drawer', w: 1, lockable: true }, drawers2: { name: '2 drawers', w: 1, lockable: true },
     locker: { name: 'Locker', w: 1.7, lockable: true, lock: true, secretable: true },
     lockers2: { name: '2 lockers', w: 1.7, lockable: true, lock: true, secretable: true },
@@ -35,11 +35,12 @@ export function mountBuilder(root, cfg) {
   };
   /** Small / Medium / Large heights in inches (per item where it differs). */
   const SIZES = {
-    shelf: [8, 12, 18], rod: [30, 36, 44], drawer: [4, 6, 9], drawers2: [4, 6, 9], locker: [8, 12, 16], lockers2: [8, 12, 16],
+    shelf: [8, 12, 18], rod: [30, 36, 44], kit: [6, 8, 12], drawer: [4, 6, 9], drawers2: [4, 6, 9], locker: [8, 12, 16], lockers2: [8, 12, 16],
     big: [24, 30, 36], deep: [10, 12, 15], shallow: [3, 4, 5], cubby: [6, 8, 10], hidden: [2, 3, 5],
   };
   const ICON = {
     shelf: '<path d="M3 8h18M3 16h18"/>', rod: '<path d="M3 5h18M12 5v3M6 14l6-6 6 6z"/>',
+    kit: '<rect x="2" y="7" width="9" height="10"/><rect x="13" y="4" width="9" height="16"/><path d="M5 12h3M17 10h1"/>',
     drawer: '<rect x="3" y="6" width="18" height="12" rx="1"/><path d="M9 12h6"/>',
     drawers2: '<rect x="2" y="7" width="9" height="10"/><rect x="13" y="7" width="9" height="10"/><path d="M5 12h3M16 12h3"/>',
     locker: '<rect x="5" y="3" width="14" height="18" rx="1"/><circle cx="15" cy="12" r="1.3"/>',
@@ -70,10 +71,10 @@ export function mountBuilder(root, cfg) {
     almirah: {
       label: 'Almirah', note: 'Tall cupboard', size: { h: [30, 120, 78], w: [12, 72, 36], d: [10, 40, 20] }, wall: .9, door: 1.1, plinth: 3,
       locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey',
-      palette: ['lock', 'shelf', 'rod', 'drawer', 'drawers2', 'locker', 'lockers2', 'hidden'],
+      palette: ['lock', 'shelf', 'kit', 'rod', 'drawer', 'drawers2', 'locker', 'lockers2', 'hidden'],
       opt: () => ({ doors: 2, hinge: 'left', partition: true, handle: 'lever', handlePos: 'middle', mirror: false,
-        // Default: a small drawer and a small locker on the left half; the right half is left empty.
-        cols: { left: [{ ...B('drawer'), h: 4 }, { ...B('locker'), h: 8 }], right: [], main: [B('locker'), B('shelf'), B('drawers2'), B('shelf')] } }),
+        // Default: a small drawer on the left half and a small locker on the right half.
+        cols: { left: [B('shelf'), { ...B('drawer'), h: 4 }], right: [B('shelf'), { ...B('locker'), h: 8 }], main: [B('locker'), B('shelf'), B('drawers2'), B('shelf')] } }),
     },
     cabinet: {
       label: 'File Cabinet', note: 'Pull-out drawers', size: { h: [8, 80, 52], w: [4, 50, 18], d: [6, 40, 24] }, wall: .8, plinth: 2,
@@ -93,8 +94,8 @@ export function mountBuilder(root, cfg) {
       label: 'Office Table', note: 'Steel desk', size: { h: [18, 50, 30], w: [18, 120, 54], d: [12, 60, 30] },
       locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey', weights: { drawer: 1, deep: 1.8, hidden: .55 },
       sizes: { drawer: [4, 6, 8], deep: [10, 12, 14], cubby: [6, 8, 10], hidden: [2, 3, 4] },
-      palette: ['lock', 'drawer', 'locker', 'deep', 'cubby', 'hidden', 'keyboard'],
-      opt: () => ({ cols: { left: [], centre: [B('hidden')], right: [B('drawer', true), B('drawer'), B('deep')] }, legs: 'panel', top: 'wood', modesty: true, cable: true }),
+      palette: ['lock', 'drawer', 'locker', 'deep', 'cubby', 'shelf', 'hidden', 'keyboard'],
+      opt: () => ({ cols: { left: [], centre: [], right: [B('drawer', true), B('drawer'), B('deep')] }, legs: 'panel', top: 'wood', modesty: true, cable: true }),
     },
   };
   const wt = (k) => (TYPES[state.type].weights || {})[k] ?? KIND[k].w;
@@ -108,9 +109,9 @@ export function mountBuilder(root, cfg) {
       case 'almirah': return o.partition ? [col('left', 'Left side'), col('right', 'Right side')] : [col('main', 'Inside')];
       case 'lockers': return Array.from({ length: o.ncols }, (_, i) => col('c' + i, 'Column ' + (i + 1)));
       case 'table': {
-        const ped = ['drawer', 'locker', 'deep', 'cubby', 'hidden'];
+        const ped = ['drawer', 'locker', 'deep', 'cubby', 'shelf', 'hidden'];
         return [col('left', 'Left pedestal', { accepts: ped, max: 4, empty: 'Empty = legs' }),
-          col('centre', 'Under top', { accepts: ['drawer', 'hidden', 'keyboard'], max: 2, empty: 'Plain rail', noSize: true }),
+          col('centre', 'Under top', { accepts: ['drawer', 'shelf', 'hidden', 'keyboard'], max: 2, empty: 'Plain rail', noSize: true }),
           col('right', 'Right pedestal', { accepts: ped, max: 4, empty: 'Empty = legs' })];
       }
       case 'cabinet': return [col('main', 'Drawers', { max: 7 })];
@@ -274,6 +275,14 @@ export function mountBuilder(root, cfg) {
   function cupboardPart(b, x0, x1, y0, y1, I, part, c, ic) {
     const w = x1 - x0, h = y1 - y0, cy = (y0 + y1) / 2, id = I.z1 - I.z0, zc = (I.z0 + I.z1) / 2;
     if (b.k === 'shelf') return;
+    if (b.k === 'kit') {
+      // Left half: two drawers stacked. Right half: one locker.
+      const mx = (x0 + x1) / 2, ym = (y0 + y1) / 2;
+      cupboardPart({ k: 'drawer', lock: false }, x0, mx, y0, ym - .2, I, part, c, ic);
+      cupboardPart({ k: 'drawer', lock: false }, x0, mx, ym + .2, y1, I, part, c, ic);
+      cupboardPart({ k: 'locker', lock: true, door: b.door }, mx, x1, y0, y1, I, part, c, ic);
+      return;
+    }
     if (b.k === 'rod') { box(model, (x0 + x1) / 2, y0 + 1.6, zc, w - .3, .8, .8, { c: '#a4acaa', part }); return; }
     if (b.k === 'hidden') { secretDrawer(model, (x0 + x1) / 2, cy, I.z1 - .4, w - .3, h, id - .8, ic, ic, part); return; }
     const n = b.k.endsWith('2') ? 2 : 1, gap = .35, cw = (w - gap * (n + 1)) / n;
@@ -284,7 +293,7 @@ export function mountBuilder(root, cfg) {
         const ld = id * .8, lz = I.z0 + ld / 2 + .4;
         box(model, x, cy, lz, cw, h, ld, { c: ic, skip: ['front'], cls: 'inner', part });
         if (b.secret) { const sh = Math.min(3, h * .28); secretDrawer(model, x, cy + h / 2 - sh / 2 - .15, lz + ld / 2 - .2, cw - .5, sh, ld - .6, ic, ic, part); }
-        door(model, x - cw / 2, cy, lz + ld / 2, cw, h, .6, 'left', part, 100, { c, front: (f) => { put(f, 'handle', { right: '8%', top: '38%', width: '5%', minWidth: '3px', height: '24%' }); if (b.lock) lockAt(f, smallLock(), 70, 50, 12); } });
+        { const dg = door(model, x - cw / 2, cy, lz + ld / 2, cw, h, .6, 'left', part, 100, { c, front: (f) => { put(f, 'handle', { right: '8%', top: '38%', width: '5%', minWidth: '3px', height: '24%' }); if (b.lock) lockAt(f, smallLock(), 70, 50, 12); } }); if (b.door) dg.dataset.door = b.door; }
       }
     }
   }
@@ -381,7 +390,7 @@ export function mountBuilder(root, cfg) {
           put(f, 'handle', { right: '9%', top: big ? '36%' : '40%', width: '6%', minWidth: '3px', height: big ? '12%' : '18%' });
           if (b.lock) lockAt(f, smallLock(), 70, big ? 47 : 52, state.lock === 'key' ? 16 : 14);
         } });
-        g.dataset.openIdx = String(idx++); g.dataset.big = b.secret || big ? '1' : '';
+        g.dataset.openIdx = String(idx++); g.dataset.big = b.secret || big ? '1' : ''; if (b.door) g.dataset.door = b.door;
       }, (y, part) => box(model, cx, y, zc, cw - .2, .5, id, { c, cls: 'inner', part }));
     }
   }
@@ -417,6 +426,8 @@ export function mountBuilder(root, cfg) {
     const o = state.o, { h: H, w: W, d: D } = state, c = state.colour[1], ic = innerColour();
     const topT = 1.3, legH = H - topT, yTop = -H / 2, yLegMid = yTop + topT + legH / 2, legT = 1.2;
     const topC = o.top === 'black' ? '#1f2321' : o.top === 'wood' ? '#8a5a35' : c;
+    // Shelves take a colour that contrasts with the table top: dark shelves on wood/steel tops, wood shelves on a black top.
+    const shelfC = o.top === 'black' ? '#8a5a35' : '#1f2321';
     box(model, 0, yTop + topT / 2, 0, W, topT, D, { c: topC, cls: o.top === 'wood' ? 'skin wood' : 'skin', top: (f) => { if (o.cable) put(f, 'grommet', { right: '10%', top: '12%' }); } });
     const pw = Math.min(16, W * .3), sx = (s) => (s === 'left' ? -1 : 1);
     const has = (s) => o.cols[s].length > 0;
@@ -433,6 +444,7 @@ export function mountBuilder(root, cfg) {
       stack(o.cols[s], s, y0, y0 + ph, (b, a, z, part) => {
         const dh = z - a, cy = (a + z) / 2;
         if (b.k === 'cubby') { box(model, px, z - .3, -1, pw - .6, .5, D - 4, { c: ic, cls: 'inner', part }); return; }
+        if (b.k === 'shelf') { box(model, px, z - .4, -1, pw - .6, .8, D - 4, { c: shelfC, cls: 'skin', part }); return; }
         if (b.k === 'hidden') { secretDrawer(model, px, cy, D / 2 - 1.3, pw - .4, dh - .3, D - 6, c, ic, part); return; }
         drawer(model, px, cy, D / 2 - 1.3, pw - .4, dh - .3, D - 5, c, ic, (D - 5) * .65, part, drawerFront(b.lock, b.k === 'deep'));
       });
@@ -441,6 +453,8 @@ export function mountBuilder(root, cfg) {
     const rightEdge = has('right') ? W / 2 - pw - .4 : W / 2 - (o.legs === 'panel' ? legT + .4 : 1);
     const span = rightEdge - leftEdge, mid = (leftEdge + rightEdge) / 2;
     if (o.modesty) box(model, mid, yTop + topT + legH * .22, -D / 2 + 3, span, legH * .42, .6, { c, cls: 'skin', part: 'modesty' });
+    // Optional board along the bottom edge of the modesty panel, running front-to-back.
+    if (o.modesty && o.modestyShelf) box(model, mid, yTop + topT + legH * .43, 0, span, .8, D - 6, { c: shelfC, cls: 'skin', part: 'modesty-shelf' });
     const railH = 2.6, ry = yTop + topT + railH / 2, zr = D / 2 - 1.3, list = o.cols.centre;
     const ri = list.findIndex((b) => b.k !== 'keyboard'), rail = list[ri];
     if (rail) {
@@ -448,8 +462,9 @@ export function mountBuilder(root, cfg) {
       box(model, leftEdge + (span - sw) / 4, ry, zr, (span - sw) / 2, railH, .6, { c, cls: 'skin' });
       box(model, rightEdge - (span - sw) / 4, ry, zr, (span - sw) / 2, railH, .6, { c, cls: 'skin' });
       if (rail.k === 'hidden') secretDrawer(model, mid, ry, zr, sw, railH, D * .55, c, ic, part);
-      else drawer(model, mid, ry, zr, sw, railH, D * .55, c, ic, D * .4, part, drawerFront(rail.lock));
-    } else box(model, mid, ry, zr, span, railH, .6, { c, cls: 'skin' });
+      else if (rail.k === 'shelf') box(model, mid, yTop + topT + .5, zr, sw, .8, D * .55, { c: shelfC, cls: 'skin', part }); else drawer(model, mid, ry, zr, sw, railH, D * .55, c, ic, D * .4, part, drawerFront(rail.lock));
+    } else if (o.top === 'shelf') box(model, mid, yTop + topT + railH - .4, 0, span, 1.2, D - 3, { c: shelfC, cls: 'skin' });
+    else box(model, mid, ry, zr, span, railH, .6, { c, cls: 'skin' });
     const ki = list.findIndex((b) => b.k === 'keyboard');
     if (ki >= 0) drawer(model, mid, yTop + topT + railH + 1.2, D / 2 - 1.6, Math.min(26, span * .7), 1.2, D * .5, '#2b2f2d', ic, D * .4, `sec-centre-${ki}`, null);
   }
@@ -472,6 +487,7 @@ export function mountBuilder(root, cfg) {
     model.querySelectorAll('.door-grp').forEach((g) => {
       let o = open;
       if (open && g.dataset.openIdx !== undefined && !g.dataset.big) o = (+g.dataset.openIdx % 2) === 0;
+      if (g.dataset.door) o = g.dataset.door === 'open';
       g.style.transform = g.dataset.base + ` rotateY(${o ? g.dataset.open : 0}deg)`;
     });
     model.querySelectorAll('.slide-grp').forEach((g) => {
@@ -643,6 +659,7 @@ export function mountBuilder(root, cfg) {
       if (hs.scaled) el('p', 'warn', box).textContent = 'The sizes you chose do not add up to the inside height, so they were adjusted to fit. Set one part to Auto to fill the gap exactly.';
     }
     if (kd.lockable) seg(box, 'Lock', b.lock ? 'yes' : 'no', [['no', 'No lock'], ['yes', `With ${LOCK_NAMES[state.lock].toLowerCase()}`]], (v) => { b.lock = v === 'yes'; refresh('cards'); });
+    if ((kd.lock && !kd.tool) || b.k === 'kit') seg(box, 'Door', b.door || 'auto', [['auto', 'Follows Open / Closed'], ['open', 'Always open'], ['closed', 'Always closed']], (v) => { b.door = v === 'auto' ? undefined : v; refresh('cards'); });
     if (kd.secretable) check(box, 'Hidden compartment in the bottom', 'A secret tray under the locker floor. Glows gold in X-ray.', b.secret, (v) => { b.secret = v; if (v) state.view = 'xray'; refresh('cards'); });
     const acts = el('div', 'insp-acts', box);
     const mv = (j) => { [list[sel.i], list[j]] = [list[j], list[sel.i]]; state.sel = { col: sel.col, i: j }; refresh('cards'); };
@@ -763,10 +780,11 @@ export function mountBuilder(root, cfg) {
     }
     if (state.type === 'table') {
       const c = card('Top, legs & extras');
-      seg(c, 'Table top', o.top, [['wood', 'Wood finish'], ['steel', 'Same as body'], ['black', 'Black']], pick('top'));
+      seg(c, 'Table top', o.top, [['wood', 'Wood finish'], ['steel', 'Same as body'], ['shelf', 'Raxene']], pick('top'));
       seg(c, 'Legs', o.legs, [['panel', 'Steel panels'], ['metal', 'Square legs']], pick('legs'));
       lockSeg(c);
       check(c, 'Front modesty panel', 'Hides legs from the visitor side', o.modesty, tick('modesty'));
+      if (o.modesty) check(c, 'Shelf on modesty panel', 'Board along the bottom of the modesty panel', !!o.modestyShelf, tick('modestyShelf'));
       check(c, 'Cable hole', 'Round grommet for wires', o.cable, tick('cable'));
     }
     const cc = card('Colour');
