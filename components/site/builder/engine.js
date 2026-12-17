@@ -728,6 +728,7 @@ export function mountBuilder(root, cfg) {
     const cb = card('Build it: drag & drop');
     if (state.type === 'lockers') stepper(cb, 'Columns', o.ncols, 1, 6, (v) => { for (let i = o.ncols; i < v; i++) o.cols['c' + i] ||= fill(4, 'locker'); o.ncols = v; state.sel = null; refresh('cards'); });
     if (state.type === 'almirah') seg(cb, 'Middle partition', o.partition ? 'yes' : 'no', [['yes', 'Yes, 2 sides'], ['no', 'No, one space']], (v) => { o.partition = v === 'yes'; if (o.partition) o.doors = 2; state.sel = null; refresh('cards'); });
+    if (state.type === 'almirah' && !o.partition) check(cb, 'Small drawer + small locker', 'Drawer on left half, locker on right half, at the bottom', !!o.lowerKit, (v) => { o.lowerKit = v; state.sel = null; refresh('cards'); });
     if (state.type === 'safe') {
       const p = el('p', 'note', cb);
       p.innerHTML = state.h > SAFE_LOCK_LIMIT ? `Over ${SAFE_LOCK_LIMIT}″ tall: <b>2 locks + 1 lever</b>. Mix lock types as you like.` : `${SAFE_LOCK_LIMIT}″ or shorter: <b>1 lock + 1 lever</b>.`;
@@ -750,9 +751,6 @@ export function mountBuilder(root, cfg) {
     if (state.type === 'almirah') {
       const c = card('Doors & handle');
       if (!o.partition) seg(c, 'Doors', o.doors, [[1, 'Single'], [2, 'Double']], pick('doors'));
-      if (!o.partition) check(c, 'Small drawer + small locker', 'Drawer on left half, locker on right half, at the bottom', !!o.lowerKit, (v) => {
-        o.lowerKit = v; state.sel = null; refresh('cards');
-      });
       if (o.doors === 1) seg(c, 'Hinges on', o.hinge, [['left', 'Left'], ['right', 'Right']], pick('hinge'));
       seg(c, 'Handle', o.handle, [['lever', 'Lever'], ['bar', 'Bar'], ['recessed', 'Recessed']], pick('handle'));
       seg(c, 'Handle height', o.handlePos, [['upper', 'Upper'], ['middle', 'Middle'], ['lower', 'Lower']], pick('handlePos'));
