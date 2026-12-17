@@ -22,7 +22,7 @@ export function mountBuilder(root, cfg) {
 
   /** Every part that can be dragged onto the board. w = share of free space when size is "Auto". */
   const KIND = {
-    shelf: { name: 'Shelf space', w: 2.2 }, rod: { name: 'Hanging rod', w: 4.2 },
+    shelf: { name: 'Shelf space', w: 2.2 }, rod: { name: 'Hanging rod', w: 4.2 }, kit: { name: 'Drawer + locker', w: 2 },
     drawer: { name: 'Drawer', w: 1, lockable: true }, drawers2: { name: '2 drawers', w: 1, lockable: true },
     locker: { name: 'Locker', w: 1.7, lockable: true, lock: true, secretable: true },
     lockers2: { name: '2 lockers', w: 1.7, lockable: true, lock: true, secretable: true },
@@ -35,11 +35,12 @@ export function mountBuilder(root, cfg) {
   };
   /** Small / Medium / Large heights in inches (per item where it differs). */
   const SIZES = {
-    shelf: [8, 12, 18], rod: [30, 36, 44], drawer: [4, 6, 9], drawers2: [4, 6, 9], locker: [8, 12, 16], lockers2: [8, 12, 16],
+    shelf: [8, 12, 18], rod: [30, 36, 44], kit: [6, 8, 12], drawer: [4, 6, 9], drawers2: [4, 6, 9], locker: [8, 12, 16], lockers2: [8, 12, 16],
     big: [24, 30, 36], deep: [10, 12, 15], shallow: [3, 4, 5], cubby: [6, 8, 10], hidden: [2, 3, 5],
   };
   const ICON = {
     shelf: '<path d="M3 8h18M3 16h18"/>', rod: '<path d="M3 5h18M12 5v3M6 14l6-6 6 6z"/>',
+    kit: '<rect x="2" y="7" width="9" height="10"/><rect x="13" y="4" width="9" height="16"/><path d="M5 12h3M17 10h1"/>',
     drawer: '<rect x="3" y="6" width="18" height="12" rx="1"/><path d="M9 12h6"/>',
     drawers2: '<rect x="2" y="7" width="9" height="10"/><rect x="13" y="7" width="9" height="10"/><path d="M5 12h3M16 12h3"/>',
     locker: '<rect x="5" y="3" width="14" height="18" rx="1"/><circle cx="15" cy="12" r="1.3"/>',
@@ -70,7 +71,7 @@ export function mountBuilder(root, cfg) {
     almirah: {
       label: 'Almirah', note: 'Tall cupboard', size: { h: [30, 120, 78], w: [12, 72, 36], d: [10, 40, 20] }, wall: .9, door: 1.1, plinth: 3,
       locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey',
-      palette: ['lock', 'shelf', 'rod', 'drawer', 'drawers2', 'locker', 'lockers2', 'hidden'],
+      palette: ['lock', 'shelf', 'kit', 'rod', 'drawer', 'drawers2', 'locker', 'lockers2', 'hidden'],
       opt: () => ({ doors: 2, hinge: 'left', partition: true, handle: 'lever', handlePos: 'middle', mirror: false,
         // Default: a small drawer on the left half and a small locker on the right half.
         cols: { left: [B('shelf'), { ...B('drawer'), h: 4 }], right: [B('shelf'), { ...B('locker'), h: 8 }], main: [B('locker'), B('shelf'), B('drawers2'), B('shelf')] } }),
@@ -274,6 +275,7 @@ export function mountBuilder(root, cfg) {
   function cupboardPart(b, x0, x1, y0, y1, I, part, c, ic) {
     const w = x1 - x0, h = y1 - y0, cy = (y0 + y1) / 2, id = I.z1 - I.z0, zc = (I.z0 + I.z1) / 2;
     if (b.k === 'shelf') return;
+    if (b.k === 'kit') { const mx = (x0 + x1) / 2; cupboardPart({ k: 'drawer', lock: false }, x0, mx, y0, y1, I, part, c, ic); cupboardPart({ k: 'locker', lock: true }, mx, x1, y0, y1, I, part, c, ic); return; }
     if (b.k === 'rod') { box(model, (x0 + x1) / 2, y0 + 1.6, zc, w - .3, .8, .8, { c: '#a4acaa', part }); return; }
     if (b.k === 'hidden') { secretDrawer(model, (x0 + x1) / 2, cy, I.z1 - .4, w - .3, h, id - .8, ic, ic, part); return; }
     const n = b.k.endsWith('2') ? 2 : 1, gap = .35, cw = (w - gap * (n + 1)) / n;
@@ -297,20 +299,10 @@ export function mountBuilder(root, cfg) {
     box(model, 0, (I.y0 + I.y1) / 2, I.z0 + .15, iw, ih, .3, { c: ic, cls: 'inner' });
     const split = !isSafe && o.partition;
     if (split) box(model, 0, (I.y0 + I.y1) / 2, zc, .7, ih, id - .2, { c: ic, cls: 'inner' });
-    // Kit ("No, one space" only): a separate bottom band with two small drawers stacked on the left half and a small locker on the right half.
-    const kh = !split && o.lowerKit ? 9.2 : 0;
     for (const [key, x0, x1] of split ? [['left', I.x0, -.35], ['right', .35, I.x1]] : [['main', I.x0, I.x1]]) {
-      stack(o.cols[key], key, I.y0 + kh, I.y1,
+      stack(o.cols[key], key, I.y0, I.y1,
         (b, y0, y1, part) => cupboardPart(b, x0, x1, y0 + .45, y1 - .45, I, part, c, ic),
         (y, part) => box(model, (x0 + x1) / 2, y, zc - .3, x1 - x0 - .1, .6, id - .8, { c: ic, cls: 'inner', part }));
-    }
-    if (kh) {
-      // Placed at the top of the inside, above the other parts.
-      const kb = I.y0;
-      cupboardPart({ k: 'drawer', lock: false, secret: false }, I.x0, -.35, kb + .45, kb + 3.9, I, 'kit-drawer-1', c, ic);
-      cupboardPart({ k: 'drawer', lock: false, secret: false }, I.x0, -.35, kb + 4.1, kb + 7.8, I, 'kit-drawer-2', c, ic);
-      cupboardPart({ k: 'locker', lock: true, secret: false }, .35, I.x1, kb + .45, kb + 7.8, I, 'kit-locker', c, ic);
-      box(model, 0, kb + kh, zc - .3, iw - .1, .6, id - .8, { c: ic, cls: 'inner', part: 'kit-plate' });
     }
     if (o.tray) box(model, 0, I.y1 - 1, zc, iw * .6, 1.6, id * .6, { c: '#7d1f2a', cls: 'inner', part: 'tray' });
     if (o.falseBack) box(model, 0, (I.y0 + I.y1) / 2, I.z0 + .9, iw * .7, ih * .35, 1.2, { c: ic, cls: 'secret', part: 'falseBack' });
@@ -732,7 +724,6 @@ export function mountBuilder(root, cfg) {
     const cb = card('Build it: drag & drop');
     if (state.type === 'lockers') stepper(cb, 'Columns', o.ncols, 1, 6, (v) => { for (let i = o.ncols; i < v; i++) o.cols['c' + i] ||= fill(4, 'locker'); o.ncols = v; state.sel = null; refresh('cards'); });
     if (state.type === 'almirah') seg(cb, 'Middle partition', o.partition ? 'yes' : 'no', [['yes', 'Yes, 2 sides'], ['no', 'No, one space']], (v) => { o.partition = v === 'yes'; if (o.partition) o.doors = 2; state.sel = null; refresh('cards'); });
-    if (state.type === 'almirah' && !o.partition) check(cb, 'Small drawer + small locker', 'Drawer on left half, locker on right half, at the bottom', !!o.lowerKit, (v) => { o.lowerKit = v; state.sel = null; refresh('cards'); });
     if (state.type === 'safe') {
       const p = el('p', 'note', cb);
       p.innerHTML = state.h > SAFE_LOCK_LIMIT ? `Over ${SAFE_LOCK_LIMIT}″ tall: <b>2 locks + 1 lever</b>. Mix lock types as you like.` : `${SAFE_LOCK_LIMIT}″ or shorter: <b>1 lock + 1 lever</b>.`;
