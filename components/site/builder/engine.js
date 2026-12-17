@@ -452,6 +452,8 @@ export function mountBuilder(root, cfg) {
     const rightEdge = has('right') ? W / 2 - pw - .4 : W / 2 - (o.legs === 'panel' ? legT + .4 : 1);
     const span = rightEdge - leftEdge, mid = (leftEdge + rightEdge) / 2;
     if (o.modesty) box(model, mid, yTop + topT + legH * .22, -D / 2 + 3, span, legH * .42, .6, { c, cls: 'skin', part: 'modesty' });
+    // Optional board along the bottom edge of the modesty panel, running front-to-back.
+    if (o.modesty && o.modestyShelf) box(model, mid, yTop + topT + legH * .43, 0, span, .8, D - 6, { c, cls: 'skin', part: 'modesty-shelf' });
     const railH = 2.6, ry = yTop + topT + railH / 2, zr = D / 2 - 1.3, list = o.cols.centre;
     const ri = list.findIndex((b) => b.k !== 'keyboard'), rail = list[ri];
     if (rail) {
@@ -779,6 +781,7 @@ export function mountBuilder(root, cfg) {
       seg(c, 'Legs', o.legs, [['panel', 'Steel panels'], ['metal', 'Square legs']], pick('legs'));
       lockSeg(c);
       check(c, 'Front modesty panel', 'Hides legs from the visitor side', o.modesty, tick('modesty'));
+      if (o.modesty) check(c, 'Shelf on modesty panel', 'Board along the bottom of the modesty panel', !!o.modestyShelf, tick('modestyShelf'));
       check(c, 'Cable hole', 'Round grommet for wires', o.cable, tick('cable'));
     }
     const cc = card('Colour');
