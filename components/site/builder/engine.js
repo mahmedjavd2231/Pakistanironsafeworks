@@ -427,6 +427,8 @@ export function mountBuilder(root, cfg) {
     const o = state.o, { h: H, w: W, d: D } = state, c = state.colour[1], ic = innerColour();
     const topT = 1.3, legH = H - topT, yTop = -H / 2, yLegMid = yTop + topT + legH / 2, legT = 1.2;
     const topC = o.top === 'black' ? '#1f2321' : o.top === 'wood' ? '#8a5a35' : c;
+    // Shelves take a colour that contrasts with the table top: dark shelves on wood/steel tops, wood shelves on a black top.
+    const shelfC = o.top === 'black' ? '#8a5a35' : '#1f2321';
     box(model, 0, yTop + topT / 2, 0, W, topT, D, { c: topC, cls: o.top === 'wood' ? 'skin wood' : 'skin', top: (f) => { if (o.cable) put(f, 'grommet', { right: '10%', top: '12%' }); } });
     const pw = Math.min(16, W * .3), sx = (s) => (s === 'left' ? -1 : 1);
     const has = (s) => o.cols[s].length > 0;
@@ -443,7 +445,7 @@ export function mountBuilder(root, cfg) {
       stack(o.cols[s], s, y0, y0 + ph, (b, a, z, part) => {
         const dh = z - a, cy = (a + z) / 2;
         if (b.k === 'cubby') { box(model, px, z - .3, -1, pw - .6, .5, D - 4, { c: ic, cls: 'inner', part }); return; }
-        if (b.k === 'shelf') { box(model, px, z - .4, -1, pw - .6, .8, D - 4, { c, cls: 'skin', part }); return; }
+        if (b.k === 'shelf') { box(model, px, z - .4, -1, pw - .6, .8, D - 4, { c: shelfC, cls: 'skin', part }); return; }
         if (b.k === 'hidden') { secretDrawer(model, px, cy, D / 2 - 1.3, pw - .4, dh - .3, D - 6, c, ic, part); return; }
         drawer(model, px, cy, D / 2 - 1.3, pw - .4, dh - .3, D - 5, c, ic, (D - 5) * .65, part, drawerFront(b.lock, b.k === 'deep'));
       });
@@ -453,7 +455,7 @@ export function mountBuilder(root, cfg) {
     const span = rightEdge - leftEdge, mid = (leftEdge + rightEdge) / 2;
     if (o.modesty) box(model, mid, yTop + topT + legH * .22, -D / 2 + 3, span, legH * .42, .6, { c, cls: 'skin', part: 'modesty' });
     // Optional board along the bottom edge of the modesty panel, running front-to-back.
-    if (o.modesty && o.modestyShelf) box(model, mid, yTop + topT + legH * .43, 0, span, .8, D - 6, { c, cls: 'skin', part: 'modesty-shelf' });
+    if (o.modesty && o.modestyShelf) box(model, mid, yTop + topT + legH * .43, 0, span, .8, D - 6, { c: shelfC, cls: 'skin', part: 'modesty-shelf' });
     const railH = 2.6, ry = yTop + topT + railH / 2, zr = D / 2 - 1.3, list = o.cols.centre;
     const ri = list.findIndex((b) => b.k !== 'keyboard'), rail = list[ri];
     if (rail) {
@@ -461,7 +463,7 @@ export function mountBuilder(root, cfg) {
       box(model, leftEdge + (span - sw) / 4, ry, zr, (span - sw) / 2, railH, .6, { c, cls: 'skin' });
       box(model, rightEdge - (span - sw) / 4, ry, zr, (span - sw) / 2, railH, .6, { c, cls: 'skin' });
       if (rail.k === 'hidden') secretDrawer(model, mid, ry, zr, sw, railH, D * .55, c, ic, part);
-      else if (rail.k === 'shelf') box(model, mid, yTop + topT + .5, zr, sw, .8, D * .55, { c: ic, cls: 'inner', part }); else drawer(model, mid, ry, zr, sw, railH, D * .55, c, ic, D * .4, part, drawerFront(rail.lock));
+      else if (rail.k === 'shelf') box(model, mid, yTop + topT + .5, zr, sw, .8, D * .55, { c: shelfC, cls: 'skin', part }); else drawer(model, mid, ry, zr, sw, railH, D * .55, c, ic, D * .4, part, drawerFront(rail.lock));
     } else box(model, mid, ry, zr, span, railH, .6, { c, cls: 'skin' });
     const ki = list.findIndex((b) => b.k === 'keyboard');
     if (ki >= 0) drawer(model, mid, yTop + topT + railH + 1.2, D / 2 - 1.6, Math.min(26, span * .7), 1.2, D * .5, '#2b2f2d', ic, D * .4, `sec-centre-${ki}`, null);
