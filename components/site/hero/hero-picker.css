@@ -94,7 +94,7 @@
 
 /* ---------- Giant product name ---------- */
 .hp-giant {
-  --x: 700; --y: 372; --d: 14;
+  --x: 700; --y: 352; --d: 14;
   z-index: 1;
   pointer-events: none;
   user-select: none;
