@@ -260,13 +260,13 @@ export function mountBuilder(root, cfg) {
   const innerColour = () => `color-mix(in srgb, ${state.colour[1]} 55%, #2a2a2a)`;
 
   /** Stack a column's parts from y0 to y1 using their sizes; adds shelf plates between parts. */
-  function stack(list, key, y0, y1, draw, divider) {
+  function stack(list, key, y0, y1, draw, divider, gap = .5) {
     const hs = heights(list, y1 - y0);
     let y = y0;
     list.forEach((b, i) => {
       const h = hs[i], part = `sec-${key}-${i}`;
       if (divider && i < list.length - 1) divider(y + h, part);
-      draw(b, y, y + h, part, i);
+      draw(b, y + gap / 2, y + h - gap / 2, part, i);
       y += h;
     });
   }
@@ -309,7 +309,7 @@ export function mountBuilder(root, cfg) {
     for (const [key, x0, x1] of split ? [['left', I.x0, -.35], ['right', .35, I.x1]] : [['main', I.x0, I.x1]]) {
       stack(o.cols[key], key, I.y0, I.y1,
         (b, y0, y1, part) => cupboardPart(b, x0, x1, y0 + .45, y1 - .45, I, part, c, ic),
-        (y, part) => box(model, (x0 + x1) / 2, y, zc - .3, x1 - x0 - .1, .6, id - .8, { c: ic, cls: 'inner', part }));
+        (y, part) => box(model, (x0 + x1) / 2, y, zc - .3, x1 - x0 - .1, .6, id - .8, { c, cls: 'inner', part }));
     }
     if (o.tray) box(model, 0, I.y1 - 1, zc, iw * .6, 1.6, id * .6, { c: '#7d1f2a', cls: 'inner', part: 'tray' });
     if (o.falseBack) box(model, 0, (I.y0 + I.y1) / 2, I.z0 + .9, iw * .7, ih * .35, 1.2, { c: ic, cls: 'secret', part: 'falseBack' });
@@ -383,7 +383,7 @@ export function mountBuilder(root, cfg) {
         if (o.shelfInside && rh > 12) box(model, cx, y0 + rh * .3, zc, cw - .6, .5, id - .6, { c: ic, cls: 'inner', part });
         if (b.secret) { const sh = Math.min(4, rh * .22); secretDrawer(model, cx, y1 - sh / 2 - .4, D / 2 - .9, cw - .9, sh, id - 1.6, ic, ic, part); }
         const label = String(num++).padStart(2, '0'), big = rh > 22;
-        const g = door(model, x0 + .15, cy, D / 2, cw - .3, rh - .3, .6, 'left', part, 105, { c, front: (f) => {
+        const g = door(model, x0 + .75, cy, D / 2, cw - 1.5, rh, .6, 'left', part, 105, { c, front: (f) => {
           f.classList.add('door-front');
           if (o.vents) el('div', 'vents', f);
           if (o.plates) { const p = el('div', 'plate', f); p.textContent = label; if (big) { p.style.top = '14%'; p.style.height = '5%'; } }
@@ -391,7 +391,7 @@ export function mountBuilder(root, cfg) {
           if (b.lock) lockAt(f, smallLock(), 70, big ? 47 : 52, state.lock === 'key' ? 16 : 14);
         } });
         g.dataset.openIdx = String(idx++); g.dataset.big = b.secret || big ? '1' : ''; if (b.door) g.dataset.door = b.door;
-      }, (y, part) => box(model, cx, y, zc, cw - .2, .5, id, { c, cls: 'inner', part }));
+      }, (y, part) => box(model, cx, y, zc, cw - .2, .5, id, { c, cls: 'inner', part }), 1.5);
     }
   }
 
@@ -404,9 +404,9 @@ export function mountBuilder(root, cfg) {
     let n = 0;
     stack(list, 'main', I.y0, I.y1, (b, y0, y1, part, i) => {
       const dh = y1 - y0, cy = (y0 + y1) / 2, rel = Math.max(.4, dh / 11);
-      if (b.k === 'hidden') { secretDrawer(model, 0, cy, D / 2 + .2, fw, dh - .35, id - 1, c, ic, part); return; }
+      if (b.k === 'hidden') { secretDrawer(model, 0, cy, D / 2 + .2, fw, dh, id - 1, c, ic, part); return; }
       const hasLock = o.central ? i === firstLock : b.lock;
-      drawer(model, 0, cy, D / 2 + .2, fw, dh - .35, id - 1, c, ic, (id - 1) * Math.max(.3, .72 - n++ * .08), part, (f) => {
+      drawer(model, 0, cy, D / 2 + .2, fw, dh, id - 1, c, ic, (id - 1) * Math.max(.3, .72 - n++ * .08), part, (f) => {
         if (o.labels) put(f, 'label', { left: '8%', top: '18%', width: '18%', height: Math.min(30, 20 / rel) + '%' });
         if (o.handle === 'oval') put(f, 'c oval', { left: '50%', top: '60%', width: '30%', height: Math.min(40, 22 / rel) + '%' });
         else if (o.handle === 'bar') put(f, 'handle', { left: '35%', right: '35%', top: '56%', height: Math.min(18, 9 / rel) + '%' });
@@ -417,7 +417,7 @@ export function mountBuilder(root, cfg) {
           if (o.keys && state.lock === 'key') put(f, 'hkey', { left: lx - 1 + '%', top: ly + 2 + '%', height: Math.min(30, 16 / rel) + '%' });
         }
       });
-    });
+    }, (y, part) => box(model, 0, y, (I.z0 + I.z1) / 2, fw, .5, id, { c, cls: 'inner', part }));
     if (o.central) box(model, I.x1 - .6, (I.y0 + I.y1) / 2, D / 2 - 1.2, .5, I.y1 - I.y0 - 1, .5, { c: '#9a9f9d', cls: 'inner' });
   }
 
@@ -447,7 +447,7 @@ export function mountBuilder(root, cfg) {
         if (b.k === 'shelf') { box(model, px, z - .4, -1, pw - .6, .8, D - 4, { c: shelfC, cls: 'skin', part }); return; }
         if (b.k === 'hidden') { secretDrawer(model, px, cy, D / 2 - 1.3, pw - .4, dh - .3, D - 6, c, ic, part); return; }
         drawer(model, px, cy, D / 2 - 1.3, pw - .4, dh - .3, D - 5, c, ic, (D - 5) * .65, part, drawerFront(b.lock, b.k === 'deep'));
-      });
+      }, (y, part) => box(model, px, y, -1, pw - .4, .5, D - 5, { c, cls: 'inner', part }));
     }
     const leftEdge = has('left') ? -W / 2 + pw + .4 : -W / 2 + (o.legs === 'panel' ? legT + .4 : 1);
     const rightEdge = has('right') ? W / 2 - pw - .4 : W / 2 - (o.legs === 'panel' ? legT + .4 : 1);
