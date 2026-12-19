@@ -107,14 +107,14 @@ export function mountBuilder(root, cfg) {
     const col = (key, label, extra = {}) => ({ key, label, accepts: parts, max: 8, ...extra });
     switch (state.type) {
       case 'almirah': return o.partition ? [col('left', 'Left side'), col('right', 'Right side')] : [col('main', 'Inside')];
-      case 'lockers': return Array.from({ length: o.ncols }, (_, i) => col('c' + i, 'Column ' + (i + 1)));
+      case 'lockers': return Array.from({ length: o.ncols }, (_, i) => col('c' + i, 'Column ' + (i + 1), { max: 12 }));
       case 'table': {
         const ped = ['drawer', 'locker', 'deep', 'cubby', 'shelf', 'hidden'];
         return [col('left', 'Left pedestal', { accepts: ped, max: 4, empty: 'Empty = legs' }),
           col('centre', 'Under top', { accepts: ['drawer', 'shelf', 'hidden', 'keyboard'], max: 2, empty: 'Plain rail', noSize: true }),
           col('right', 'Right pedestal', { accepts: ped, max: 4, empty: 'Empty = legs' })];
       }
-      case 'cabinet': return [col('main', 'Drawers', { max: 7 })];
+      case 'cabinet': return [col('main', 'Drawers', { max: 10 })];
       default: return [col('main', 'Inside')];
     }
   }
@@ -1133,7 +1133,7 @@ export function mountBuilder(root, cfg) {
       T.opt = () => ({ ...base(), slots: { top: P.lock, middle: 'lever', bottom: 'key' } });
     }
     if (P.drawers && P.type === 'cabinet') {
-      const base = T.opt, n = Math.max(1, Math.min(7, P.drawers));
+      const base = T.opt, n = Math.max(1, Math.min(10, P.drawers));
       T.opt = () => ({ ...base(), cols: { main: fill(n, 'drawer', true) } });
     }
     selectType(P.type);
