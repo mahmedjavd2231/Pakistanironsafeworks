@@ -16,8 +16,8 @@ export function mountBuilder(root, cfg) {
   const POS = [['top', 'Top'], ['middle', 'Middle'], ['bottom', 'Bottom']];
   const COLOURS = [['Classic beige', '#CDBB93'], ['Ivory', '#E6DFCC'], ['Steel grey', '#8E9693'], ['Silver', '#B9BFBD']];
   const colour = (name) => COLOURS.find((c) => c[0] === name);
-  const LOCK_NAMES = { key: 'Key lock', dial: 'Combination dial', digital: 'Digital keypad', hasp: 'Padlock hasp' };
-  const isLock = (v) => v === 'key' || v === 'dial' || v === 'digital';
+  const LOCK_NAMES = { key: 'Key lock', dial: 'Combination dial', digital: 'Digital keypad', hasp: 'Padlock hasp', hybrid: 'Hybrid lock' };
+  const isLock = (v) => v === 'key' || v === 'dial' || v === 'digital' || v === 'hybrid';
   const SAFE_LOCK_LIMIT = 21; // up to 21″ tall: 1 lock; taller: 2 locks
 
   /** Every part that can be dragged onto the board. w = share of free space when size is "Auto". */
@@ -31,7 +31,7 @@ export function mountBuilder(root, cfg) {
     cubby: { name: 'Open shelf', w: 1.4 }, keyboard: { name: 'Keyboard tray', w: .5, fixed: true },
     hidden: { name: 'Hidden compartment', w: .9 },
     lock: { name: 'Lock', tool: true }, lever: { name: 'Lever', tool: true },
-    key: { name: 'Key lock', tool: true }, dial: { name: 'Combination', tool: true }, digital: { name: 'Digital', tool: true },
+    key: { name: 'Key lock', tool: true }, dial: { name: 'Combination', tool: true }, hybrid: { name: 'Hybrid lock', tool: true }, digital: { name: 'Digital', tool: true },
   };
   /** Small / Medium / Large heights in inches (per item where it differs). */
   const SIZES = {
@@ -53,6 +53,7 @@ export function mountBuilder(root, cfg) {
     lever: '<circle cx="12" cy="8" r="4"/><path d="M12 12v9"/>',
     key: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="2"/><path d="M12 12v4"/>',
     dial: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M21 12h-2M12 21v-2M3 12h2"/>',
+    hybrid: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M21 12h-2M12 21v-2M3 12h2"/>',
     digital: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h.01M12 8h.01M15 8h.01M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>',
   };
   const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
@@ -62,15 +63,15 @@ export function mountBuilder(root, cfg) {
   const TYPES = {
     safe: {
       label: 'Iron Safe', note: 'Lever + locks', size: { h: [6, 100, 36], w: [6, 60, 24], d: [6, 50, 20] }, wall: 2.2, door: 3.2, plinth: 2,
-      locks: ['key', 'dial', 'digital'], lock: 'key', colour: 'Classic beige',
+      locks: ['key', 'dial', 'digital', 'hybrid'], lock: 'key', colour: 'Classic beige',
       sizes: { drawer: [3, 4, 6], drawers2: [3, 4, 6], locker: [6, 9, 12], lockers2: [6, 9, 12], shelf: [5, 8, 12], hidden: [2, 3, 4] },
-      palette: ['key', 'dial', 'digital', 'lever', 'shelf', 'drawer', 'drawers2', 'locker', 'lockers2', 'hidden'],
+      palette: ['key', 'dial', 'digital', 'hybrid', 'lever', 'shelf', 'drawer', 'drawers2', 'locker', 'lockers2', 'hidden'],
       opt: () => ({ hinge: 'right', pull: true, bolts: 4, crest: true, slots: { top: 'key', middle: 'lever', bottom: 'dial' },
         cols: { main: [B('locker'), B('shelf'), B('drawer'), B('shelf')] }, tray: false, falseBack: false }),
     },
     almirah: {
       label: 'Almirah', note: 'Tall cupboard', size: { h: [30, 120, 78], w: [12, 72, 36], d: [10, 40, 20] }, wall: .9, door: 1.1, plinth: 3,
-      locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey',
+      locks: ['key', 'digital', 'dial', 'hybrid'], lock: 'key', colour: 'Steel grey',
       palette: ['lock', 'shelf', 'kit', 'rod', 'drawer', 'drawers2', 'locker', 'lockers2', 'hidden'],
       opt: () => ({ doors: 2, hinge: 'left', partition: true, handle: 'lever', handlePos: 'middle', mirror: false,
         // Default: a small drawer on the left half and a small locker on the right half.
@@ -78,7 +79,7 @@ export function mountBuilder(root, cfg) {
     },
     cabinet: {
       label: 'File Cabinet', note: 'Pull-out drawers', size: { h: [8, 80, 52], w: [4, 50, 18], d: [6, 40, 24] }, wall: .8, plinth: 2,
-      locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey', weights: { hidden: .45 },
+      locks: ['key', 'digital', 'dial', 'hybrid'], lock: 'key', colour: 'Steel grey', weights: { hidden: .45 },
       sizes: { drawer: [8, 11, 14], deep: [14, 17, 20], shallow: [4, 6, 8], hidden: [2, 3, 4] },
       palette: ['lock', 'drawer', 'locker', 'deep', 'shallow', 'hidden'],
       opt: () => ({ cols: { main: fill(4, 'drawer', true) }, handle: 'oval', central: false, lockPlace: 'above', keys: true, labels: true }),
@@ -92,7 +93,7 @@ export function mountBuilder(root, cfg) {
     },
     table: {
       label: 'Office Table', note: 'Steel desk', size: { h: [18, 50, 30], w: [18, 120, 54], d: [12, 60, 30] },
-      locks: ['key', 'digital', 'dial'], lock: 'key', colour: 'Steel grey', weights: { drawer: 1, deep: 1.8, hidden: .55 },
+      locks: ['key', 'digital', 'dial', 'hybrid'], lock: 'key', colour: 'Steel grey', weights: { drawer: 1, deep: 1.8, hidden: .55 },
       sizes: { drawer: [4, 6, 8], deep: [10, 12, 14], cubby: [6, 8, 10], hidden: [2, 3, 4] },
       palette: ['lock', 'drawer', 'locker', 'deep', 'cubby', 'shelf', 'hidden', 'keyboard'],
       opt: () => ({ cols: { left: [], centre: [], right: [B('drawer', true), B('drawer'), B('deep')] }, legs: 'panel', top: 'wood', modesty: true, cable: true }),
@@ -227,9 +228,9 @@ export function mountBuilder(root, cfg) {
   }
   /** Lock centred at (x%, y%) of a face; size = % of the face width. */
   function lockAt(f, kind, x, y, size) {
-    if (kind === 'dial' || kind === 'digital') {
+    if (kind === 'dial' || kind === 'digital' || kind === 'hybrid') {
       const L = put(f, 'c svgl', { left: x + '%', top: y + '%', width: size * (kind === 'dial' ? 1.45 : 1.5) + '%' });
-      L.innerHTML = kind === 'dial' ? DIAL_SVG : KEYPAD_SVG; return L;
+      L.innerHTML = kind === 'digital' ? KEYPAD_SVG : DIAL_SVG; return L;
     }
     const cls = { key: 'c knob', hasp: 'c lk-hasp', cyl: 'c cyl' }[kind];
     return put(f, cls, { left: x + '%', top: y + '%', width: size * { key: 1, hasp: .9, cyl: .7 }[kind] + '%' });
@@ -743,7 +744,7 @@ export function mountBuilder(root, cfg) {
     if (state.type === 'safe') {
       const c = card('Door: locks & lever');
       el('p', 'note', c).textContent = 'Choose what goes in each place on the door. Each lock can be a different type.';
-      for (const [s, name] of POS) seg(c, name, o.slots[s], [['key', 'Key lock'], ['dial', 'Combination'], ['digital', 'Digital'], ['lever', 'Lever'], ['empty', 'None']], (v) => setSlot(s, v));
+      for (const [s, name] of POS) seg(c, name, o.slots[s], [['key', 'Key lock'], ['dial', 'Combination'], ['digital', 'Digital'], ['hybrid', 'Hybrid'], ['lever', 'Lever'], ['empty', 'None']], (v) => setSlot(s, v));
       const d = card('Door build');
       seg(d, 'Hinges on', o.hinge, [['right', 'Right'], ['left', 'Left']], pick('hinge'));
       stepper(d, 'Locking bolts', o.bolts, 2, 6, pick('bolts'));
@@ -940,7 +941,7 @@ export function mountBuilder(root, cfg) {
   function lockFig(ctx, v, x, y, r) {
     ctx.lineWidth = 2;
     if (v === 'key') { ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(x, y, r * .75, 0, 7); ctx.fill(); ctx.fillStyle = '#777'; ctx.fillRect(x - 2, y - r * .3, 4, r * .6); }
-    if (v === 'dial') { ctx.fillStyle = '#D9D9D9'; ctx.strokeStyle = '#555'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#333'; for (let i = 0; i < 20; i++) { const a = (i / 20) * Math.PI * 2; ctx.beginPath(); ctx.moveTo(x + Math.sin(a) * r * .92, y - Math.cos(a) * r * .92); ctx.lineTo(x + Math.sin(a) * r * .78, y - Math.cos(a) * r * .78); ctx.stroke(); } ctx.fillStyle = '#0B0B0B'; ctx.beginPath(); ctx.arc(x, y, r * .5, 0, 7); ctx.fill(); }
+    if (v === 'dial' || v === 'hybrid') { ctx.fillStyle = '#D9D9D9'; ctx.strokeStyle = '#555'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#333'; for (let i = 0; i < 20; i++) { const a = (i / 20) * Math.PI * 2; ctx.beginPath(); ctx.moveTo(x + Math.sin(a) * r * .92, y - Math.cos(a) * r * .92); ctx.lineTo(x + Math.sin(a) * r * .78, y - Math.cos(a) * r * .78); ctx.stroke(); } ctx.fillStyle = '#0B0B0B'; ctx.beginPath(); ctx.arc(x, y, r * .5, 0, 7); ctx.fill(); }
     if (v === 'digital') { ctx.fillStyle = '#D9D9D9'; ctx.strokeStyle = '#555'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#111'; rr(ctx, x - r * .45, y - r * .62, r * .95, r * 1.24, 4); ctx.fill(); ctx.fillStyle = '#ddd'; for (let i = 0; i < 12; i++) ctx.fillRect(x - r * .33 + (i % 3) * r * .3, y - r * .5 + Math.floor(i / 3) * r * .29, r * .16, r * .14); }
     if (v === 'lever') { ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(x, y, r * .65, 0, 7); ctx.fill(); rr(ctx, x - r * .2, y, r * .4, r * 1.7, 5); ctx.fill(); }
   }
@@ -1128,7 +1129,7 @@ export function mountBuilder(root, cfg) {
       T.size[k] = [Math.min(T.size[k][0], v), Math.max(T.size[k][1], v), v];
     }
     if (P.lock && T.locks.includes(P.lock)) T.lock = P.lock;
-    if (P.type === 'safe' && (P.lock === 'digital' || P.lock === 'dial')) {
+    if (P.type === 'safe' && (P.lock === 'digital' || P.lock === 'dial' || P.lock === 'hybrid')) {
       const base = T.opt;
       T.opt = () => ({ ...base(), slots: { top: P.lock, middle: 'lever', bottom: 'key' } });
     }
