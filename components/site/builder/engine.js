@@ -163,6 +163,38 @@ export function mountBuilder(root, cfg) {
   <circle cx="50" cy="50" r="22" fill="url(#dlg-k)" stroke="#9c9c9c" stroke-width="1.6"/>
   <path d="M50 6.5 47.6 2.5h4.8z" fill="#111"/></svg>`;
   })();
+  // Hybrid lock: steel bezel with 0-9 ring, black dial face with 0-90 numbers, red indicators, "SAFES COMBINATION" arc.
+  const HYBRID_SVG = (() => {
+    let ticks = '', outer = '', face = '';
+    for (let i = 0; i < 60; i++) {
+      const a = (i * 6 * Math.PI) / 180, r2 = i % 5 === 0 ? 22.5 : 24.5;
+      ticks += `<line x1="${(50 + 26 * Math.sin(a)).toFixed(2)}" y1="${(50 - 26 * Math.cos(a)).toFixed(2)}" x2="${(50 + r2 * Math.sin(a)).toFixed(2)}" y2="${(50 - r2 * Math.cos(a)).toFixed(2)}"/>`;
+    }
+    for (let n = 0; n < 10; n++) {
+      const a = (n * 36 * Math.PI) / 180, x = 50 + 42 * Math.sin(a), y = 50 - 42 * Math.cos(a);
+      outer += `<text x="${x.toFixed(2)}" y="${(y + 1.6).toFixed(2)}" text-anchor="middle" font-size="5" font-weight="700" fill="${n % 2 ? '#c8c8c8' : '#d2232a'}">${n}</text>`;
+    }
+    for (let n = 0; n < 100; n += 10) {
+      const a = (n * 3.6 * Math.PI) / 180, x = 50 + 17.5 * Math.sin(a), y = 50 - 17.5 * Math.cos(a);
+      face += `<text x="${x.toFixed(2)}" y="${(y + 1.1).toFixed(2)}" text-anchor="middle" font-size="3.4" font-weight="700" fill="#e9e9e9">${n}</text>`;
+    }
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs>
+  <radialGradient id="hy-steel" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".55" stop-color="#9a9a9a"/><stop offset="1" stop-color="#4a4a4a"/></radialGradient>
+  <radialGradient id="hy-face" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#4a4a4a"/><stop offset="1" stop-color="#0d0d0d"/></radialGradient>
+  <radialGradient id="hy-hub" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#b5b5b5"/><stop offset="1" stop-color="#5c5c5c"/></radialGradient>
+  <path id="hy-arc" d="M 20 78 Q 50 98 80 78" fill="none"/></defs>
+  <circle cx="50" cy="50" r="49" fill="url(#hy-steel)"/>
+  <circle cx="50" cy="50" r="47.5" fill="none" stroke="#2a2a2a" stroke-width=".6"/>
+  ${outer}
+  <circle cx="50" cy="50" r="30" fill="url(#hy-face)" stroke="#202020" stroke-width="1"/>
+  <g stroke="#e6e6e6" stroke-width=".5">${ticks}</g>
+  ${face}
+  <circle cx="8" cy="46" r="2.6" fill="#d2232a"/><circle cx="8" cy="56" r="2.6" fill="#d2232a"/>
+  <circle cx="50" cy="50" r="13" fill="url(#hy-hub)" stroke="#333" stroke-width=".6"/>
+  <path d="M46.5 50 L50 46 L53.5 50 L50 54 Z" fill="#b8913f" stroke="#5c4212" stroke-width=".4"/>
+  <text font-size="4" font-weight="800" letter-spacing=".5" fill="#f2f2f2"><textPath href="#hy-arc" startOffset="50%" text-anchor="middle">SAFES COMBINATION</textPath></text>
+</svg>`;
+  })();
   const KEYPAD_SVG = (() => {
     const keys = [['1', ''], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'], ['7', 'PRS'], ['8', 'TUV'], ['9', 'WXY'], ['*', ''], ['0', 'Z'], ['#', '']];
     let k = '';
@@ -230,7 +262,7 @@ export function mountBuilder(root, cfg) {
   function lockAt(f, kind, x, y, size) {
     if (kind === 'dial' || kind === 'digital' || kind === 'hybrid') {
       const L = put(f, 'c svgl', { left: x + '%', top: y + '%', width: size * (kind === 'dial' ? 1.45 : 1.5) + '%' });
-      L.innerHTML = kind === 'digital' ? KEYPAD_SVG : DIAL_SVG; return L;
+      L.innerHTML = kind === 'digital' ? KEYPAD_SVG : kind === 'hybrid' ? HYBRID_SVG : DIAL_SVG; return L;
     }
     const cls = { key: 'c knob', hasp: 'c lk-hasp', cyl: 'c cyl' }[kind];
     return put(f, cls, { left: x + '%', top: y + '%', width: size * { key: 1, hasp: .9, cyl: .7 }[kind] + '%' });
