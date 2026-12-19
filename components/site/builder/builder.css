@@ -6,7 +6,7 @@
   --b-wa: rgb(var(--whatsapp)); --b-font: var(--font-body);
   color: var(--b-ink); font-family: var(--b-font);
 }
-.bld h1, .bld .bld-title { font-family: var(--font-heading); text-transform: uppercase; letter-spacing: 0; }
+.bld h1, .bld .bld-title { font-family: var(--font-heading); font-weight: 400; text-transform: uppercase; letter-spacing: 0; }
 .bld button, .bld input, .bld select { font: inherit; color: inherit; }
 
 .bld button, .bld input, .bld select { font: inherit; color: inherit; }

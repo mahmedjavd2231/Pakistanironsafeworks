@@ -108,19 +108,19 @@ export interface FontOption {
 }
 
 export const HEADING_FONTS: FontOption[] = [
-  { id: 'barlow', title: 'Barlow Condensed (strong, industrial — current)', cssVar: '--font-barlow', fallback: 'sans-serif' },
-  { id: 'oswald', title: 'Oswald (tall, bold)', cssVar: '--font-oswald', fallback: 'sans-serif' },
-  { id: 'montserrat', title: 'Montserrat (wide, modern)', cssVar: '--font-montserrat', fallback: 'sans-serif' },
+  { id: 'barlow', title: 'Barlow Condensed (strong, industrial — current)', cssVar: '--font-barlow', fallback: 'Arial, Helvetica, sans-serif' },
+  { id: 'oswald', title: 'Oswald (tall, bold)', cssVar: '--font-oswald', fallback: 'Arial, Helvetica, sans-serif' },
+  { id: 'montserrat', title: 'Montserrat (wide, modern)', cssVar: '--font-montserrat', fallback: 'Arial, Helvetica, sans-serif' },
   { id: 'roboto-slab', title: 'Roboto Slab (sturdy, traditional)', cssVar: '--font-roboto-slab', fallback: 'serif' },
   { id: 'playfair', title: 'Playfair Display (elegant, premium)', cssVar: '--font-playfair', fallback: 'serif' },
-  { id: 'inter', title: 'Inter (same as body text)', cssVar: '--font-inter', fallback: 'sans-serif' },
+  { id: 'inter', title: 'Inter (same as body text)', cssVar: '--font-inter', fallback: 'Arial, Helvetica, sans-serif' },
 ];
 
 export const BODY_FONTS: FontOption[] = [
-  { id: 'inter', title: 'Inter (clear, modern — current)', cssVar: '--font-inter', fallback: 'system-ui, sans-serif' },
-  { id: 'roboto', title: 'Roboto (familiar on Android)', cssVar: '--font-roboto', fallback: 'system-ui, sans-serif' },
-  { id: 'open-sans', title: 'Open Sans (friendly)', cssVar: '--font-open-sans', fallback: 'system-ui, sans-serif' },
-  { id: 'source-sans', title: 'Source Sans 3 (compact)', cssVar: '--font-source-sans', fallback: 'system-ui, sans-serif' },
+  { id: 'inter', title: 'Inter (clear, modern — current)', cssVar: '--font-inter', fallback: 'Arial, Helvetica, sans-serif' },
+  { id: 'roboto', title: 'Roboto (familiar on Android)', cssVar: '--font-roboto', fallback: 'Arial, Helvetica, sans-serif' },
+  { id: 'open-sans', title: 'Open Sans (friendly)', cssVar: '--font-open-sans', fallback: 'Arial, Helvetica, sans-serif' },
+  { id: 'source-sans', title: 'Source Sans 3 (compact)', cssVar: '--font-source-sans', fallback: 'Arial, Helvetica, sans-serif' },
 ];
 
 export const DEFAULT_HEADING_FONT = 'barlow';
