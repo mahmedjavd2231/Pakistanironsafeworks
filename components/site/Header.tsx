@@ -195,7 +195,7 @@ export function Header({ logoSrc = '/brand/pisw-logo.png' }: { logoSrc?: string 
             </div>
 
             <p className="text-center text-xs text-steel-600 pt-2">
-              Furniture Market, Panjrapur Road, Aram Bagh, Karachi
+              Panjrapur Road, Aram Bagh (Furniture Market), Karachi, Pakistan
             </p>
           </div>
         </div>
