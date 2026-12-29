@@ -273,17 +273,21 @@ export function HeroPicker({ items, themes, title, phoneTel }: HeroPickerProps) 
     const lettersEm = (el.scrollWidth - gapPx) / fontSize;
     const small = window.matchMedia(SMALL_LAYOUT).matches;
     const u = frameUnit(root);
-    const [maxPx, basePx] = small ? [390 * u, 74 * u] : [1340 * u, 175 * u];
-    // Every product name uses the same size: the longest name sets it, so the others match it.
-    const ctx = document.createElement('canvas').getContext('2d');
-    const family = getComputedStyle(el).fontFamily;
+    const [maxPx, basePx] = small ? [390 * u, 74 * u] : [1180 * u, 175 * u];
+    // Every product name uses the same size: the longest name (measured in the real font) sets it.
     let worst = Math.max(lettersEm, 0.01);
-    if (ctx && !small) {
-      ctx.font = `900 100px ${family}`;
+    if (!small) {
+      worst = 0.01;
+      const probe = document.createElement('span');
+      probe.className = 'hp-giant-in';
+      probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;top:0;font-size:100px;display:inline-block;grid-template-columns:none;white-space:nowrap;';
+      root.appendChild(probe);
       for (const item of items) {
-        const chars = item.name.replace(/\s/g, '').length;
-        worst = Math.max(worst, ctx.measureText(item.name).width / 100 - 0.05 * chars);
+        probe.textContent = item.name;
+        worst = Math.max(worst, probe.getBoundingClientRect().width / 100 * 1.04);
       }
+      probe.remove();
     }
     const gk = small ? 1 : (maxPx - gapPx) / (worst * basePx);
     el.style.setProperty('--gk', String(Math.max(0.2, Math.min(1, gk))));
