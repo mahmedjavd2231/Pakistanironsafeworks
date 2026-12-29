@@ -274,7 +274,7 @@ export function HeroPicker({ items, themes, title, phoneTel }: HeroPickerProps) 
     const small = window.matchMedia(SMALL_LAYOUT).matches;
     const u = frameUnit(root);
     const [maxPx, basePx] = small ? [390 * u, 74 * u] : [1340 * u, 175 * u];
-    const gk = (maxPx - gapPx) / (Math.max(lettersEm, 0.01) * basePx);
+    const gk = small ? 1 : (maxPx - gapPx) / (Math.max(lettersEm, 0.01) * basePx);
     el.style.setProperty('--gk', String(Math.max(0.2, Math.min(1, gk))));
   }, []);
 

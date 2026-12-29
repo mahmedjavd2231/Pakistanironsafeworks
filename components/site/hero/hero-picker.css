@@ -405,7 +405,13 @@
   .hp-giant, .hp-shoe, .hp-shadow { position: absolute; left: 50%; translate: -50% -50%; }
   /* The name peeks out above the picture. */
   .hp-giant { top: 15%; }
-  .hp-giant-in { font-size: calc(74 * var(--u) * var(--gk, 1)); }
+  .hp-giant-in {
+    grid-template-columns: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    column-gap: .22em; row-gap: .04em; width: calc(380 * var(--u)); white-space: normal; text-align: center;
+    font-size: calc(40 * var(--u)); letter-spacing: -.03em;
+  }
+  .hp-gap { display: none; }
+  .hp-w { white-space: nowrap; }
   .hp-gap { width: calc(14 * var(--u)); }
   .hp-shoe { top: 59%; --sw: calc(300 * var(--u)); }
   .hp-shadow { top: 96%; }
