@@ -13,7 +13,7 @@ export function MapEmbed() {
 
   const embedUrl =
     process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL ||
-    'https://maps.google.com/maps?q=Pakistan%20Iron%20Safe%20Works,%20Furniture%20Market,%20Panjrapur%20Road,%20Arambagh%20Road,%20Karachi&t=&z=16&ie=UTF8&iwloc=&output=embed';
+    'https://maps.google.com/maps?q=Pakistan%20Iron%20Safe%20Works,%20Panjrapur%20Road,%20Aram%20Bagh%20(Furniture%20Market),%20Karachi,%20Pakistan&t=&z=16&ie=UTF8&iwloc=&output=embed';
 
   return (
     <div className="relative w-full rounded-lg overflow-hidden border border-steel-200 bg-steel-50 aspect-[16/10] sm:aspect-[16/9] shadow-card">

@@ -103,7 +103,7 @@ export default async function QuotePage({
               </div>
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-brass-600 mt-0.5 flex-shrink-0" aria-hidden="true" />
-                <span>Showroom: Furniture Market, Panjrapur Road, Aram Bagh, Karachi</span>
+                <span>Showroom: Panjrapur Road, Aram Bagh (Furniture Market), Karachi, Pakistan</span>
               </div>
             </div>
           </div>

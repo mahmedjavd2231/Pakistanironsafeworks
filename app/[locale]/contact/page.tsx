@@ -12,7 +12,7 @@ import { Link } from '@/i18n/routing';
 export const metadata: Metadata = {
   title: 'Contact Us & Showroom Location | Pakistan Iron Safe Works Karachi',
   description:
-    'Visit Pakistan Iron Safe Works in Furniture Market, Aram Bagh, Karachi. Call 0333 3814911 or WhatsApp 0300 2224060 for pricing and custom safe orders.',
+    'Visit Pakistan Iron Safe Works at Panjrapur Road, Aram Bagh (Furniture Market), Karachi. Call 0333 3814911 or WhatsApp 0300 2224060 for pricing and custom safe orders.',
 };
 
 export default async function ContactPage({
@@ -99,7 +99,7 @@ export default async function ContactPage({
             </p>
           </div>
           <span className="mt-4 text-xs font-semibold text-brass-600">
-            Furniture Market Karachi
+            Aram Bagh (Furniture Market), Karachi
           </span>
         </div>
 
@@ -137,7 +137,7 @@ export default async function ContactPage({
             Visiting Instructions
           </h2>
           <p className="text-xs sm:text-sm text-steel-600 leading-relaxed">
-            We are located in the heart of Aram Bagh Furniture Market on Panjrapur Road. You can easily find parking along the market access lanes.
+            We are located in the heart of Aram Bagh (Furniture Market) on Panjrapur Road. You can easily find parking along the market access lanes.
           </p>
 
           <div className="pt-2">

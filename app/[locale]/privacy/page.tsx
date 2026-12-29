@@ -67,7 +67,7 @@ export default async function PrivacyPage({
           <br />
           <strong>Pakistan Iron Safe Works</strong>
           <br />
-          Furniture Market, Panjrapur Road, Aram Bagh, Karachi, Pakistan
+          Panjrapur Road, Aram Bagh (Furniture Market), Karachi, Pakistan
           <br />
           Phone: +92 333 3814911
           <br />
