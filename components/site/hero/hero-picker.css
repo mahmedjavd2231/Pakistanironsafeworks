@@ -263,7 +263,7 @@
 .hp-disc img { width: 100%; height: 100%; object-fit: cover; }
 /* Cut-out thumbnails: just the product, no disc behind it. */
 .hp-disc-cut { background: none; border: 0; box-shadow: none; overflow: visible; }
-.hp-disc-cut img { object-fit: contain; padding: 8%; filter: drop-shadow(0 calc(3 * var(--u)) calc(4 * var(--u)) color-mix(in srgb, var(--hp-sh) 25%, transparent)); }
+.hp-disc-cut img { object-fit: contain; padding: 3%; filter: drop-shadow(0 calc(3 * var(--u)) calc(4 * var(--u)) color-mix(in srgb, var(--hp-sh) 25%, transparent)); }
 .hp-thumb:not(.is-on):hover .hp-disc { scale: 1.07; }
 .hp-thumb.is-on .hp-disc { scale: .88; box-shadow: none; }
 
