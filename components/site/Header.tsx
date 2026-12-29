@@ -62,13 +62,13 @@ export function Header({ logoSrc = '/brand/pisw-logo.png' }: { logoSrc?: string 
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 h-14 sm:h-[72px] motion-safe:transition-[background-color,box-shadow,border-color] motion-safe:duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 h-[92px] sm:h-[112px] lg:h-[72px] motion-safe:transition-[background-color,box-shadow,border-color] motion-safe:duration-300 ${
         isSolid
           ? 'bg-paper/95 backdrop-blur-md shadow-subtle border-b border-steel-100'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-container mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
+      <div className="max-w-container mx-auto h-14 sm:h-[72px] lg:h-full px-3 sm:px-6 flex items-center justify-between gap-2">
         <Link href="/" className="flex min-w-0 items-center gap-1.5 sm:gap-2 group focus:outline-none">
           <div className="relative h-7 w-7 sm:h-9 sm:w-9 shrink-0">
             <Image
@@ -136,13 +136,36 @@ export function Header({ logoSrc = '/brand/pisw-logo.png' }: { logoSrc?: string 
           </button>
         </div>
       </div>
+      {/* Quick links for phones and tablets, so visitors reach the main pages without opening the menu. */}
+      <nav aria-label="Quick Navigation" className="lg:hidden h-9 sm:h-10 border-t border-steel-100 overflow-x-auto [scrollbar-width:none]">
+        <div className="flex h-full items-center gap-4 px-3 sm:px-6 whitespace-nowrap">
+          {navLinks
+            .filter((l) => l.href !== '/' && l.href !== '/privacy' && l.href !== '/terms')
+            .map((link) => {
+              const isActive = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`text-sm font-medium border-b-2 pb-0.5 ${
+                    isActive ? 'text-steel-900 font-semibold border-brass-500' : 'text-steel-700 border-transparent'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+        </div>
+      </nav>
+
 
       {/* The header's backdrop blur makes it the containing block for this fixed panel,
           so `bottom-0` would stop at the header's edge. An explicit height fills the screen. */}
       {mobileMenuOpen && (
         <div
           id="mobile-navigation"
-          className="lg:hidden fixed inset-x-0 top-14 sm:top-[72px] h-[calc(100dvh-3.5rem)] sm:h-[calc(100dvh-72px)] z-40 flex flex-col bg-paper border-t border-steel-100 px-4 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] overflow-y-auto"
+          className="lg:hidden fixed inset-x-0 top-[92px] sm:top-[112px] h-[calc(100dvh-92px)] sm:h-[calc(100dvh-112px)] z-40 flex flex-col bg-paper border-t border-steel-100 px-4 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
