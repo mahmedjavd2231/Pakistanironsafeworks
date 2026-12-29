@@ -108,7 +108,7 @@ export default async function LocaleLayout({
             {tCommon('skipToContent')}
           </a>
           <Header logoSrc={logoSrc} />
-          <main id="main-content" tabIndex={-1} className="focus:outline-none flex-1 pt-14 sm:pt-[72px] pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
+          <main id="main-content" tabIndex={-1} className="focus:outline-none flex-1 pt-[92px] sm:pt-[112px] lg:pt-[72px] pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
             {children}
           </main>
           <Footer logoSrc={logoSrc} />
