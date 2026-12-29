@@ -23,6 +23,58 @@ import {
 } from 'lucide-react';
 import './hero-picker.css';
 
+/**
+ * Renders a product image. For cut-outs (transparent PNG/WebP) the transparent margins are trimmed
+ * in the browser first, so a small or wide picture fills its frame the same way as a tall one.
+ */
+type ImageProps = React.ComponentProps<typeof Image>;
+function CutoutImage({ src, trim, ...rest }: Omit<ImageProps, 'src'> & { src: string; trim: boolean }) {
+  const [trimmed, setTrimmed] = useState<string | null>(null);
+  useEffect(() => {
+    if (!trim) return;
+    let alive = true;
+    const img = new window.Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        const w0 = img.naturalWidth, h0 = img.naturalHeight;
+        const c = document.createElement('canvas');
+        c.width = w0;
+        c.height = h0;
+        const cx = c.getContext('2d');
+        if (!cx) return;
+        cx.drawImage(img, 0, 0);
+        const d = cx.getImageData(0, 0, w0, h0).data;
+        let x0 = w0, y0 = h0, x1 = -1, y1 = -1;
+        for (let y = 0; y < h0; y++) {
+          for (let x = 0; x < w0; x++) {
+            if (d[(y * w0 + x) * 4 + 3] > 24) {
+              if (x < x0) x0 = x;
+              if (x > x1) x1 = x;
+              if (y < y0) y0 = y;
+              if (y > y1) y1 = y;
+            }
+          }
+        }
+        if (x1 < 0) return;
+        const w = x1 - x0 + 1, h = y1 - y0 + 1, pad = Math.round(Math.max(w, h) * 0.02);
+        const out = document.createElement('canvas');
+        out.width = w + pad * 2;
+        out.height = h + pad * 2;
+        out.getContext('2d')?.drawImage(c, x0, y0, w, h, pad, pad, w, h);
+        if (alive) setTrimmed(out.toDataURL('image/webp', 0.92));
+      } catch {
+        /* Unsupported or blocked image: keep the original. */
+      }
+    };
+    img.src = src;
+    return () => {
+      alive = false;
+    };
+  }, [src, trim]);
+  return <Image {...rest} src={trimmed ?? src} unoptimized={rest.unoptimized || trimmed !== null} />;
+}
+
 export interface HeroTheme {
   name: string;
   bgA: string;
@@ -562,7 +614,8 @@ export function HeroPicker({ items, themes, title, phoneTel }: HeroPickerProps) 
                         tabIndex={-1}
                         aria-hidden="true"
                       >
-                        <Image
+                        <CutoutImage
+                          trim={!!item.cutout}
                           src={item.cutout ?? item.image.src}
                           alt={item.image.alt}
                           fill
@@ -615,7 +668,8 @@ export function HeroPicker({ items, themes, title, phoneTel }: HeroPickerProps) 
                   >
                     <span className={item.cutout ? 'hp-disc hp-disc-cut' : 'hp-disc'}>
                       <span className="hp-disc-img">
-                        <Image
+                        <CutoutImage
+                          trim={!!item.cutout}
                           src={item.cutout ?? item.image.src}
                           alt=""
                           fill
