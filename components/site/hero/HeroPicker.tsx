@@ -274,9 +274,20 @@ export function HeroPicker({ items, themes, title, phoneTel }: HeroPickerProps) 
     const small = window.matchMedia(SMALL_LAYOUT).matches;
     const u = frameUnit(root);
     const [maxPx, basePx] = small ? [390 * u, 74 * u] : [1340 * u, 175 * u];
-    const gk = small ? 1 : (maxPx - gapPx) / (Math.max(lettersEm, 0.01) * basePx);
+    // Every product name uses the same size: the longest name sets it, so the others match it.
+    const ctx = document.createElement('canvas').getContext('2d');
+    const family = getComputedStyle(el).fontFamily;
+    let worst = Math.max(lettersEm, 0.01);
+    if (ctx && !small) {
+      ctx.font = `900 100px ${family}`;
+      for (const item of items) {
+        const chars = item.name.replace(/\s/g, '').length;
+        worst = Math.max(worst, ctx.measureText(item.name).width / 100 - 0.05 * chars);
+      }
+    }
+    const gk = small ? 1 : (maxPx - gapPx) / (worst * basePx);
     el.style.setProperty('--gk', String(Math.max(0.2, Math.min(1, gk))));
-  }, []);
+  }, [items]);
 
   // New giant name rises letter by letter.
   useLayoutEffect(() => {
