@@ -404,7 +404,8 @@
   .hp-hero-box { grid-row: 2; position: relative; }
   .hp-giant, .hp-shoe, .hp-shadow { position: absolute; left: 50%; translate: -50% -50%; }
   /* The name peeks out above the picture. */
-  .hp-giant { top: 15%; }
+  .hp-giant { top: 15%; margin-top: calc(-18 * var(--u)); }
+  .hp-shoe { margin-top: calc(18 * var(--u)); }
   .hp-giant-in {
     grid-template-columns: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
     column-gap: .22em; row-gap: .04em; width: calc(380 * var(--u)); white-space: normal; text-align: center;
