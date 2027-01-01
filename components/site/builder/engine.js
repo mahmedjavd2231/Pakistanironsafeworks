@@ -99,6 +99,12 @@ export function mountBuilder(root, cfg) {
       opt: () => ({ cols: { left: [], centre: [], right: [B('drawer', true), B('drawer'), B('deep')] }, legs: 'panel', top: 'wood', modesty: true, cable: true }),
     },
   };
+  // Fire-resistant versions: the almirah / file cabinet layout and options, with the safe's double-wall body.
+  TYPES.fireAlmirah = { ...TYPES.almirah, label: 'Fire-Resistant Almirah', note: '', size: { ...TYPES.almirah.size }, wall: 2.2, door: 3.2,
+    opt: () => ({ ...TYPES.almirah.opt(), slots: { top: 'key', bottom: 'empty' }, pull: false, crest: false }) };
+  TYPES.fireCabinet = { ...TYPES.cabinet, label: 'Fire-Resistant File Cabinet', note: '', size: { ...TYPES.cabinet.size }, wall: 2.2 };
+  const isAlm = () => state.type === 'almirah' || state.type === 'fireAlmirah';
+  const isCab = () => state.type === 'cabinet' || state.type === 'fireCabinet';
   const wt = (k) => (TYPES[state.type].weights || {})[k] ?? KIND[k].w;
   const presets = (k) => (TYPES[state.type].sizes || {})[k] || SIZES[k];
 
@@ -107,7 +113,7 @@ export function mountBuilder(root, cfg) {
     const o = state.o, T = TYPES[state.type], parts = T.palette.filter((k) => !KIND[k].tool);
     const col = (key, label, extra = {}) => ({ key, label, accepts: parts, max: 8, ...extra });
     switch (state.type) {
-      case 'almirah': return o.partition ? [col('left', 'Left side'), col('right', 'Right side')] : [col('main', 'Inside')];
+      case 'almirah': case 'fireAlmirah': return o.partition ? [col('left', 'Left side'), col('right', 'Right side')] : [col('main', 'Inside')];
       case 'lockers': return Array.from({ length: o.ncols }, (_, i) => col('c' + i, 'Column ' + (i + 1), { max: 12 }));
       case 'table': {
         const ped = ['drawer', 'locker', 'deep', 'cubby', 'shelf', 'hidden'];
@@ -115,7 +121,7 @@ export function mountBuilder(root, cfg) {
           col('centre', 'Under top', { accepts: ['drawer', 'shelf', 'hidden', 'keyboard'], max: 2, empty: 'Plain rail', noSize: true }),
           col('right', 'Right pedestal', { accepts: ped, max: 4, empty: 'Empty = legs' })];
       }
-      case 'cabinet': return [col('main', 'Drawers', { max: 10 })];
+      case 'cabinet': case 'fireCabinet': return [col('main', 'Drawers', { max: 10 })];
       default: return [col('main', 'Inside')];
     }
   }
@@ -370,19 +376,32 @@ export function mountBuilder(root, cfg) {
   }
 
   function almirahDoors(W, H, D, P, c) {
-    const o = state.o, dh = H - P, dy = -P / 2, tt = TYPES.almirah.door;
+    const o = state.o, dh = H - P, dy = -P / 2, tt = TYPES[state.type].door;
     const yh = { upper: 40, middle: 50, lower: 58 }[o.handlePos], hw = Math.min(16, 480 / W);
     const deco = (edge, withHandle, withLock) => (f) => {
       f.classList.add('door-front');
       const x = edge === 'left' ? 10 : 90, dir = edge === 'left' ? 1 : -1;
+      if (state.type === 'fireAlmirah') {
+        if (o.pull && withHandle) put(f, 'pullbar', { [edge === 'left' ? 'right' : 'left']: '7%', top: '33%', height: '30%' });
+      }
       if (withHandle) {
-        if (o.handle === 'lever') {
+        if (state.type === 'fireAlmirah' && withLock) {
+          put(f, 'c lever', { left: x + '%', top: (yh - 3) + '%', width: hw * 1.1 + '%' });
+        } else if (state.type === 'fireAlmirah') {
+          put(f, 'handle', { [edge]: '8%', top: '40%', width: '3%', minWidth: '4px', height: '20%' });
+        } else if (o.handle === 'lever') {
           put(f, 'c rose', { left: x + '%', top: yh + '%', width: hw * .55 + '%' });
           put(f, 'chrome-bar', { [edge]: (x - 1) + '%', top: (yh - .5) + '%', width: hw * 2.2 + '%', height: '1.1%', minHeight: '4px' });
         } else if (o.handle === 'bar') put(f, 'handle', { [edge]: '7%', top: (yh - 9) + '%', width: '3.5%', minWidth: '5px', height: '18%' });
         else put(f, 'handle recessed', { [edge]: '5%', top: (yh - 5) + '%', width: '6%', height: '10%' });
       }
-      if (withLock) {
+      if (withLock && state.type === 'fireAlmirah') {
+        for (const [slot, ly] of [['top', yh - 3]]) {
+          const v = o.slots[slot];
+          if (isLock(v)) lockAt(f, v, x + dir * (hw * 1.1 + 18), ly, hw * (v === 'key' ? .9 : 1.3));
+          else if (v === 'lever') put(f, 'c lever', { left: x + '%', top: (ly - 3) + '%', width: hw * 1.1 + '%' });
+        }
+      } else if (withLock) {
         const ly = o.handle === 'lever' ? yh + 7 : yh + (o.handle === 'bar' ? 14 : 10), lx = o.handle === 'bar' ? x + dir * 3 : x;
         lockAt(f, state.lock === 'key' ? 'cyl' : state.lock, lx, ly, hw * (state.lock === 'key' ? .9 : 1.3));
         if (state.lock === 'key') put(f, 'hkey', { left: lx - 1 + '%', top: ly + 1 + '%', height: '4%' });
@@ -393,10 +412,11 @@ export function mountBuilder(root, cfg) {
       const side = o.hinge, edge = side === 'left' ? 'right' : 'left';
       door(model, side === 'left' ? -W / 2 : W / 2, dy, D / 2, W, dh, tt, side, 'door', 112, { c, front: deco(edge, true, true), back });
     } else {
-      const lever = o.handle === 'lever';
-      door(model, -W / 2, dy, D / 2, W / 2 - .08, dh, tt, 'left', 'door', 112, { c, front: deco('right', !lever, false), back });
-      door(model, W / 2, dy, D / 2, W / 2 - .08, dh, tt, 'right', 'door', 112, { c, front: deco('left', true, true), back });
+      const lever = o.handle === 'lever', gap = state.type === 'fireAlmirah' ? .25 : .08;
+      door(model, -W / 2, dy, D / 2, W / 2 - gap, dh, tt, 'left', 'door', 112, { c, front: deco('right', !lever || state.type === 'fireAlmirah', false), back });
+      door(model, W / 2, dy, D / 2, W / 2 - gap, dh, tt, 'right', 'door', 112, { c, front: deco('left', true, true), back });
     }
+    if (state.type === 'fireAlmirah') for (const sx of [-1, 1]) for (const k of [.15, .8]) box(model, sx * (W / 2 + .4), dy - dh / 2 + dh * k + dh * .06, D / 2 + tt / 2, 1.6, dh * .12, tt + 1.4, { c, cls: 'skin', part: 'hinge' });
   }
 
   // ---------------- staff lockers ----------------
@@ -429,8 +449,17 @@ export function mountBuilder(root, cfg) {
   }
 
   // ---------------- file cabinet ----------------
+  // A locker door: hinged on its left edge, like the staff lockers.
+  function hingedLocker(hingeX, cy, z, w, h, part, c, lock) {
+    door(model, hingeX, cy, z, w, h, .6, 'left', part, 105, { c, front: (f) => {
+      f.classList.add('door-front');
+      put(f, 'handle', { right: '9%', top: '40%', width: '6%', minWidth: '3px', height: '18%' });
+      if (lock) lockAt(f, smallLock(), 70, 52, state.lock === 'key' ? 16 : 14);
+    } });
+  }
+
   function buildCabinet() {
-    const T = TYPES.cabinet, o = state.o, { h: H, w: W, d: D } = state, c = state.colour[1], ic = innerColour(), t = T.wall;
+    const T = TYPES[state.type], o = state.o, { h: H, w: W, d: D } = state, c = state.colour[1], ic = innerColour(), t = T.wall;
     const I = body(W, H, D, t, T.plinth, c);
     const iw = I.x1 - I.x0, id = I.z1 - I.z0, fw = iw + 2 * t - .4;
     const list = o.cols.main, firstLock = list.findIndex((b) => b.k !== 'hidden');
@@ -438,6 +467,7 @@ export function mountBuilder(root, cfg) {
     stack(list, 'main', I.y0, I.y1, (b, y0, y1, part, i) => {
       const dh = y1 - y0, cy = (y0 + y1) / 2, rel = Math.max(.4, dh / 11);
       if (b.k === 'hidden') { secretDrawer(model, 0, cy, D / 2 + .2, fw, dh, id - 1, c, ic, part); return; }
+      if (b.k === 'locker') { hingedLocker(-fw / 2 + .75, cy, D / 2 + .2, fw - 1.5, dh, part, c, b.lock); return; }
       const hasLock = o.central ? i === firstLock : b.lock;
       drawer(model, 0, cy, D / 2 + .2, fw, dh, id - 1, c, ic, (id - 1) * Math.max(.3, .72 - n++ * .08), part, (f) => {
         if (o.labels) put(f, 'label', { left: '8%', top: '18%', width: '18%', height: Math.min(30, 20 / rel) + '%' });
@@ -479,6 +509,7 @@ export function mountBuilder(root, cfg) {
         if (b.k === 'cubby') { box(model, px, z - .3, -1, pw - .6, .5, D - 4, { c: ic, cls: 'inner', part }); return; }
         if (b.k === 'shelf') { box(model, px, z - .4, -1, pw - .6, .8, D - 4, { c: shelfC, cls: 'skin', part }); return; }
         if (b.k === 'hidden') { secretDrawer(model, px, cy, D / 2 - 1.3, pw - .4, dh - .3, D - 6, c, ic, part); return; }
+        if (b.k === 'locker') { hingedLocker(px - (pw - .4) / 2 + .3, cy, D / 2 - 1.3, pw - 1, dh - .3, part, c, b.lock); return; }
         drawer(model, px, cy, D / 2 - 1.3, pw - .4, dh - .3, D - 5, c, ic, (D - 5) * .65, part, drawerFront(b.lock, b.k === 'deep'));
       }, (y, part) => box(model, px, y, -1, pw - .4, .5, D - 5, { c, cls: 'inner', part }));
     }
@@ -507,14 +538,14 @@ export function mountBuilder(root, cfg) {
     const sh = st.clientHeight || 500, sw = st.clientWidth || 600, { h: H, w: W, d: D } = state;
     K = Math.min((sh * .64) / H, (sw * .6) / (W + D * .7), 11);
     model.innerHTML = '';
-    ({ safe: buildCupboard, almirah: buildCupboard, lockers: buildLockers, cabinet: buildCabinet, table: buildTable })[state.type]();
+    ({ safe: buildCupboard, almirah: buildCupboard, fireAlmirah: buildCupboard, lockers: buildLockers, cabinet: buildCabinet, fireCabinet: buildCabinet, table: buildTable })[state.type]();
     document.getElementById('anchor').style.top = `calc(87% - ${(H / 2 + 1) * K}px)`;
     if (state.sel) highlight(`sec-${state.sel.col}-${state.sel.i}`, true);
     applyView();
   }
 
   function applyView() {
-    const v = state.view, cupboard = state.type === 'safe' || state.type === 'almirah';
+    const v = state.view, cupboard = state.type === 'safe' || isAlm();
     const open = v === 'open' || (v === 'xray' && cupboard);
     root.classList.toggle('xray', v === 'xray');
     model.querySelectorAll('.door-grp').forEach((g) => {
@@ -766,7 +797,7 @@ export function mountBuilder(root, cfg) {
     const o = state.o; $('cards').innerHTML = ''; card.no = 3;
     const cb = card('Build it: drag & drop');
     if (state.type === 'lockers') stepper(cb, 'Columns', o.ncols, 1, 6, (v) => { for (let i = o.ncols; i < v; i++) o.cols['c' + i] ||= fill(4, 'locker'); o.ncols = v; state.sel = null; refresh('cards'); });
-    if (state.type === 'almirah') seg(cb, 'Middle partition', o.partition ? 'yes' : 'no', [['yes', 'Yes, 2 sides'], ['no', 'No, one space']], (v) => { o.partition = v === 'yes'; if (o.partition) o.doors = 2; state.sel = null; refresh('cards'); });
+    if (isAlm()) seg(cb, 'Middle partition', o.partition ? 'yes' : 'no', [['yes', 'Yes, 2 sides'], ['no', 'No, one space']], (v) => { o.partition = v === 'yes'; if (o.partition) o.doors = 2; state.sel = null; refresh('cards'); });
     if (state.type === 'safe') {
       const p = el('p', 'note', cb);
       p.innerHTML = state.h > SAFE_LOCK_LIMIT ? `Over ${SAFE_LOCK_LIMIT}″ tall: <b>2 locks + 1 lever</b>. Mix lock types as you like.` : `${SAFE_LOCK_LIMIT}″ or shorter: <b>1 lock + 1 lever</b>.`;
@@ -786,16 +817,20 @@ export function mountBuilder(root, cfg) {
       check(d, 'False back panel', 'Secret slot behind the back wall', o.falseBack, tick('falseBack', true));
       lockSeg(d, 'Inner locks');
     }
-    if (state.type === 'almirah') {
+    if (isAlm()) {
       const c = card('Doors & handle');
       if (!o.partition) seg(c, 'Doors', o.doors, [[1, 'Single'], [2, 'Double']], pick('doors'));
       if (o.doors === 1) seg(c, 'Hinges on', o.hinge, [['left', 'Left'], ['right', 'Right']], pick('hinge'));
-      seg(c, 'Handle', o.handle, [['lever', 'Lever'], ['bar', 'Bar'], ['recessed', 'Recessed']], pick('handle'));
+      if (state.type !== 'fireAlmirah') seg(c, 'Handle', o.handle, [['lever', 'Lever'], ['bar', 'Bar'], ['recessed', 'Recessed']], pick('handle'));
       seg(c, 'Handle height', o.handlePos, [['upper', 'Upper'], ['middle', 'Middle'], ['lower', 'Lower']], pick('handlePos'));
-      lockSeg(c);
+      if (state.type === 'fireAlmirah') {
+        // Two lock slots on the door, chosen from the safe's lock set.
+        seg(c, 'Lock', o.slots.top, [['key', 'Key lock'], ['lever', 'Lever'], ['dial', 'Combination'], ['digital', 'Digital'], ['hybrid', 'Hybrid']], (v) => { o.slots.top = v; o.slots.bottom = 'empty'; refresh('cards'); });
+        check(c, 'Pull bar', 'Pull handle on the door', o.pull, tick('pull'));
+      } else lockSeg(c);
       check(c, 'Mirror inside door', 'Full-length mirror on the inner side', o.mirror, tick('mirror'));
     }
-    if (state.type === 'cabinet') {
+    if (isCab()) {
       const c = card('Drawer fronts & locks');
       seg(c, 'Handle', o.handle, [['oval', 'Oval pull'], ['bar', 'Bar'], ['recessed', 'Recessed']], pick('handle'));
       seg(c, 'Lock system', o.central ? 'central' : 'each', [['each', 'Separate lock per drawer'], ['central', 'One lock for all']], (v) => { o.central = v === 'central'; refresh('cards'); });
@@ -848,10 +883,10 @@ export function mountBuilder(root, cfg) {
     if (state.type === 'safe') {
       L.push(['Door (top → bottom)', POS.map(([s, n]) => `${n}: ${o.slots[s] === 'empty' ? '—' : o.slots[s] === 'lever' ? 'Lever' : LOCK_NAMES[o.slots[s]]}`).join(', ')]);
       L.push(['Door', `Hinges on ${o.hinge}, ${o.bolts} locking bolts${o.pull ? ', pull handle' : ''}`]);
-    } else if (state.type === 'almirah') {
+    } else if (isAlm()) {
       L.push(['Doors', o.doors === 1 ? `Single, hinges on ${o.hinge}` : 'Double'], ['Handle', `${{ lever: 'Lever handle', bar: 'Bar', recessed: 'Recessed' }[o.handle]}, ${o.handlePos} height, ${LOCK_NAMES[state.lock].toLowerCase()}`]);
       if (o.mirror) L.push(['Mirror', 'Inside door']);
-    } else if (state.type === 'cabinet') {
+    } else if (isCab()) {
       L.push(['Locks', o.central ? `One ${LOCK_NAMES[state.lock].toLowerCase()} locks all drawers` : `Separate ${LOCK_NAMES[state.lock].toLowerCase()}s on the marked drawers`], ['Handles', { oval: 'Oval pulls', bar: 'Bar handles', recessed: 'Recessed' }[o.handle]]);
     } else if (state.type === 'lockers') {
       L.push(['Lock', LOCK_NAMES[state.lock]], ['Each locker', [o.shelfInside && 'shelf', o.vents && 'vents', o.plates && 'number plate'].filter(Boolean).join(', ') || 'plain']);
@@ -997,7 +1032,7 @@ export function mountBuilder(root, cfg) {
     dims(ctx, f.x, f.y, f.w, f.h);
   }
   function almirahFrontFig(ctx, x0, y0, fw, fh) {
-    const o = state.o, f = fitFrame(x0, y0, fw, fh), P = TYPES.almirah.plinth * f.s;
+    const o = state.o, f = fitFrame(x0, y0, fw, fh), P = TYPES[state.type].plinth * f.s;
     carcass(ctx, f, P);
     const dy = f.y + 4, dh = f.h - P - 8, doors = o.doors === 2 ? [[f.x + 4, f.w / 2 - 6], [f.x + f.w / 2 + 2, f.w / 2 - 6]] : [[f.x + 4, f.w - 8]];
     doors.forEach(([x, w]) => { ctx.fillStyle = shade(state.colour[1], .06); rr(ctx, x, dy, w, dh, 3); ctx.fill(); ctx.strokeStyle = shade(state.colour[1], -.35); ctx.lineWidth = 2; ctx.stroke(); });
@@ -1054,7 +1089,7 @@ export function mountBuilder(root, cfg) {
     y += 30;
     ctx.fillStyle = '#F4F7F5'; rr(ctx, pad, y, W - pad * 2, figH, 18); ctx.fill();
     const caption = (t, x, w) => { ctx.font = `800 17px ${FONT}`; ctx.fillStyle = '#86601F'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(t.toUpperCase(), x + w / 2, y + 36); };
-    const two = state.type === 'safe' || state.type === 'almirah';
+    const two = state.type === 'safe' || isAlm();
     if (two) {
       const hw = (W - pad * 2) / 2;
       caption('Front (closed)', pad, hw); caption('Inside layout', pad + hw, hw);
