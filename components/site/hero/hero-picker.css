@@ -388,7 +388,7 @@
     container-type: inline-size;
   }
   .hp-stage {
-    --u: min(100cqw / 430, 100svh / 860);
+    --u: calc(100cqw / 430);
     position: relative;
     inset: auto;
     display: grid;
